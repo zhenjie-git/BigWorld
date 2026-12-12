@@ -58,12 +58,17 @@ Excel 源文件与两份生成 JSON 都纳入版本管理；改完 Excel 后请�
 编辑 GameConfig/StateConfig/state_config.xlsx   (唯一录入源)
         │
         └─ Unity 菜单 BigWorld/Config/配置导出中心 → 导出"状态配置"
-           ├─ [勾选"生成位移曲线"] 动画剪辑 → Curves/*.bytes（GameConfig + 客户端 Resources 双份）→ 路径回写 xlsx
+           ├─ [勾选"生成位移曲线"] Source/*.anim → InPlace/*.anim（根位移压平）→ Curves/*.bytes → 路径回写 xlsx
            ├─ 生成 GameConfig/StateConfig/state_config.bytes（server 字段，Go 读）
            └─ 生成 Assets/Resources/Config/StateConfig.bytes（client 字段，运行时读）
 ```
 
-每行配置一个移动状态（13 个不能增删）：`state`（两端）、`animation_name`（客户端，`Resources/Animations/Player`
+源动画只读：`Assets/Animations/Player/Source` 是唯一动画源，导出过程不修改它。导出把源复制成
+`Assets/Animations/Player/InPlace` 下的原地版本（`mixamorig:Hips` 的 `m_LocalPosition` 压平为首帧值，其余曲线原样），
+位移曲线仍从源文件采样。首次导出用 `AssetDatabase.CopyAsset` 建副本并保留其 GUID，之后每次只重写副本内容，
+因此重复导出结果一致（幂等），状态机引用不会失效。
+
+每行配置一个移动状态（13 个不能增删）：`state`（两端）、`animation_name`（客户端，`Assets/Animations/Player/Source`
 下的 AnimationClip 名）、`curve_x/y/z`（两端，曲线 JSON 相对路径如 `Curves/Walk/Walk_x`，无曲线的状态留空）、
 `duration_seconds`（两端，动画时长）、`total_ticks`/`loop`（客户端）、`max_per_frame`（服务器，无曲线状态的每帧位移上限）。
 运行时客户端由 `StateConfigTable` 按路径零拷贝读取曲线 `.bytes`（`SimCurve` 直接包裹 FlatBuffers 访问器，无关键点拷贝）；

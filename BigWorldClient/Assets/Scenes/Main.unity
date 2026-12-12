@@ -424,7 +424,6 @@ MonoBehaviour:
   _loginServerPort: 9200
   _entrySceneName: Login
   _playerPrefabPath: Models/Robot
-  _spawnPointName: SpawnPoint
 --- !u!4 &1077644841
 Transform:
   m_ObjectHideFlags: 0
@@ -644,6 +643,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 817075454565087756, guid: 9734ed0c259300942835664554b47112, type: 3}
       propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968120910498181492, guid: 9734ed0c259300942835664554b47112, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2722928876772388148, guid: 9734ed0c259300942835664554b47112, type: 3}

@@ -4,5 +4,6 @@ namespace BigWorldClient.UI.Framework
     {
         public const string Login = "login";
         public const string Loading = "loading";
+        public const string Mimimap = "mimimap";
     }
 }

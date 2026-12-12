@@ -3,7 +3,17 @@ guid: e972086c2fbf080459247a0cb4b071df
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Alpha_Body_MAT
+    second: {fileID: 2100000, guid: 637453543e2d00b43bca7963522bee6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Alpha_Joints_MAT
+    second: {fileID: 2100000, guid: 2fd432ff10f9a294d85e28c9dcabc12a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

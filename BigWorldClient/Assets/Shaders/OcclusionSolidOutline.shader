@@ -10,56 +10,61 @@ Shader "Custom/Standard_WithXRayOcclusion"
         _BumpMap ("Normal Map", 2D) = "bump" {}
         _BumpScale ("Normal Scale", Float) = 1.0
         
-        // 新增：被遮挡时的透视发光颜色
-        _XRayColor ("透视发光颜色 (XRay Color)", Color) = (0,0.8,1,1)
+        // 被遮挡时沿剪影边缘显示的灰白轮廓
+        _XRayColor ("遮挡轮廓颜色 (XRay Color)", Color) = (0.85, 0.87, 0.92, 1)
+        _XRayRimPower ("轮廓锐度 (XRay Rim Power)", Range(1, 10)) = 3.0
     }
     SubShader
     {
         Tags { "RenderType"="Opaque" "Queue"="Geometry" }
 
         // ============================================
-        // Pass 1：被遮挡时渲染的透视发光（无膨胀）
+        // Pass 1：被遮挡时沿剪影边缘的空心轮廓
         // ============================================
         Pass
         {
             Name "XRAY"
-            ZTest Greater  // 核心：深度大于当前深度时才绘制（即被遮挡时）
-            ZWrite Off    // 不写入深度
-            Cull Front    // 剔除正面，显示模型内部，不用把模型放大
-            
+            ZTest Greater  // 只在被遮挡（深度更大）处绘制
+            ZWrite Off    // 不写深度，不干扰后续渲染
+            Cull Back     // 画正面，法线方向正确，fresnel 才准
+            Blend SrcAlpha OneMinusSrcAlpha
+
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
-            
+
             struct appdata
             {
                 float4 vertex : POSITION;
-                float2 uv : TEXCOORD0;
+                float3 normal : NORMAL;
             };
-            
+
             struct v2f
             {
-                float2 uv : TEXCOORD0;
                 float4 pos : SV_POSITION;
+                float3 worldNormal : TEXCOORD0;
+                float3 worldViewDir : TEXCOORD1;
             };
-            
-            sampler2D _MainTex;
+
             float4 _XRayColor;
-            
+            float _XRayRimPower;
+
             v2f vert (appdata v)
             {
                 v2f o;
-                // 【关键】没有任何顶点膨胀操作，绝对不会变粗
                 o.pos = UnityObjectToClipPos(v.vertex);
-                o.uv = v.uv;
+                o.worldNormal = UnityObjectToWorldNormal(v.normal);
+                float3 worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
+                o.worldViewDir = _WorldSpaceCameraPos.xyz - worldPos;
                 return o;
             }
-            
+
             fixed4 frag (v2f i) : SV_Target
             {
-                // 会穿透显示角色的贴图颜色，并和发光颜色混合
-                fixed4 col = tex2D(_MainTex, i.uv) * _XRayColor;
+                float rim = 1.0 - saturate(abs(dot(normalize(i.worldNormal), normalize(i.worldViewDir))));
+                fixed4 col = _XRayColor;
+                col.a *= pow(rim, _XRayRimPower);
                 return col;
             }
             ENDCG

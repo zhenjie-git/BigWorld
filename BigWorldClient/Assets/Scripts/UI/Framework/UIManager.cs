@@ -41,7 +41,7 @@ namespace BigWorldClient.UI.Framework
         [SerializeField] private Transform _cacheRoot;
 
         private readonly Dictionary<string, List<BasePanel>> _panelCache = new Dictionary<string, List<BasePanel>>();
-        private readonly HashSet<string> _pendingLoads = new HashSet<string>();
+        private readonly Dictionary<string, ResourceRequest> _pendingLoads = new();
         private readonly List<BasePanel> _pausedByModal = new List<BasePanel>();
 
         private void Awake()
@@ -152,7 +152,7 @@ namespace BigWorldClient.UI.Framework
                 Debug.Log($"[UI] 面板 {panelId} 已打开，忽略重复打开");
                 return;
             }
-            if (_pendingLoads.Contains(panelId)) return;
+            if (IsPanelLoading(panelId)) return;
 
             LoadAndShow(panelId, entry, layer, args);
         }
@@ -165,6 +165,7 @@ namespace BigWorldClient.UI.Framework
                 Debug.LogError($"[UI] 未注册的面板: {panelId}（检查 GameConfig/UI/panel_config.xlsx）");
                 return;
             }
+            if (_pendingLoads.Remove(panelId)) return;
             var layer = GetLayerController(entry.layer);
             if (layer == null) return;
             var panel = layer.GetPanelById(panelId);
@@ -191,6 +192,8 @@ namespace BigWorldClient.UI.Framework
             return null;
         }
 
+        public bool IsPanelLoading(string panelId) => _pendingLoads.ContainsKey(panelId);
+
         public bool IsPanelOpen(string panelId)
         {
             foreach (var lc in _layerControllers)
@@ -214,8 +217,9 @@ namespace BigWorldClient.UI.Framework
         private UILayerController GetLayerController(UILayer layer)
         {
             int index = (int)layer;
-            if (_layerControllers == null || index >= _layerControllers.Length || _layerControllers[index] == null) return null;
-            return _layerControllers[index];
+            if (_layerControllers == null || index < 0 || index >= _layerControllers.Length) return null;
+            var controller = _layerControllers[index];
+            return controller != null && controller.LayerType == layer ? controller : null;
         }
 
         private void LoadAndShow(string panelId, PanelEntry entry, UILayerController layer, object args)
@@ -228,11 +232,11 @@ namespace BigWorldClient.UI.Framework
             }
 
             var request = Resources.LoadAsync<GameObject>(entry.resourcePath);
-            _pendingLoads.Add(panelId);
+            _pendingLoads.Add(panelId, request);
             request.completed += _ =>
             {
+                if (this == null || !_pendingLoads.TryGetValue(panelId, out var pending) || pending != request) return;
                 _pendingLoads.Remove(panelId);
-                if (this == null) return;
                 if (request.asset == null)
                 {
                     Debug.LogError($"[UI] 面板资源不存在: {entry.resourcePath}（面板 {panelId}）");
@@ -270,8 +274,7 @@ namespace BigWorldClient.UI.Framework
             if (panel == null) return;
             if (panel.IsCacheable)
             {
-                var entry = panel.RegistryEntry;
-                int maxCache = entry != null ? entry.maxCacheCount : 1;
+                int maxCache = panel.RegistryEntry.maxCacheCount;
                 if (!_panelCache.TryGetValue(panel.PanelId, out var list))
                     _panelCache[panel.PanelId] = list = new List<BasePanel>();
                 if (list.Count < maxCache)

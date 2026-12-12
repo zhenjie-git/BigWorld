@@ -126,8 +126,8 @@ namespace BigWorldClient
             MovementSim.SetMoveState(ref entity, to, MovementSim.TickToMs(tick));
             _current.Enter(ref entity, tick);
 
-            TransitionOccurred(prev, to, reason);
             StateApplied(to, 0.0);
+            TransitionOccurred(prev, to, reason);
         }
 
         private void SyncCurrentState(MoveState state)

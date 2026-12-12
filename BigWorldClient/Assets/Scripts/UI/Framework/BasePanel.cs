@@ -11,7 +11,7 @@ namespace BigWorldClient.UI.Framework
         internal PanelEntry RegistryEntry { get; set; }
 
         public string PanelId { get { return RegistryEntry?.panelId; } }
-        public UILayer DefaultLayer { get { return RegistryEntry?.layer ?? UILayer.Normal; } }
+        public UILayer DefaultLayer { get { return RegistryEntry.layer; } }
         public bool IsCacheable { get { return RegistryEntry?.cacheable ?? false; } }
         public PanelState CurrentState { get; private set; }
         public CanvasGroup CanvasGroup { get; private set; }

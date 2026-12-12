@@ -49,12 +49,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac676f7f1cdc6524c83e52b26f66ee2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layerControllers:
-  - {fileID: 5835926624742022864}
+  _layerControllers:
   - {fileID: 3121205835986391365}
   - {fileID: 5943693575078928851}
   - {fileID: 4882170243816030646}
-  cacheRoot: {fileID: 4934897831512089448}
+  - {fileID: 5835926624742022864}
+  _cacheRoot: {fileID: 4934897831512089448}
 --- !u!1 &2722928876772388148
 GameObject:
   m_ObjectHideFlags: 0
@@ -69,7 +69,7 @@ GameObject:
   - component: {fileID: 5087403744000446528}
   - component: {fileID: 3121205835986391365}
   m_Layer: 0
-  m_Name: Canvas_Normal
+  m_Name: Canvas_HUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -114,7 +114,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &7488994829838080871
 MonoBehaviour:
@@ -168,8 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d40a3eca5ecaf49a0eb77a9ffc90f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _layerType: 1
-  _baseSortOrder: 100
+  _layerType: 0
 --- !u!1 &4173935963644047241
 GameObject:
   m_ObjectHideFlags: 0
@@ -215,7 +214,7 @@ GameObject:
   - component: {fileID: 5389372213087721703}
   - component: {fileID: 5943693575078928851}
   m_Layer: 0
-  m_Name: Canvas_Popup
+  m_Name: Canvas_Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -260,7 +259,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 200
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &5906501892100992297
 MonoBehaviour:
@@ -314,9 +313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d40a3eca5ecaf49a0eb77a9ffc90f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _layerType: 2
-  _baseSortOrder: 200
-  _dimBackground: 1
+  _layerType: 1
 --- !u!1 &6423598772264627631
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,7 +328,7 @@ GameObject:
   - component: {fileID: 6057004247090533783}
   - component: {fileID: 4882170243816030646}
   m_Layer: 0
-  m_Name: Canvas_Top
+  m_Name: Canvas_Secondary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -376,7 +373,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 300
+  m_SortingOrder: 200
   m_TargetDisplay: 0
 --- !u!114 &5381767420943972663
 MonoBehaviour:
@@ -430,8 +427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d40a3eca5ecaf49a0eb77a9ffc90f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _layerType: 3
-  _baseSortOrder: 300
+  _layerType: 2
 --- !u!1 &7630656201793624164
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,7 +442,7 @@ GameObject:
   - component: {fileID: 2790695940127144488}
   - component: {fileID: 5835926624742022864}
   m_Layer: 0
-  m_Name: Canvas_Background
+  m_Name: Canvas_Popup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -463,7 +459,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2021753680400555250}
   m_Father: {fileID: 4615224336690038502}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -491,7 +488,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 300
   m_TargetDisplay: 0
 --- !u!114 &4220493423077371370
 MonoBehaviour:
@@ -545,5 +542,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d40a3eca5ecaf49a0eb77a9ffc90f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _layerType: 0
-  _baseSortOrder: 0
+  _layerType: 3
+  _blocker: {fileID: 1968120910498181492}
+--- !u!1 &1968120910498181492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2021753680400555250}
+  - component: {fileID: 2096824276401005243}
+  - component: {fileID: 1527272974694728038}
+  m_Layer: 5
+  m_Name: Blocker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2021753680400555250
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968120910498181492}
+  m_LocalRotation: {x: 0, y: 0, z: 0.0, w: 1.0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3715797683670889275}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2096824276401005243
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968120910498181492}
+  m_CullTransparentMesh: 1
+--- !u!114 &1527272974694728038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968120910498181492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.023529, g: 0.090196, b: 0.14902, a: 0.6}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 0
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1

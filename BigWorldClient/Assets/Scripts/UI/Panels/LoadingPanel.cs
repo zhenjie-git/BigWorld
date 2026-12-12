@@ -3,80 +3,32 @@ using UnityEngine.UI;
 
 namespace BigWorldClient.UI.Panels
 {
-
     public class LoadingPanel : Framework.BasePanel
     {
-        [Header("UI References")]
-        [SerializeField] private Text _loadingText;
-        [SerializeField] private Image _spinnerImage;
-
-        [Header("Settings")]
-        [SerializeField] private float _spinnerSpeed = 180f;
-
-        private bool _isSpinning;
-        private Framework.UiLoadingVisual _visual;
-
-        protected override void OnInit()
-        {
-            var bg = GetComponent<Image>();
-            if (bg == null)
-            {
-                bg = gameObject.AddComponent<Image>();
-                bg.color = new Color(0f, 0f, 0f, 0.6f);
-            }
-
-            var rect = GetComponent<RectTransform>();
-            if (rect != null)
-            {
-                rect.anchorMin = Vector2.zero;
-                rect.anchorMax = Vector2.one;
-                rect.offsetMin = Vector2.zero;
-                rect.offsetMax = Vector2.zero;
-            }
-
-            _visual = Framework.UiSkin.ApplyLoading(transform, _loadingText, _spinnerImage);
-        }
+        [SerializeField] private Text _destination;
+        [SerializeField] private Text _percentage;
+        [SerializeField] private Image _progressFill;
+        [SerializeField] private RectTransform _compass;
+        [SerializeField] private float _rotationSpeed;
 
         protected override void OnShow(object args)
         {
-            _isSpinning = true;
-            _visual?.Reset();
-
-            if (args is string msg && msg.Length > 0)
-                SetMessage(msg);
-            else
-                SetMessage("LOADING SCENE");
-        }
-
-        protected override void OnHide()
-        {
-            _isSpinning = false;
+            _destination.text = args as string;
+            _compass.localRotation = Quaternion.identity;
+            SetProgress(0f);
         }
 
         private void Update()
         {
-            if (!_isSpinning) return;
-
-            if (_visual != null)
-            {
-                _visual.Tick(Time.unscaledDeltaTime, true);
-                return;
-            }
-
-            if (_spinnerImage == null) return;
-            _spinnerImage.rectTransform.Rotate(0f, 0f, -_spinnerSpeed * Time.deltaTime);
-        }
-
-        public void SetMessage(string message)
-        {
-            if (string.IsNullOrEmpty(message)) return;
-            if (_loadingText != null) _loadingText.text = message;
-            if (_visual != null) _visual.SetMessage(message);
+            _compass.Rotate(0f, 0f, -_rotationSpeed * Time.unscaledDeltaTime);
         }
 
         public void SetProgress(float progress)
         {
-            if (_visual != null) _visual.SetProgress(progress);
+            float fraction = Mathf.Clamp01(progress);
+            _progressFill.fillAmount = fraction;
+            int percent = fraction >= 1f ? 100 : Mathf.FloorToInt(fraction * 100f);
+            _percentage.text = $"{percent}%";
         }
     }
 }

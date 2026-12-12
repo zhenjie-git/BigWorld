@@ -1,19 +1,15 @@
-using UnityEngine;
-
 namespace BigWorldClient.UI.Panels
 {
-
     public class LoginViewModel : Framework.BindableObject
     {
-
         private string _username = "";
         private string _password = "";
         private string _statusText = "";
         private bool _hasError;
         private bool _isSubmitting;
 
-        public int MinUsernameLength { get; set; } = 3;
-        public int MinPasswordLength { get; set; } = 6;
+        public int MinUsernameLength { get; set; }
+        public int MinPasswordLength { get; set; }
 
         public string Username
         {
@@ -74,22 +70,22 @@ namespace BigWorldClient.UI.Panels
 
             if (string.IsNullOrWhiteSpace(_username))
             {
-                ShowError("Please enter your username");
+                ShowFailure("请输入账号");
                 return;
             }
             if (usernameTrimmed.Length < MinUsernameLength)
             {
-                ShowError(string.Format("Username must be at least {0} characters", MinUsernameLength));
+                ShowFailure($"账号至少需要 {MinUsernameLength} 个字符");
                 return;
             }
             if (string.IsNullOrWhiteSpace(_password))
             {
-                ShowError("Please enter your password");
+                ShowFailure("请输入密码");
                 return;
             }
             if (_password.Length < MinPasswordLength)
             {
-                ShowError(string.Format("Password must be at least {0} characters", MinPasswordLength));
+                ShowFailure($"密码至少需要 {MinPasswordLength} 个字符");
                 return;
             }
             ClearStatus();
@@ -134,22 +130,8 @@ namespace BigWorldClient.UI.Panels
         private void OnLoginResult(Events.LoginResultEvent evt)
         {
             IsSubmitting = false;
-            if (evt.Success)
-            {
-                StatusText = evt.Message;
-                HasError = false;
-            }
-            else
-            {
-                StatusText = evt.Message;
-                HasError = true;
-            }
-        }
-
-        private void ShowError(string message)
-        {
-            StatusText = message;
-            HasError = true;
+            StatusText = evt.Message;
+            HasError = !evt.Success;
         }
 
         private void ClearStatus()

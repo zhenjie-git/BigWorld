@@ -47,11 +47,13 @@ namespace BigWorldClient
         {
             _center = ResolveZone(centerSceneID);
             var ui = UIManager.Instance;
-            bool hasLoading = withLoadingPanel && ui != null && ui.HasPanel(PanelIds.Loading);
-            if (hasLoading)
+            LoadingPanel loading = null;
+            if (withLoadingPanel && ui != null)
             {
-                ui.OpenPanel(PanelIds.Loading, $"Loading {_map?.MapName ?? centerSceneID.ToString()}...");
-                yield return null;
+                ui.OpenPanel(PanelIds.Loading, _map?.MapName ?? centerSceneID.ToString());
+                while (ui.IsPanelLoading(PanelIds.Loading))
+                    yield return null;
+                loading = ui.GetPanel<LoadingPanel>(PanelIds.Loading);
             }
 
             var queue = new List<ZoneInfo> { _center };
@@ -65,21 +67,21 @@ namespace BigWorldClient
                 if (op == null)
                     continue;
                 while (!op.isDone)
+                {
+                    if (loading != null)
+                        loading.SetProgress((done + op.progress) / queue.Count);
                     yield return null;
+                }
                 _loaded.Add(zone.Name);
                 if (i > 0)
                     DisableDuplicateSceneEssentials();
                 done++;
 
-                if (hasLoading)
-                {
-                    var loading = ui.GetPanel<LoadingPanel>(PanelIds.Loading);
-                    if (loading != null)
-                        loading.SetProgress(done / (float)queue.Count);
-                }
+                if (loading != null)
+                    loading.SetProgress(done / (float)queue.Count);
             }
 
-            if (hasLoading)
+            if (loading != null)
                 ui.HidePanel(PanelIds.Loading);
             InitialReady = true;
         }

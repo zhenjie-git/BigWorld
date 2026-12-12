@@ -2,9 +2,9 @@ namespace BigWorldClient.UI.Framework
 {
     public enum UILayer
     {
-        Background = 0,
-        Normal = 1,
-        Popup = 2,
-        Top = 3
+        HUD = 0,
+        Main = 1,
+        Secondary = 2,
+        Popup = 3
     }
 }

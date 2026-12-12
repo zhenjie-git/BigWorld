@@ -1,24 +1,20 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace BigWorldClient.UI.Framework
 {
     public class UILayerController : MonoBehaviour
     {
         [SerializeField] private UILayer _layerType;
-        [SerializeField] private int _baseSortOrder = 0;
-        [SerializeField] private bool _dimBackground = false;
-        [SerializeField] private float _dimAlpha = 0.45f;
+        [SerializeField] private GameObject _blocker;
 
         public UILayer LayerType { get { return _layerType; } }
-        public bool DimBackground { get { return _dimBackground; } }
+        public bool DimBackground => _blocker != null;
         public Canvas Canvas { get; private set; }
         public int PanelCount { get { return _panelStack.Count; } }
 
         private readonly List<BasePanel> _panelStack = new List<BasePanel>();
-        private GameObject _blocker;
 
         public event Action<BasePanel> OnPanelHidden;
         public event Action StackChanged;
@@ -26,23 +22,7 @@ namespace BigWorldClient.UI.Framework
         private void Awake()
         {
             Canvas = GetComponent<Canvas>();
-            if (Canvas == null)
-                Canvas = gameObject.AddComponent<Canvas>();
-            Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            Canvas.sortingOrder = _baseSortOrder;
-
-            var scaler = GetComponent<CanvasScaler>();
-            if (scaler == null)
-            {
-                scaler = gameObject.AddComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920, 1080);
-                scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-                scaler.matchWidthOrHeight = 0.5f;
-            }
-
-            if (GetComponent<GraphicRaycaster>() == null)
-                gameObject.AddComponent<GraphicRaycaster>();
+            UpdateBlocker();
         }
 
         public void Push(BasePanel panel)
@@ -143,28 +123,8 @@ namespace BigWorldClient.UI.Framework
 
         private void UpdateBlocker()
         {
-            bool need = _dimBackground && _panelStack.Count > 0;
-            if (!need)
-            {
-                if (_blocker != null) _blocker.SetActive(false);
-                return;
-            }
-
-            if (_blocker == null)
-            {
-                _blocker = new GameObject("Blocker");
-                var image = _blocker.AddComponent<Image>();
-                image.color = new Color(0f, 0f, 0f, _dimAlpha);
-                image.raycastTarget = true;
-                var rt = _blocker.GetComponent<RectTransform>();
-                rt.SetParent(transform, false);
-                rt.anchorMin = Vector2.zero;
-                rt.anchorMax = Vector2.one;
-                rt.offsetMin = Vector2.zero;
-                rt.offsetMax = Vector2.zero;
-            }
-            _blocker.SetActive(true);
-            _blocker.transform.SetAsFirstSibling();
+            if (_blocker != null)
+                _blocker.SetActive(_panelStack.Count > 0);
         }
     }
 }
