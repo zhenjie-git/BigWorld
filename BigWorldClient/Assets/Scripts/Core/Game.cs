@@ -29,7 +29,7 @@ namespace BigWorldClient
         private GameScene _currentScene;
         private string _currentWorldId;
 
-        public PlayerController ActiveController { get; private set; }
+        public Character ActiveCharacter { get; private set; }
 
         private bool SceneReady => _currentScene != null && _currentScene.Loaded;
 
@@ -113,39 +113,34 @@ namespace BigWorldClient
                 return;
             }
 
-            bool worldChanged = !string.IsNullOrEmpty(_currentWorldId) && player.WorldId != _currentWorldId;
             ApplyWorldId(player.WorldId);
 
             if (_currentScene != null && sceneID.Template() == _currentScene.Template && player.Seamless)
             {
-                if (worldChanged)
-                    RemotePlayerManager.Instance?.ClearAll();
                 _currentScene.UpdateCenterZone(sceneID);
-                ActiveController?.Predictor?.ResendPending();
+                ActiveCharacter?.MoveComponent.ResendPending();
                 return;
             }
 
-            if (ActiveController != null)
-                ActiveController.gameObject.SetActive(false);
+            if (ActiveCharacter != null)
+                ActiveCharacter.gameObject.SetActive(false);
 
             ReleaseCurrentScene();
 
             Vector3 serverSpawn = new Vector3((float)player.X, 0f, (float)player.Z);
             _currentScene = SceneMgr.Instance.CreateScene(sceneID, serverSpawn, PlayerConfigTable.Instance.VoxelMaxStepHeight);
-            RemotePlayerManager.Instance?.ClearAll();
             _currentScene.PlayerPrefabPath = _playerPrefabPath;
             _currentScene.SceneEntered = OnSceneEntered;
             _currentScene.LoadAsync();
         }
 
-        private void OnSceneEntered(GameScene scene, PlayerController controller)
+        private void OnSceneEntered(GameScene scene, Character character)
         {
-            if (controller == null) return;
+            if (character == null) return;
 
-            ActiveController = controller;
-            RemotePlayerManager.EnsureInstance();
-            scene.ActivatePlayer(controller, _currentWorldId);
-            UIManager.Instance.OpenPanel(PanelIds.Mimimap, controller);
+            ActiveCharacter = character;
+            scene.ActivatePlayer(character, _currentWorldId);
+            UIManager.Instance.OpenPanel(PanelIds.Mimimap, character);
         }
 
         private void ReleaseCurrentScene()
@@ -155,14 +150,14 @@ namespace BigWorldClient
             _currentScene.UnloadZones();
             SceneMgr.Instance.RemoveScene(_currentScene.Template);
             _currentScene = null;
-            ActiveController = null;
+            ActiveCharacter = null;
         }
 
         private void ApplyWorldId(string worldId)
         {
             _currentWorldId = worldId;
-            if (ActiveController != null)
-                ActiveController.Player.WorldId = worldId;
+            if (ActiveCharacter != null)
+                ActiveCharacter.WorldId = worldId;
         }
 
         private void OnSessionEnded(SessionEndedEvent evt)
@@ -172,16 +167,18 @@ namespace BigWorldClient
 
         private void Update()
         {
-            if (ActiveController == null) return;
+            if (ActiveCharacter == null || !ActiveCharacter.isActiveAndEnabled) return;
+            if (GameNetworkManager.Instance.Clock.IsSynced)
+                ActiveCharacter.OnUpdate();
+
             _currentScene?.UpdateCenterFromPosition(
-                ActiveController.transform.position.x, ActiveController.transform.position.z);
+                ActiveCharacter.transform.position.x, ActiveCharacter.transform.position.z);
         }
 
         private void ReturnToEntry()
         {
             ReleaseCurrentScene();
             _currentWorldId = null;
-            RemotePlayerManager.Instance?.ClearAll();
 
             SceneManager.LoadScene(_entrySceneName, LoadSceneMode.Single);
         }

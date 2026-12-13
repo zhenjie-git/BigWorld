@@ -10,7 +10,6 @@ type PhaseEntryT struct {
 	Phase string `json:"phase"`
 	AcceptsMoveInput bool `json:"accepts_move_input"`
 	Simulates bool `json:"simulates"`
-	JoinsAoi bool `json:"joins_aoi"`
 	SendsMoveRsp bool `json:"sends_move_rsp"`
 	CanStartTravel bool `json:"can_start_travel"`
 	SavesToDb bool `json:"saves_to_db"`
@@ -35,7 +34,6 @@ func (t *PhaseEntryT) Pack(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	PhaseEntryAddPhase(builder, phaseOffset)
 	PhaseEntryAddAcceptsMoveInput(builder, t.AcceptsMoveInput)
 	PhaseEntryAddSimulates(builder, t.Simulates)
-	PhaseEntryAddJoinsAoi(builder, t.JoinsAoi)
 	PhaseEntryAddSendsMoveRsp(builder, t.SendsMoveRsp)
 	PhaseEntryAddCanStartTravel(builder, t.CanStartTravel)
 	PhaseEntryAddSavesToDb(builder, t.SavesToDb)
@@ -53,7 +51,6 @@ func (rcv *PhaseEntry) UnPackTo(t *PhaseEntryT) {
 	t.Phase = string(rcv.Phase())
 	t.AcceptsMoveInput = rcv.AcceptsMoveInput()
 	t.Simulates = rcv.Simulates()
-	t.JoinsAoi = rcv.JoinsAoi()
 	t.SendsMoveRsp = rcv.SendsMoveRsp()
 	t.CanStartTravel = rcv.CanStartTravel()
 	t.SavesToDb = rcv.SavesToDb()
@@ -142,7 +139,7 @@ func (rcv *PhaseEntry) MutateSimulates(n bool) bool {
 	return rcv._tab.MutateBoolSlot(8, n)
 }
 
-func (rcv *PhaseEntry) JoinsAoi() bool {
+func (rcv *PhaseEntry) SendsMoveRsp() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(10))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -150,11 +147,11 @@ func (rcv *PhaseEntry) JoinsAoi() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateJoinsAoi(n bool) bool {
+func (rcv *PhaseEntry) MutateSendsMoveRsp(n bool) bool {
 	return rcv._tab.MutateBoolSlot(10, n)
 }
 
-func (rcv *PhaseEntry) SendsMoveRsp() bool {
+func (rcv *PhaseEntry) CanStartTravel() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(12))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -162,11 +159,11 @@ func (rcv *PhaseEntry) SendsMoveRsp() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateSendsMoveRsp(n bool) bool {
+func (rcv *PhaseEntry) MutateCanStartTravel(n bool) bool {
 	return rcv._tab.MutateBoolSlot(12, n)
 }
 
-func (rcv *PhaseEntry) CanStartTravel() bool {
+func (rcv *PhaseEntry) SavesToDb() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -174,11 +171,11 @@ func (rcv *PhaseEntry) CanStartTravel() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateCanStartTravel(n bool) bool {
+func (rcv *PhaseEntry) MutateSavesToDb(n bool) bool {
 	return rcv._tab.MutateBoolSlot(14, n)
 }
 
-func (rcv *PhaseEntry) SavesToDb() bool {
+func (rcv *PhaseEntry) ForcesMoveIdle() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -186,11 +183,11 @@ func (rcv *PhaseEntry) SavesToDb() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateSavesToDb(n bool) bool {
+func (rcv *PhaseEntry) MutateForcesMoveIdle(n bool) bool {
 	return rcv._tab.MutateBoolSlot(16, n)
 }
 
-func (rcv *PhaseEntry) ForcesMoveIdle() bool {
+func (rcv *PhaseEntry) Active() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(18))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -198,11 +195,11 @@ func (rcv *PhaseEntry) ForcesMoveIdle() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateForcesMoveIdle(n bool) bool {
+func (rcv *PhaseEntry) MutateActive(n bool) bool {
 	return rcv._tab.MutateBoolSlot(18, n)
 }
 
-func (rcv *PhaseEntry) Active() bool {
+func (rcv *PhaseEntry) TeleportFrozen() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -210,11 +207,11 @@ func (rcv *PhaseEntry) Active() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateActive(n bool) bool {
+func (rcv *PhaseEntry) MutateTeleportFrozen(n bool) bool {
 	return rcv._tab.MutateBoolSlot(20, n)
 }
 
-func (rcv *PhaseEntry) TeleportFrozen() bool {
+func (rcv *PhaseEntry) ZoneHandoff() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -222,11 +219,11 @@ func (rcv *PhaseEntry) TeleportFrozen() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateTeleportFrozen(n bool) bool {
+func (rcv *PhaseEntry) MutateZoneHandoff(n bool) bool {
 	return rcv._tab.MutateBoolSlot(22, n)
 }
 
-func (rcv *PhaseEntry) ZoneHandoff() bool {
+func (rcv *PhaseEntry) WorldHandoff() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -234,11 +231,11 @@ func (rcv *PhaseEntry) ZoneHandoff() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateZoneHandoff(n bool) bool {
+func (rcv *PhaseEntry) MutateWorldHandoff(n bool) bool {
 	return rcv._tab.MutateBoolSlot(24, n)
 }
 
-func (rcv *PhaseEntry) WorldHandoff() bool {
+func (rcv *PhaseEntry) Arriving() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(26))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -246,11 +243,11 @@ func (rcv *PhaseEntry) WorldHandoff() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateWorldHandoff(n bool) bool {
+func (rcv *PhaseEntry) MutateArriving(n bool) bool {
 	return rcv._tab.MutateBoolSlot(26, n)
 }
 
-func (rcv *PhaseEntry) Arriving() bool {
+func (rcv *PhaseEntry) ArrivingFrozen() bool {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(28))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
@@ -258,24 +255,12 @@ func (rcv *PhaseEntry) Arriving() bool {
 	return false
 }
 
-func (rcv *PhaseEntry) MutateArriving(n bool) bool {
+func (rcv *PhaseEntry) MutateArrivingFrozen(n bool) bool {
 	return rcv._tab.MutateBoolSlot(28, n)
 }
 
-func (rcv *PhaseEntry) ArrivingFrozen() bool {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(30))
-	if o != 0 {
-		return rcv._tab.GetBool(o + rcv._tab.Pos)
-	}
-	return false
-}
-
-func (rcv *PhaseEntry) MutateArrivingFrozen(n bool) bool {
-	return rcv._tab.MutateBoolSlot(30, n)
-}
-
 func PhaseEntryStart(builder *flatbuffers.Builder) {
-	builder.StartObject(14)
+	builder.StartObject(13)
 }
 func PhaseEntryAddPhase(builder *flatbuffers.Builder, phase flatbuffers.UOffsetT) {
 	builder.PrependUOffsetTSlot(0, flatbuffers.UOffsetT(phase), 0)
@@ -286,38 +271,35 @@ func PhaseEntryAddAcceptsMoveInput(builder *flatbuffers.Builder, acceptsMoveInpu
 func PhaseEntryAddSimulates(builder *flatbuffers.Builder, simulates bool) {
 	builder.PrependBoolSlot(2, simulates, false)
 }
-func PhaseEntryAddJoinsAoi(builder *flatbuffers.Builder, joinsAoi bool) {
-	builder.PrependBoolSlot(3, joinsAoi, false)
-}
 func PhaseEntryAddSendsMoveRsp(builder *flatbuffers.Builder, sendsMoveRsp bool) {
-	builder.PrependBoolSlot(4, sendsMoveRsp, false)
+	builder.PrependBoolSlot(3, sendsMoveRsp, false)
 }
 func PhaseEntryAddCanStartTravel(builder *flatbuffers.Builder, canStartTravel bool) {
-	builder.PrependBoolSlot(5, canStartTravel, false)
+	builder.PrependBoolSlot(4, canStartTravel, false)
 }
 func PhaseEntryAddSavesToDb(builder *flatbuffers.Builder, savesToDb bool) {
-	builder.PrependBoolSlot(6, savesToDb, false)
+	builder.PrependBoolSlot(5, savesToDb, false)
 }
 func PhaseEntryAddForcesMoveIdle(builder *flatbuffers.Builder, forcesMoveIdle bool) {
-	builder.PrependBoolSlot(7, forcesMoveIdle, false)
+	builder.PrependBoolSlot(6, forcesMoveIdle, false)
 }
 func PhaseEntryAddActive(builder *flatbuffers.Builder, active bool) {
-	builder.PrependBoolSlot(8, active, false)
+	builder.PrependBoolSlot(7, active, false)
 }
 func PhaseEntryAddTeleportFrozen(builder *flatbuffers.Builder, teleportFrozen bool) {
-	builder.PrependBoolSlot(9, teleportFrozen, false)
+	builder.PrependBoolSlot(8, teleportFrozen, false)
 }
 func PhaseEntryAddZoneHandoff(builder *flatbuffers.Builder, zoneHandoff bool) {
-	builder.PrependBoolSlot(10, zoneHandoff, false)
+	builder.PrependBoolSlot(9, zoneHandoff, false)
 }
 func PhaseEntryAddWorldHandoff(builder *flatbuffers.Builder, worldHandoff bool) {
-	builder.PrependBoolSlot(11, worldHandoff, false)
+	builder.PrependBoolSlot(10, worldHandoff, false)
 }
 func PhaseEntryAddArriving(builder *flatbuffers.Builder, arriving bool) {
-	builder.PrependBoolSlot(12, arriving, false)
+	builder.PrependBoolSlot(11, arriving, false)
 }
 func PhaseEntryAddArrivingFrozen(builder *flatbuffers.Builder, arrivingFrozen bool) {
-	builder.PrependBoolSlot(13, arrivingFrozen, false)
+	builder.PrependBoolSlot(12, arrivingFrozen, false)
 }
 func PhaseEntryEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

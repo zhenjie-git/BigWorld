@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using System;
+using BigWorldClient.Network;
 using UnityEngine;
 
 namespace BigWorldClient
@@ -15,7 +16,7 @@ namespace BigWorldClient
 
         public string MapName { get; }
 
-        public float MaxStepHeight { get; }
+        public SceneVoxelGrid Voxels { get; }
 
         public Vector3 ServerSpawn { get; }
 
@@ -23,14 +24,13 @@ namespace BigWorldClient
 
         public string PlayerPrefabPath { get; set; }
 
-        public Action<GameScene, PlayerController> SceneEntered { get; set; }
-
-        public List<VoxelGridData> VoxelGrids { get; } = new();
+        public Action<GameScene, Character> SceneEntered { get; set; }
 
         readonly MonoBehaviour _runner;
         readonly Dictionary<string, VoxelGridData> _voxelByZone = new();
         SceneStreamer _streamer;
         bool _unloadStarted;
+        private Character _player;
 
         public GameScene(SceneID serverScene, Vector3 serverSpawn, MonoBehaviour coroutineRunner, float maxStepHeight)
         {
@@ -39,7 +39,7 @@ namespace BigWorldClient
             MapName = ZoneTable.MapNameOf(serverScene);
             ServerSpawn = serverSpawn;
             _runner = coroutineRunner;
-            MaxStepHeight = maxStepHeight;
+            Voxels = new SceneVoxelGrid(maxStepHeight);
             _streamer = new SceneStreamer(Template, MapName, _runner);
         }
 
@@ -59,6 +59,8 @@ namespace BigWorldClient
             }
 
             yield return _streamer.LoadInitial(ServerScene, true);
+            while (!_unloadStarted && !GameNetworkManager.Instance.Clock.IsSynced)
+                yield return null;
             if (_unloadStarted) yield break;
 
             WorldPortalVisuals.EnsureForScene(MapName);
@@ -68,34 +70,30 @@ namespace BigWorldClient
             SceneEntered?.Invoke(this, SpawnPlayer(prefab));
         }
 
-        public PlayerController SpawnPlayer(GameObject prefab)
+        public Character SpawnPlayer(GameObject prefab)
         {
-            var existing = UnityEngine.Object.FindObjectOfType<PlayerController>();
-            if (existing != null)
-                return existing;
-
-            if (prefab == null)
+            if (_player != null) return _player;
+            if (prefab == null || !prefab.TryGetComponent(out Character character))
+            {
+                Debug.LogError($"[GameScene] 无法加载角色预制体或缺少 Character 组件 {PlayerPrefabPath}");
                 return null;
+            }
 
-            var playerGO = UnityEngine.Object.Instantiate(prefab, ServerSpawn, Quaternion.identity);
-            playerGO.name = "Player";
-            return playerGO.GetComponent<PlayerController>();
+            _player = UnityEngine.Object.Instantiate(character, ServerSpawn, Quaternion.identity);
+            _player.name = "Player";
+            return _player;
         }
 
-        public void ActivatePlayer(PlayerController controller, string worldId)
+        public void ActivatePlayer(Character character, string worldId)
         {
-            controller.Player.SceneTemplate = Template;
-            controller.Player.WorldId = worldId;
-            controller.InitPrediction(ServerSpawn.x, ServerSpawn.z);
+            character.SceneTemplate = Template;
+            character.WorldId = worldId;
+            character.InitLocal(Voxels, ServerSpawn.x, ServerSpawn.z);
 
             var cameraController = UnityEngine.Object.FindObjectOfType<CameraController>();
-            if (cameraController != null)
-            {
-                var cameraLookPoint = controller.transform.Find("CameraLookPoint");
-                cameraController.SetTarget(cameraLookPoint != null
-                    ? cameraLookPoint.transform
-                    : controller.transform);
-            }
+            if (cameraController == null) return;
+            var lookPoint = character.transform.Find("CameraLookPoint");
+            cameraController.SetTarget(lookPoint != null ? lookPoint : character.transform);
         }
 
         public void UpdateCenterZone(SceneID sceneID)
@@ -141,7 +139,7 @@ namespace BigWorldClient
                 return;
             }
             _voxelByZone[zone.Name] = grid;
-            VoxelGrids.Add(grid);
+            Voxels.AddGrid(grid);
         }
     }
 }

@@ -8,21 +8,21 @@ import (
 	"bigworld/common"
 )
 
-type sceneMgr struct {
-	scenes       map[config.SceneID]*scene
-	grids        map[string]*voxelGrid
+type SceneMgr struct {
+	scenes       map[config.SceneID]*Scene
+	grids        map[string]*VoxelGrid
 	defaultScene config.SceneID
 	voxelDir     string
 }
 
-func NewSceneMgr(id string, cfg common.ServerConfig) *sceneMgr {
+func NewSceneMgr(id string, cfg common.ServerConfig) *SceneMgr {
 	if err := config.SceneConfig().Load(cfg.SceneConfigFile); err != nil {
 		log.Fatalf("[world %s] scene config %q failed to load: %v", id, cfg.SceneConfigFile, err)
 	}
 
-	m := &sceneMgr{
-		scenes:       make(map[config.SceneID]*scene),
-		grids:        make(map[string]*voxelGrid),
+	m := &SceneMgr{
+		scenes:       make(map[config.SceneID]*Scene),
+		grids:        make(map[string]*VoxelGrid),
 		defaultScene: config.SceneConfig().DefaultSceneID(),
 		voxelDir:     filepath.Dir(filepath.Dir(cfg.SceneConfigFile)),
 	}
@@ -32,7 +32,7 @@ func NewSceneMgr(id string, cfg common.ServerConfig) *sceneMgr {
 	return m
 }
 
-func (m *sceneMgr) NewInstance(sceneID config.SceneID) *scene {
+func (m *SceneMgr) NewInstance(sceneID config.SceneID) *Scene {
 	if sc, ok := m.scenes[sceneID]; ok {
 		return sc
 	}
@@ -47,7 +47,7 @@ func (m *sceneMgr) NewInstance(sceneID config.SceneID) *scene {
 	return sc
 }
 
-func (m *sceneMgr) GetOrCreate(sceneID config.SceneID) *scene {
+func (m *SceneMgr) GetOrCreate(sceneID config.SceneID) *Scene {
 	if _, ok := config.SceneConfig().Get(sceneID); !ok {
 		if sceneID.Valid() {
 			log.Printf("[scene] WARN: scene %d(%s) not configured, fallback to default %s",
@@ -58,27 +58,19 @@ func (m *sceneMgr) GetOrCreate(sceneID config.SceneID) *scene {
 	return m.NewInstance(sceneID)
 }
 
-func (m *sceneMgr) CreateInstance(sceneID config.SceneID) *scene {
+func (m *SceneMgr) CreateInstance(sceneID config.SceneID) *Scene {
 	if _, ok := config.SceneConfig().Get(sceneID); !ok {
 		return nil
 	}
 	return m.NewInstance(config.SceneConfig().NextInstance(sceneID))
 }
 
-func (m *sceneMgr) Has(sceneID config.SceneID) bool {
+func (m *SceneMgr) Has(sceneID config.SceneID) bool {
 	_, ok := m.scenes[sceneID]
 	return ok
 }
 
-func (m *sceneMgr) PlayerCount(sceneID config.SceneID) int {
-	sc, ok := m.scenes[sceneID]
-	if !ok {
-		return 0
-	}
-	return len(sc.Players)
-}
-
-func (m *sceneMgr) GridFor(sceneName string) *voxelGrid {
+func (m *SceneMgr) GridFor(sceneName string) *VoxelGrid {
 	if g, ok := m.grids[sceneName]; ok {
 		return g
 	}

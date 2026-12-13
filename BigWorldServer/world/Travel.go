@@ -12,7 +12,7 @@ const teleportFreezeMs int64 = 5000
 const zoneTransferCooldown = 500 * time.Millisecond
 const zoneHysteresis = 0.25
 
-type zoneTrigger struct {
+type ZoneTrigger struct {
 	fromTemplate int
 	toScene      config.SceneID
 	toName       string
@@ -33,8 +33,8 @@ func zoneDepth(entry config.SceneEntry, x, z float64) float64 {
 	return depth
 }
 
-func resolveTriggers(triggers []common.SceneTriggerConfig) []zoneTrigger {
-	var resolved []zoneTrigger
+func resolveTriggers(triggers []common.SceneTriggerConfig) []ZoneTrigger {
+	var resolved []ZoneTrigger
 	for _, trigger := range triggers {
 		from, ok := config.SceneConfig().GetByName(trigger.FromScene)
 		if !ok {
@@ -46,7 +46,7 @@ func resolveTriggers(triggers []common.SceneTriggerConfig) []zoneTrigger {
 			log.Printf("[world] WARN: trigger to_scene %q 不在 scene_config，忽略", trigger.ToScene)
 			continue
 		}
-		resolved = append(resolved, zoneTrigger{
+		resolved = append(resolved, ZoneTrigger{
 			fromTemplate: from.Template,
 			toScene:      config.SceneIDFromMain(to.MainID, config.MainInstance),
 			toName:       to.Name,
@@ -56,12 +56,9 @@ func resolveTriggers(triggers []common.SceneTriggerConfig) []zoneTrigger {
 	return resolved
 }
 
-func (ss *worldServer) CheckZoneBoundaries(now time.Time) {
+func (ss *WorldServer) CheckZoneBoundaries(now time.Time) {
 	for _, e := range ss.players {
-		if e == nil || e.Scene == nil || !e.Phase.CanStartTravel() {
-			continue
-		}
-		if e.moveStateBlocksTravel() {
+		if e == nil || e.Scene == nil || !e.StateComponent.CanCrossZone() {
 			continue
 		}
 		if !e.TransferCooldown.IsZero() && now.Before(e.TransferCooldown) {
@@ -78,9 +75,9 @@ func (ss *worldServer) CheckZoneBoundaries(now time.Time) {
 	}
 }
 
-func (ss *worldServer) CheckSceneTriggers(now time.Time) {
+func (ss *WorldServer) CheckSceneTriggers(now time.Time) {
 	for _, e := range ss.players {
-		if e == nil || e.Scene == nil || !e.Phase.CanStartTravel() {
+		if e == nil || e.Scene == nil || !e.StateComponent.CanStartTravel() {
 			continue
 		}
 		if !e.TransferCooldown.IsZero() && now.Before(e.TransferCooldown) {
@@ -102,7 +99,7 @@ func (ss *worldServer) CheckSceneTriggers(now time.Time) {
 	}
 }
 
-func triggerSpawn(trigger zoneTrigger) (float64, float64) {
+func triggerSpawn(trigger ZoneTrigger) (float64, float64) {
 	entry, ok := config.SceneConfig().GetByName(trigger.toName)
 	if !ok {
 		return 0, 0
@@ -117,15 +114,16 @@ func triggerSpawn(trigger zoneTrigger) (float64, float64) {
 	return toX, toZ
 }
 
-func (ss *worldServer) ClearExpiredTransfers(now time.Time) {
+func (ss *WorldServer) ClearExpiredTransfers(now time.Time) {
+	nowMs := now.UnixMilli()
 	for _, e := range ss.players {
-		if e != nil && e.Phase == PhaseTeleportFrozen && now.UnixMilli() >= e.PhaseUntilMs {
-			ss.applyPhase(e, PhaseActive)
+		if e != nil {
+			e.StateComponent.clearExpiredTeleportFreeze(nowMs)
 		}
 	}
 }
 
-func (ss *worldServer) TransferEntityZoneLocal(e *playerEntity, targetID config.SceneID, now time.Time) bool {
+func (ss *WorldServer) TransferEntityZoneLocal(e *Character, targetID config.SceneID, now time.Time) bool {
 	if e == nil || e.Scene == nil || e.Scene.SceneID == targetID {
 		return false
 	}
@@ -151,8 +149,8 @@ func (ss *worldServer) TransferEntityZoneLocal(e *playerEntity, targetID config.
 	return true
 }
 
-func (ss *worldServer) TransferEntityToScene(e *playerEntity, targetID config.SceneID, toX, toZ float64, now time.Time) bool {
-	if e == nil || e.Scene == nil || !e.Phase.CanStartTravel() || e.Scene.SceneID == targetID {
+func (ss *WorldServer) TransferEntityToScene(e *Character, targetID config.SceneID, toX, toZ float64, now time.Time) bool {
+	if e == nil || e.Scene == nil || !e.StateComponent.CanStartTravel() || e.Scene.SceneID == targetID {
 		return false
 	}
 	if _, ok := config.SceneConfig().Get(targetID); !ok {
@@ -175,7 +173,7 @@ func (ss *worldServer) TransferEntityToScene(e *playerEntity, targetID config.Sc
 	e.Z = z
 	e.VoxelK = k
 	e.Y = target.voxelGrid.SurfaceHeight(x, z, k)
-	ss.beginTeleportFreeze(e, now.UnixMilli()+teleportFreezeMs)
+	e.StateComponent.beginTeleportFreeze(now.UnixMilli() + teleportFreezeMs)
 	target.Players[e.PlayerID] = e
 	ss.SavePlayer(e)
 	ss.SendEnterSceneNotify(e, target, false)
@@ -183,7 +181,7 @@ func (ss *worldServer) TransferEntityToScene(e *playerEntity, targetID config.Sc
 	return true
 }
 
-func (ss *worldServer) SendEnterSceneNotify(e *playerEntity, target *scene, seamless bool) {
+func (ss *WorldServer) SendEnterSceneNotify(e *Character, target *Scene, seamless bool) {
 	if e.GatewayConn == nil {
 		log.Printf("[world %s] player %d has no gateway connection for scene notify", ss.ServerID, e.PlayerID)
 		return

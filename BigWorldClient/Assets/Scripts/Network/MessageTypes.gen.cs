@@ -16,8 +16,6 @@ namespace BigWorldClient.Network
         public const int Wd2Gw_CreateEntityRsp = 14;
         public const int Wd2Cli_EnterSceneNotify = 15;
         public const int Wd2Cli_MoveRsp = 17;
-        public const int Cli2Wd_SkillReq = 18;
-        public const int Wd2Cli_SkillRsp = 19;
         public const int Ct2Gw_NewWorldNotify = 20;
         public const int Cli2Gw_LogoutReq = 21;
         public const int Gw2Cli_LogoutRsp = 22;
@@ -75,10 +73,5 @@ namespace BigWorldClient.Network
         public const int Ct2Gw_TransferCommitNotify = 75;
         public const int Ct2Wd_SceneAssignNotify = 76;
         public const int Wd2Ct_SceneAssignAck = 77;
-        public const int Wd2Cli_EntityEnterNotify = 78;
-        public const int Wd2Cli_EntityLeaveNotify = 79;
-        public const int Wd2Cli_EntityMoveEventNotify = 80;
-        public const int Wd2Cli_EntitySnapshotNotify = 81;
-        public const int Wd2Wd_BorderInterestNotify = 82;
     }
 }

@@ -17,8 +17,6 @@ const (
 	Wd2Gw_CreateEntityRsp        MessageType = 14
 	Wd2Cli_EnterSceneNotify      MessageType = 15
 	Wd2Cli_MoveRsp               MessageType = 17
-	Cli2Wd_SkillReq              MessageType = 18
-	Wd2Cli_SkillRsp              MessageType = 19
 	Ct2Gw_NewWorldNotify         MessageType = 20
 	Cli2Gw_LogoutReq             MessageType = 21
 	Gw2Cli_LogoutRsp             MessageType = 22
@@ -76,9 +74,4 @@ const (
 	Ct2Gw_TransferCommitNotify   MessageType = 75
 	Ct2Wd_SceneAssignNotify      MessageType = 76
 	Wd2Ct_SceneAssignAck         MessageType = 77
-	Wd2Cli_EntityEnterNotify     MessageType = 78
-	Wd2Cli_EntityLeaveNotify     MessageType = 79
-	Wd2Cli_EntityMoveEventNotify MessageType = 80
-	Wd2Cli_EntitySnapshotNotify  MessageType = 81
-	Wd2Wd_BorderInterestNotify   MessageType = 82
 )

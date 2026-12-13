@@ -109,6 +109,8 @@ namespace BigWorldClient
         {
             string xlsxPath = Path.Combine(ConfigTableRegistry.GameConfigDir, def.ExcelRelativePath);
             List<string[]> rows = ConfigTableExporter.ReadSheetRows(xlsxPath, def.SheetName);
+            if (def.SelectRows != null)
+                rows = def.SelectRows(xlsxPath, rows);
             if (rows.Count < 2)
                 throw new InvalidOperationException($"{def.SheetName} 缺少表头行");
 

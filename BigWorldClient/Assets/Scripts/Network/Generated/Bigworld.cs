@@ -117,103 +117,82 @@ namespace BigWorldClient.Network.Protocol {
             "aWNrGAkgASgDEiIKBXN0YXRlGAogASgOMhMuYmlnd29ybGQuTW92ZVN0YXRl",
             "Eg8KB3ZveGVsX2sYCyABKAUSEAoIYWlyYm9ybmUYDCABKAgSDQoFZGlyX3gY",
             "DSABKAESDQoFZGlyX3oYDiABKAESEgoKY3VydmVfbm9ybRgPIAEoARIWCg5z",
-            "dGF0ZV9zdGFydF9tcxgQIAEoAxISCgpmYWxsX3ZlbF95GBEgASgBIi8KCFNr",
-            "aWxsUmVxEhEKCXBsYXllcl9pZBgBIAEoBBIQCghza2lsbF9pZBgCIAEoCSI/",
-            "CghTa2lsbFJzcBIPCgdzdWNjZXNzGAEgASgIEhEKCXBsYXllcl9pZBgCIAEo",
-            "BBIPCgdtZXNzYWdlGAMgASgJIiwKEkNsaWVudEhlYXJ0YmVhdFJlcRIWCg5j",
-            "bGllbnRfdGltZV9tcxgBIAEoAyJEChJDbGllbnRIZWFydGJlYXRSc3ASFgoO",
-            "c2VydmVyX3RpbWVfbXMYASABKAMSFgoOY2xpZW50X3RpbWVfbXMYAiABKAMi",
-            "RwoSVmFsaWRhdGVBY2NvdW50UmVxEg4KBnJlcV9pZBgBIAEoBBIPCgdhY2Nv",
-            "dW50GAIgASgJEhAKCHBhc3N3b3JkGAMgASgJIlYKElZhbGlkYXRlQWNjb3Vu",
-            "dFJzcBIOCgZyZXFfaWQYASABKAQSDQoFdmFsaWQYAiABKAgSDwoHbWVzc2Fn",
-            "ZRgDIAEoCRIQCghzY2VuZV9pZBgEIAEoAyIgCg1Mb2FkUGxheWVyUmVxEg8K",
-            "B2FjY291bnQYASABKAkikQEKDUxvYWRQbGF5ZXJSc3ASDQoFZm91bmQYASAB",
-            "KAgSEQoJcGxheWVyX2lkGAIgASgEEg8KB2FjY291bnQYAyABKAkSCQoBeBgE",
-            "IAEoARIJCgF6GAUgASgBEg8KB21lc3NhZ2UYBiABKAkSEAoIc2NlbmVfaWQY",
-            "ByABKAMSFAoMbGVnYWN5X3NjZW5lGAggASgJIlgKClBsYXllckRhdGESEQoJ",
-            "cGxheWVyX2lkGAEgASgEEg8KB2FjY291bnQYAiABKAkSCQoBeBgDIAEoARIJ",
-            "CgF6GAQgASgBEhAKCHNjZW5lX2lkGAUgASgDIkYKDVNhdmVQbGF5ZXJSZXES",
-            "DgoGcmVxX2lkGAEgASgEEiUKB3BsYXllcnMYAiADKAsyFC5iaWd3b3JsZC5Q",
-            "bGF5ZXJEYXRhIkEKDVNhdmVQbGF5ZXJSc3ASDgoGcmVxX2lkGAEgASgEEg8K",
-            "B3N1Y2Nlc3MYAiABKAgSDwoHbWVzc2FnZRgDIAEoCSIdCgtTaHV0ZG93blJl",
-            "cRIOCgZyZWFzb24YASABKAkiLwoLU2h1dGRvd25Sc3ASDwoHc3VjY2VzcxgB",
-            "IAEoCBIPCgdtZXNzYWdlGAIgASgJIiAKDlNodXRkb3duTm90aWZ5Eg4KBnJl",
-            "YXNvbhgBIAEoCSIgCgtTaHV0ZG93bkFjaxIRCglzZXJ2ZXJfaWQYASABKAki",
-            "JwoUU2VydmVyU2h1dGRvd25Ob3RpZnkSDwoHbWVzc2FnZRgBIAEoCSLKAQoS",
-            "VHJhbnNmZXJQcmVwYXJlUmVxEg4KBnJlcV9pZBgBIAEoBBIPCgdhY2NvdW50",
-            "GAIgASgJEhEKCXBsYXllcl9pZBgDIAEoBBISCgpnYXRld2F5X2lkGAQgASgJ",
-            "EhIKCnNlc3Npb25faWQYBSABKAkSFQoNZnJvbV9zY2VuZV9pZBgGIAEoAxIT",
-            "Cgt0b19zY2VuZV9pZBgHIAEoAxIMCgR0b194GAggASgBEgwKBHRvX3oYCSAB",
-            "KAESEAoIc2VhbWxlc3MYCiABKAgi6gEKFlRyYW5zZmVySW5jb21pbmdOb3Rp",
-            "ZnkSEwoLdHJhbnNmZXJfaWQYASABKAkSEQoJcGxheWVyX2lkGAIgASgEEg8K",
-            "B2FjY291bnQYAyABKAkSEgoKZ2F0ZXdheV9pZBgEIAEoCRISCgpzZXNzaW9u",
-            "X2lkGAUgASgJEhUKDWZyb21fd29ybGRfaWQYBiABKAkSFQoNZnJvbV9zY2Vu",
-            "ZV9pZBgHIAEoAxITCgt0b19zY2VuZV9pZBgIIAEoAxIMCgR0b194GAkgASgB",
-            "EgwKBHRvX3oYCiABKAESEAoIc2VhbWxlc3MYCyABKAgiTAoTVHJhbnNmZXJJ",
-            "bmNvbWluZ0FjaxITCgt0cmFuc2Zlcl9pZBgBIAEoCRIPCgdzdWNjZXNzGAIg",
-            "ASgIEg8KB21lc3NhZ2UYAyABKAkiygEKElRyYW5zZmVyUHJlcGFyZVJzcBIO",
-            "CgZyZXFfaWQYASABKAQSDwoHc3VjY2VzcxgCIAEoCBIPCgdtZXNzYWdlGAMg",
-            "ASgJEhMKC3RyYW5zZmVyX2lkGAQgASgJEhMKC3RvX3dvcmxkX2lkGAUgASgJ",
-            "EhUKDXRvX3dvcmxkX2FkZHIYBiABKAkSEwoLdG9fc2NlbmVfaWQYByABKAMS",
-            "DAoEdG9feBgIIAEoARIMCgR0b196GAkgASgBEhAKCHNlYW1sZXNzGAogASgI",
-            "IjcKEFRyYW5zZmVyQWJvcnRSZXESEwoLdHJhbnNmZXJfaWQYASABKAkSDgoG",
-            "cmVhc29uGAIgASgJIn4KEFRyYW5zZmVyUmVhZHlSZXESEwoLdHJhbnNmZXJf",
-            "aWQYASABKAkSDwoHc3VjY2VzcxgCIAEoCBIPCgdtZXNzYWdlGAMgASgJEgkK",
-            "AXgYBCABKAESCQoBehgFIAEoARINCgV3aWR0aBgGIAEoARIOCgZoZWlnaHQY",
-            "ByABKAEiPAoUVHJhbnNmZXJGaW5pc2hOb3RpZnkSEwoLdHJhbnNmZXJfaWQY",
-            "ASABKAkSDwoHc3VjY2VzcxgCIAEoCCJ4CgtNb3ZlSW5wdXRQYhILCgNzZXEY",
-            "ASABKAQSDAoEdGljaxgCIAEoAxIMCgRraW5kGAMgASgNEiIKBXN0YXRlGAQg",
-            "ASgOMhMuYmlnd29ybGQuTW92ZVN0YXRlEg0KBWRpcl94GAUgASgCEg0KBWRp",
-            "cl96GAYgASgCIuUDChFUcmFuc2ZlckVudGl0eVJlcRITCgt0cmFuc2Zlcl9p",
-            "ZBgBIAEoCRIRCglwbGF5ZXJfaWQYAiABKAQSDwoHYWNjb3VudBgDIAEoCRIS",
-            "CgpnYXRld2F5X2lkGAQgASgJEhIKCnNlc3Npb25faWQYBSABKAkSFQoNZnJv",
-            "bV93b3JsZF9pZBgGIAEoCRIVCg1mcm9tX3NjZW5lX2lkGAcgASgDEhMKC3Rv",
-            "X3NjZW5lX2lkGAggASgDEgkKAXgYCSABKAESCQoBehgKIAEoARIQCghzZWFt",
-            "bGVzcxgLIAEoCBIJCgF5GAwgASgBEg8KB3ZveGVsX2sYDSABKAUSEAoIYWly",
-            "Ym9ybmUYDiABKAgSIgoFc3RhdGUYDyABKA4yEy5iaWd3b3JsZC5Nb3ZlU3Rh",
-            "dGUSEgoKbW92ZV9kaXJfeBgQIAEoARISCgptb3ZlX2Rpcl96GBEgASgBEhIK",
-            "CmN1cnZlX25vcm0YEiABKAESFgoOc3RhdGVfc3RhcnRfbXMYEyABKAMSEgoK",
-            "ZmFsbF92ZWxfeRgUIAEoARIQCghzaW1fdGljaxgVIAEoAxIRCglpbnB1dF9z",
-            "ZXEYFiABKAQSJQoGaW5wdXRzGBcgAygLMhUuYmlnd29ybGQuTW92ZUlucHV0",
-            "UGIifwoRVHJhbnNmZXJFbnRpdHlSc3ASEwoLdHJhbnNmZXJfaWQYASABKAkS",
-            "DwoHc3VjY2VzcxgCIAEoCBIPCgdtZXNzYWdlGAMgASgJEgkKAXgYBCABKAES",
-            "CQoBehgFIAEoARINCgV3aWR0aBgGIAEoARIOCgZoZWlnaHQYByABKAEizgEK",
-            "FFRyYW5zZmVyQ29tbWl0Tm90aWZ5EhMKC3RyYW5zZmVyX2lkGAEgASgJEhEK",
-            "CXBsYXllcl9pZBgCIAEoBBIPCgdhY2NvdW50GAMgASgJEhIKCnNlc3Npb25f",
-            "aWQYBCABKAkSEAoId29ybGRfaWQYBSABKAkSEAoIc2NlbmVfaWQYBiABKAMS",
-            "CQoBeBgHIAEoARIJCgF6GAggASgBEg0KBXdpZHRoGAkgASgBEg4KBmhlaWdo",
-            "dBgKIAEoARIQCghzZWFtbGVzcxgLIAEoCCKLAgoNRW50aXR5U3RhdGVQYhIR",
-            "CglwbGF5ZXJfaWQYASABKAQSCQoBeBgCIAEoARIJCgF5GAMgASgBEgkKAXoY",
-            "BCABKAESDwoHdm94ZWxfaxgFIAEoBRIQCghhaXJib3JuZRgGIAEoCBIiCgVz",
-            "dGF0ZRgHIAEoDjITLmJpZ3dvcmxkLk1vdmVTdGF0ZRINCgVkaXJfeBgIIAEo",
-            "ARINCgVkaXJfehgJIAEoARISCgpjdXJ2ZV9ub3JtGAogASgBEhYKDnN0YXRl",
-            "X3N0YXJ0X21zGAsgASgDEhIKCmZhbGxfdmVsX3kYDCABKAESEAoIc2ltX3Rp",
-            "Y2sYDSABKAMSDwoHYWNjb3VudBgOIAEoCSJWChFFbnRpdHlFbnRlck5vdGlm",
-            "eRIYChB0YXJnZXRfcGxheWVyX2lkGAEgASgEEicKBmVudGl0eRgCIAEoCzIX",
-            "LmJpZ3dvcmxkLkVudGl0eVN0YXRlUGIiQAoRRW50aXR5TGVhdmVOb3RpZnkS",
-            "GAoQdGFyZ2V0X3BsYXllcl9pZBgBIAEoBBIRCglwbGF5ZXJfaWQYAiABKAQi",
-            "rAEKFUVudGl0eU1vdmVFdmVudE5vdGlmeRIYChB0YXJnZXRfcGxheWVyX2lk",
-            "GAEgASgEEhEKCXBsYXllcl9pZBgCIAEoBBIMCgRraW5kGAMgASgNEiIKBXN0",
-            "YXRlGAQgASgOMhMuYmlnd29ybGQuTW92ZVN0YXRlEg0KBWRpcl94GAUgASgB",
-            "Eg0KBWRpcl96GAYgASgBEhYKDnNlcnZlcl90aW1lX21zGAcgASgDIlkKFEVu",
-            "dGl0eVNuYXBzaG90Tm90aWZ5EhgKEHRhcmdldF9wbGF5ZXJfaWQYASABKAQS",
-            "JwoGZW50aXR5GAIgASgLMhcuYmlnd29ybGQuRW50aXR5U3RhdGVQYiKGAQoU",
-            "Qm9yZGVySW50ZXJlc3ROb3RpZnkSFQoNZnJvbV93b3JsZF9pZBgBIAEoCRIQ",
-            "CghzY2VuZV9pZBgCIAEoAxIpCghlbnRpdGllcxgDIAMoCzIXLmJpZ3dvcmxk",
-            "LkVudGl0eVN0YXRlUGISGgoScmVtb3ZlZF9wbGF5ZXJfaWRzGAQgAygEIj4K",
-            "EVNjZW5lQXNzaWduTm90aWZ5EhIKCmFkZF9zY2VuZXMYASADKAkSFQoNcmVt",
-            "b3ZlX3NjZW5lcxgCIAMoCSI0Cg5TY2VuZUFzc2lnbkFjaxIRCglzY2VuZV9p",
-            "ZHMYASADKAkSDwoHbWVzc2FnZRgCIAEoCSqAAQoKU2VydmVyVHlwZRISCg5T",
-            "RVJWRVJfSU5WQUxJRBAAEhIKDlNFUlZFUl9DRU5UUkFMEAESEAoMU0VSVkVS",
-            "X1dPUkxEEAISEgoOU0VSVkVSX0dBVEVXQVkQAxIQCgxTRVJWRVJfTE9HSU4Q",
-            "BBISCg5TRVJWRVJfREJQUk9YWRAFKoICCglNb3ZlU3RhdGUSDQoJTU9WRV9J",
-            "RExFEAASDQoJTU9WRV9XQUxLEAESDAoITU9WRV9SVU4QAhIPCgtNT1ZFX1NQ",
-            "UklOVBADEhMKD01PVkVfU1RPUF9MSUdIVBAEEhEKDU1PVkVfU1RPUF9NRUQQ",
-            "BRISCg5NT1ZFX1NUT1BfSEFSRBAGEhMKD01PVkVfTEFORF9MSUdIVBAHEg0K",
-            "CU1PVkVfUk9MTBAJEg0KCU1PVkVfREFTSBAKEhAKDE1PVkVfSlVNUF9VUBAL",
-            "Eg0KCU1PVkVfRkFMTBAMEhIKDk1PVkVfSlVNUF9ET1dOEA0iBAgIEAgqDk1P",
-            "VkVfTEFORF9IQVJEQjZaEmJpZ3dvcmxkL2NvbW1vbi9wYqoCH0JpZ1dvcmxk",
-            "Q2xpZW50Lk5ldHdvcmsuUHJvdG9jb2xiBnByb3RvMw=="));
+            "dGF0ZV9zdGFydF9tcxgQIAEoAxISCgpmYWxsX3ZlbF95GBEgASgBIiwKEkNs",
+            "aWVudEhlYXJ0YmVhdFJlcRIWCg5jbGllbnRfdGltZV9tcxgBIAEoAyJEChJD",
+            "bGllbnRIZWFydGJlYXRSc3ASFgoOc2VydmVyX3RpbWVfbXMYASABKAMSFgoO",
+            "Y2xpZW50X3RpbWVfbXMYAiABKAMiRwoSVmFsaWRhdGVBY2NvdW50UmVxEg4K",
+            "BnJlcV9pZBgBIAEoBBIPCgdhY2NvdW50GAIgASgJEhAKCHBhc3N3b3JkGAMg",
+            "ASgJIlYKElZhbGlkYXRlQWNjb3VudFJzcBIOCgZyZXFfaWQYASABKAQSDQoF",
+            "dmFsaWQYAiABKAgSDwoHbWVzc2FnZRgDIAEoCRIQCghzY2VuZV9pZBgEIAEo",
+            "AyIgCg1Mb2FkUGxheWVyUmVxEg8KB2FjY291bnQYASABKAkikQEKDUxvYWRQ",
+            "bGF5ZXJSc3ASDQoFZm91bmQYASABKAgSEQoJcGxheWVyX2lkGAIgASgEEg8K",
+            "B2FjY291bnQYAyABKAkSCQoBeBgEIAEoARIJCgF6GAUgASgBEg8KB21lc3Nh",
+            "Z2UYBiABKAkSEAoIc2NlbmVfaWQYByABKAMSFAoMbGVnYWN5X3NjZW5lGAgg",
+            "ASgJIlgKClBsYXllckRhdGESEQoJcGxheWVyX2lkGAEgASgEEg8KB2FjY291",
+            "bnQYAiABKAkSCQoBeBgDIAEoARIJCgF6GAQgASgBEhAKCHNjZW5lX2lkGAUg",
+            "ASgDIkYKDVNhdmVQbGF5ZXJSZXESDgoGcmVxX2lkGAEgASgEEiUKB3BsYXll",
+            "cnMYAiADKAsyFC5iaWd3b3JsZC5QbGF5ZXJEYXRhIkEKDVNhdmVQbGF5ZXJS",
+            "c3ASDgoGcmVxX2lkGAEgASgEEg8KB3N1Y2Nlc3MYAiABKAgSDwoHbWVzc2Fn",
+            "ZRgDIAEoCSIdCgtTaHV0ZG93blJlcRIOCgZyZWFzb24YASABKAkiLwoLU2h1",
+            "dGRvd25Sc3ASDwoHc3VjY2VzcxgBIAEoCBIPCgdtZXNzYWdlGAIgASgJIiAK",
+            "DlNodXRkb3duTm90aWZ5Eg4KBnJlYXNvbhgBIAEoCSIgCgtTaHV0ZG93bkFj",
+            "axIRCglzZXJ2ZXJfaWQYASABKAkiJwoUU2VydmVyU2h1dGRvd25Ob3RpZnkS",
+            "DwoHbWVzc2FnZRgBIAEoCSLKAQoSVHJhbnNmZXJQcmVwYXJlUmVxEg4KBnJl",
+            "cV9pZBgBIAEoBBIPCgdhY2NvdW50GAIgASgJEhEKCXBsYXllcl9pZBgDIAEo",
+            "BBISCgpnYXRld2F5X2lkGAQgASgJEhIKCnNlc3Npb25faWQYBSABKAkSFQoN",
+            "ZnJvbV9zY2VuZV9pZBgGIAEoAxITCgt0b19zY2VuZV9pZBgHIAEoAxIMCgR0",
+            "b194GAggASgBEgwKBHRvX3oYCSABKAESEAoIc2VhbWxlc3MYCiABKAgi6gEK",
+            "FlRyYW5zZmVySW5jb21pbmdOb3RpZnkSEwoLdHJhbnNmZXJfaWQYASABKAkS",
+            "EQoJcGxheWVyX2lkGAIgASgEEg8KB2FjY291bnQYAyABKAkSEgoKZ2F0ZXdh",
+            "eV9pZBgEIAEoCRISCgpzZXNzaW9uX2lkGAUgASgJEhUKDWZyb21fd29ybGRf",
+            "aWQYBiABKAkSFQoNZnJvbV9zY2VuZV9pZBgHIAEoAxITCgt0b19zY2VuZV9p",
+            "ZBgIIAEoAxIMCgR0b194GAkgASgBEgwKBHRvX3oYCiABKAESEAoIc2VhbWxl",
+            "c3MYCyABKAgiTAoTVHJhbnNmZXJJbmNvbWluZ0FjaxITCgt0cmFuc2Zlcl9p",
+            "ZBgBIAEoCRIPCgdzdWNjZXNzGAIgASgIEg8KB21lc3NhZ2UYAyABKAkiygEK",
+            "ElRyYW5zZmVyUHJlcGFyZVJzcBIOCgZyZXFfaWQYASABKAQSDwoHc3VjY2Vz",
+            "cxgCIAEoCBIPCgdtZXNzYWdlGAMgASgJEhMKC3RyYW5zZmVyX2lkGAQgASgJ",
+            "EhMKC3RvX3dvcmxkX2lkGAUgASgJEhUKDXRvX3dvcmxkX2FkZHIYBiABKAkS",
+            "EwoLdG9fc2NlbmVfaWQYByABKAMSDAoEdG9feBgIIAEoARIMCgR0b196GAkg",
+            "ASgBEhAKCHNlYW1sZXNzGAogASgIIjcKEFRyYW5zZmVyQWJvcnRSZXESEwoL",
+            "dHJhbnNmZXJfaWQYASABKAkSDgoGcmVhc29uGAIgASgJIn4KEFRyYW5zZmVy",
+            "UmVhZHlSZXESEwoLdHJhbnNmZXJfaWQYASABKAkSDwoHc3VjY2VzcxgCIAEo",
+            "CBIPCgdtZXNzYWdlGAMgASgJEgkKAXgYBCABKAESCQoBehgFIAEoARINCgV3",
+            "aWR0aBgGIAEoARIOCgZoZWlnaHQYByABKAEiPAoUVHJhbnNmZXJGaW5pc2hO",
+            "b3RpZnkSEwoLdHJhbnNmZXJfaWQYASABKAkSDwoHc3VjY2VzcxgCIAEoCCJ4",
+            "CgtNb3ZlSW5wdXRQYhILCgNzZXEYASABKAQSDAoEdGljaxgCIAEoAxIMCgRr",
+            "aW5kGAMgASgNEiIKBXN0YXRlGAQgASgOMhMuYmlnd29ybGQuTW92ZVN0YXRl",
+            "Eg0KBWRpcl94GAUgASgCEg0KBWRpcl96GAYgASgCIuUDChFUcmFuc2ZlckVu",
+            "dGl0eVJlcRITCgt0cmFuc2Zlcl9pZBgBIAEoCRIRCglwbGF5ZXJfaWQYAiAB",
+            "KAQSDwoHYWNjb3VudBgDIAEoCRISCgpnYXRld2F5X2lkGAQgASgJEhIKCnNl",
+            "c3Npb25faWQYBSABKAkSFQoNZnJvbV93b3JsZF9pZBgGIAEoCRIVCg1mcm9t",
+            "X3NjZW5lX2lkGAcgASgDEhMKC3RvX3NjZW5lX2lkGAggASgDEgkKAXgYCSAB",
+            "KAESCQoBehgKIAEoARIQCghzZWFtbGVzcxgLIAEoCBIJCgF5GAwgASgBEg8K",
+            "B3ZveGVsX2sYDSABKAUSEAoIYWlyYm9ybmUYDiABKAgSIgoFc3RhdGUYDyAB",
+            "KA4yEy5iaWd3b3JsZC5Nb3ZlU3RhdGUSEgoKbW92ZV9kaXJfeBgQIAEoARIS",
+            "Cgptb3ZlX2Rpcl96GBEgASgBEhIKCmN1cnZlX25vcm0YEiABKAESFgoOc3Rh",
+            "dGVfc3RhcnRfbXMYEyABKAMSEgoKZmFsbF92ZWxfeRgUIAEoARIQCghzaW1f",
+            "dGljaxgVIAEoAxIRCglpbnB1dF9zZXEYFiABKAQSJQoGaW5wdXRzGBcgAygL",
+            "MhUuYmlnd29ybGQuTW92ZUlucHV0UGIifwoRVHJhbnNmZXJFbnRpdHlSc3AS",
+            "EwoLdHJhbnNmZXJfaWQYASABKAkSDwoHc3VjY2VzcxgCIAEoCBIPCgdtZXNz",
+            "YWdlGAMgASgJEgkKAXgYBCABKAESCQoBehgFIAEoARINCgV3aWR0aBgGIAEo",
+            "ARIOCgZoZWlnaHQYByABKAEizgEKFFRyYW5zZmVyQ29tbWl0Tm90aWZ5EhMK",
+            "C3RyYW5zZmVyX2lkGAEgASgJEhEKCXBsYXllcl9pZBgCIAEoBBIPCgdhY2Nv",
+            "dW50GAMgASgJEhIKCnNlc3Npb25faWQYBCABKAkSEAoId29ybGRfaWQYBSAB",
+            "KAkSEAoIc2NlbmVfaWQYBiABKAMSCQoBeBgHIAEoARIJCgF6GAggASgBEg0K",
+            "BXdpZHRoGAkgASgBEg4KBmhlaWdodBgKIAEoARIQCghzZWFtbGVzcxgLIAEo",
+            "CCI+ChFTY2VuZUFzc2lnbk5vdGlmeRISCgphZGRfc2NlbmVzGAEgAygJEhUK",
+            "DXJlbW92ZV9zY2VuZXMYAiADKAkiNAoOU2NlbmVBc3NpZ25BY2sSEQoJc2Nl",
+            "bmVfaWRzGAEgAygJEg8KB21lc3NhZ2UYAiABKAkqgAEKClNlcnZlclR5cGUS",
+            "EgoOU0VSVkVSX0lOVkFMSUQQABISCg5TRVJWRVJfQ0VOVFJBTBABEhAKDFNF",
+            "UlZFUl9XT1JMRBACEhIKDlNFUlZFUl9HQVRFV0FZEAMSEAoMU0VSVkVSX0xP",
+            "R0lOEAQSEgoOU0VSVkVSX0RCUFJPWFkQBSqCAgoJTW92ZVN0YXRlEg0KCU1P",
+            "VkVfSURMRRAAEg0KCU1PVkVfV0FMSxABEgwKCE1PVkVfUlVOEAISDwoLTU9W",
+            "RV9TUFJJTlQQAxITCg9NT1ZFX1NUT1BfTElHSFQQBBIRCg1NT1ZFX1NUT1Bf",
+            "TUVEEAUSEgoOTU9WRV9TVE9QX0hBUkQQBhITCg9NT1ZFX0xBTkRfTElHSFQQ",
+            "BxINCglNT1ZFX1JPTEwQCRINCglNT1ZFX0RBU0gQChIQCgxNT1ZFX0pVTVBf",
+            "VVAQCxINCglNT1ZFX0ZBTEwQDBISCg5NT1ZFX0pVTVBfRE9XThANIgQICBAI",
+            "Kg5NT1ZFX0xBTkRfSEFSREI2WhJiaWd3b3JsZC9jb21tb24vcGKqAh9CaWdX",
+            "b3JsZENsaWVudC5OZXR3b3JrLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::BigWorldClient.Network.Protocol.ServerType), typeof(global::BigWorldClient.Network.Protocol.MoveState), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -259,8 +238,6 @@ namespace BigWorldClient.Network.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.MoveHaltReq), global::BigWorldClient.Network.Protocol.MoveHaltReq.Parser, new[]{ "PlayerId", "ServerTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.MoveDirChangeReq), global::BigWorldClient.Network.Protocol.MoveDirChangeReq.Parser, new[]{ "PlayerId", "Dir", "ServerTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.MoveRsp), global::BigWorldClient.Network.Protocol.MoveRsp.Parser, new[]{ "Success", "PlayerId", "X", "Z", "Y", "Message", "AckTimeMs", "SimTick", "AckTick", "State", "VoxelK", "Airborne", "DirX", "DirZ", "CurveNorm", "StateStartMs", "FallVelY" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.SkillReq), global::BigWorldClient.Network.Protocol.SkillReq.Parser, new[]{ "PlayerId", "SkillId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.SkillRsp), global::BigWorldClient.Network.Protocol.SkillRsp.Parser, new[]{ "Success", "PlayerId", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.ClientHeartbeatReq), global::BigWorldClient.Network.Protocol.ClientHeartbeatReq.Parser, new[]{ "ClientTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.ClientHeartbeatRsp), global::BigWorldClient.Network.Protocol.ClientHeartbeatRsp.Parser, new[]{ "ServerTimeMs", "ClientTimeMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.ValidateAccountReq), global::BigWorldClient.Network.Protocol.ValidateAccountReq.Parser, new[]{ "ReqId", "Account", "Password" }, null, null, null, null),
@@ -286,12 +263,6 @@ namespace BigWorldClient.Network.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.TransferEntityReq), global::BigWorldClient.Network.Protocol.TransferEntityReq.Parser, new[]{ "TransferId", "PlayerId", "Account", "GatewayId", "SessionId", "FromWorldId", "FromSceneId", "ToSceneId", "X", "Z", "Seamless", "Y", "VoxelK", "Airborne", "State", "MoveDirX", "MoveDirZ", "CurveNorm", "StateStartMs", "FallVelY", "SimTick", "InputSeq", "Inputs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.TransferEntityRsp), global::BigWorldClient.Network.Protocol.TransferEntityRsp.Parser, new[]{ "TransferId", "Success", "Message", "X", "Z", "Width", "Height" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.TransferCommitNotify), global::BigWorldClient.Network.Protocol.TransferCommitNotify.Parser, new[]{ "TransferId", "PlayerId", "Account", "SessionId", "WorldId", "SceneId", "X", "Z", "Width", "Height", "Seamless" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.EntityStatePb), global::BigWorldClient.Network.Protocol.EntityStatePb.Parser, new[]{ "PlayerId", "X", "Y", "Z", "VoxelK", "Airborne", "State", "DirX", "DirZ", "CurveNorm", "StateStartMs", "FallVelY", "SimTick", "Account" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.EntityEnterNotify), global::BigWorldClient.Network.Protocol.EntityEnterNotify.Parser, new[]{ "TargetPlayerId", "Entity" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.EntityLeaveNotify), global::BigWorldClient.Network.Protocol.EntityLeaveNotify.Parser, new[]{ "TargetPlayerId", "PlayerId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.EntityMoveEventNotify), global::BigWorldClient.Network.Protocol.EntityMoveEventNotify.Parser, new[]{ "TargetPlayerId", "PlayerId", "Kind", "State", "DirX", "DirZ", "ServerTimeMs" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.EntitySnapshotNotify), global::BigWorldClient.Network.Protocol.EntitySnapshotNotify.Parser, new[]{ "TargetPlayerId", "Entity" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.BorderInterestNotify), global::BigWorldClient.Network.Protocol.BorderInterestNotify.Parser, new[]{ "FromWorldId", "SceneId", "Entities", "RemovedPlayerIds" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.SceneAssignNotify), global::BigWorldClient.Network.Protocol.SceneAssignNotify.Parser, new[]{ "AddScenes", "RemoveScenes" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::BigWorldClient.Network.Protocol.SceneAssignAck), global::BigWorldClient.Network.Protocol.SceneAssignAck.Parser, new[]{ "SceneIds", "Message" }, null, null, null, null)
           }));
@@ -13906,513 +13877,6 @@ namespace BigWorldClient.Network.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class SkillReq : pb::IMessage<SkillReq>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<SkillReq> _parser = new pb::MessageParser<SkillReq>(() => new SkillReq());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<SkillReq> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[42]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillReq() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillReq(SkillReq other) : this() {
-      playerId_ = other.playerId_;
-      skillId_ = other.skillId_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillReq Clone() {
-      return new SkillReq(this);
-    }
-
-    /// <summary>Field number for the "player_id" field.</summary>
-    public const int PlayerIdFieldNumber = 1;
-    private ulong playerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong PlayerId {
-      get { return playerId_; }
-      set {
-        playerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "skill_id" field.</summary>
-    public const int SkillIdFieldNumber = 2;
-    private string skillId_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string SkillId {
-      get { return skillId_; }
-      set {
-        skillId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as SkillReq);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(SkillReq other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (PlayerId != other.PlayerId) return false;
-      if (SkillId != other.SkillId) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (PlayerId != 0UL) hash ^= PlayerId.GetHashCode();
-      if (SkillId.Length != 0) hash ^= SkillId.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(PlayerId);
-      }
-      if (SkillId.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(SkillId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(PlayerId);
-      }
-      if (SkillId.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteString(SkillId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (PlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PlayerId);
-      }
-      if (SkillId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(SkillId);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(SkillReq other) {
-      if (other == null) {
-        return;
-      }
-      if (other.PlayerId != 0UL) {
-        PlayerId = other.PlayerId;
-      }
-      if (other.SkillId.Length != 0) {
-        SkillId = other.SkillId;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            SkillId = input.ReadString();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            SkillId = input.ReadString();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class SkillRsp : pb::IMessage<SkillRsp>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<SkillRsp> _parser = new pb::MessageParser<SkillRsp>(() => new SkillRsp());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<SkillRsp> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[43]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillRsp() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillRsp(SkillRsp other) : this() {
-      success_ = other.success_;
-      playerId_ = other.playerId_;
-      message_ = other.message_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public SkillRsp Clone() {
-      return new SkillRsp(this);
-    }
-
-    /// <summary>Field number for the "success" field.</summary>
-    public const int SuccessFieldNumber = 1;
-    private bool success_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Success {
-      get { return success_; }
-      set {
-        success_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "player_id" field.</summary>
-    public const int PlayerIdFieldNumber = 2;
-    private ulong playerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong PlayerId {
-      get { return playerId_; }
-      set {
-        playerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "message" field.</summary>
-    public const int MessageFieldNumber = 3;
-    private string message_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Message {
-      get { return message_; }
-      set {
-        message_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as SkillRsp);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(SkillRsp other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (Success != other.Success) return false;
-      if (PlayerId != other.PlayerId) return false;
-      if (Message != other.Message) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (Success != false) hash ^= Success.GetHashCode();
-      if (PlayerId != 0UL) hash ^= PlayerId.GetHashCode();
-      if (Message.Length != 0) hash ^= Message.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (Success != false) {
-        output.WriteRawTag(8);
-        output.WriteBool(Success);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (Message.Length != 0) {
-        output.WriteRawTag(26);
-        output.WriteString(Message);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Success != false) {
-        output.WriteRawTag(8);
-        output.WriteBool(Success);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (Message.Length != 0) {
-        output.WriteRawTag(26);
-        output.WriteString(Message);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (Success != false) {
-        size += 1 + 1;
-      }
-      if (PlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PlayerId);
-      }
-      if (Message.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(SkillRsp other) {
-      if (other == null) {
-        return;
-      }
-      if (other.Success != false) {
-        Success = other.Success;
-      }
-      if (other.PlayerId != 0UL) {
-        PlayerId = other.PlayerId;
-      }
-      if (other.Message.Length != 0) {
-        Message = other.Message;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            Success = input.ReadBool();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 26: {
-            Message = input.ReadString();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            Success = input.ReadBool();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 26: {
-            Message = input.ReadString();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class ClientHeartbeatReq : pb::IMessage<ClientHeartbeatReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14427,7 +13891,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[44]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[42]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14625,7 +14089,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[45]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[43]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -14866,7 +14330,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[46]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[44]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15138,7 +14602,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[47]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[45]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15452,7 +14916,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[48]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[46]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -15650,7 +15114,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[49]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[47]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16110,7 +15574,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[50]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[48]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16456,7 +15920,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[51]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[49]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16683,7 +16147,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[52]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[50]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -16958,7 +16422,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[53]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[51]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17156,7 +16620,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[54]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[52]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17391,7 +16855,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[55]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[53]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17589,7 +17053,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[56]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[54]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17787,7 +17251,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[57]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[55]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -17985,7 +17449,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[58]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[56]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -18516,7 +17980,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[59]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[57]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19084,7 +18548,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[60]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[58]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19356,7 +18820,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[61]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[59]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19887,7 +19351,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[62]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[60]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20122,7 +19586,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[63]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[61]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20542,7 +20006,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[64]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[62]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -20777,7 +20241,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[65]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[63]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -21160,7 +20624,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[66]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[64]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -22161,7 +21625,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[67]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[65]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -22581,7 +22045,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[68]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[66]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -23135,2117 +22599,6 @@ namespace BigWorldClient.Network.Protocol {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EntityStatePb : pb::IMessage<EntityStatePb>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<EntityStatePb> _parser = new pb::MessageParser<EntityStatePb>(() => new EntityStatePb());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EntityStatePb> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[69]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityStatePb() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityStatePb(EntityStatePb other) : this() {
-      playerId_ = other.playerId_;
-      x_ = other.x_;
-      y_ = other.y_;
-      z_ = other.z_;
-      voxelK_ = other.voxelK_;
-      airborne_ = other.airborne_;
-      state_ = other.state_;
-      dirX_ = other.dirX_;
-      dirZ_ = other.dirZ_;
-      curveNorm_ = other.curveNorm_;
-      stateStartMs_ = other.stateStartMs_;
-      fallVelY_ = other.fallVelY_;
-      simTick_ = other.simTick_;
-      account_ = other.account_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityStatePb Clone() {
-      return new EntityStatePb(this);
-    }
-
-    /// <summary>Field number for the "player_id" field.</summary>
-    public const int PlayerIdFieldNumber = 1;
-    private ulong playerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong PlayerId {
-      get { return playerId_; }
-      set {
-        playerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "x" field.</summary>
-    public const int XFieldNumber = 2;
-    private double x_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double X {
-      get { return x_; }
-      set {
-        x_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "y" field.</summary>
-    public const int YFieldNumber = 3;
-    private double y_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double Y {
-      get { return y_; }
-      set {
-        y_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "z" field.</summary>
-    public const int ZFieldNumber = 4;
-    private double z_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double Z {
-      get { return z_; }
-      set {
-        z_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "voxel_k" field.</summary>
-    public const int VoxelKFieldNumber = 5;
-    private int voxelK_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int VoxelK {
-      get { return voxelK_; }
-      set {
-        voxelK_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "airborne" field.</summary>
-    public const int AirborneFieldNumber = 6;
-    private bool airborne_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Airborne {
-      get { return airborne_; }
-      set {
-        airborne_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "state" field.</summary>
-    public const int StateFieldNumber = 7;
-    private global::BigWorldClient.Network.Protocol.MoveState state_ = global::BigWorldClient.Network.Protocol.MoveState.MoveIdle;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::BigWorldClient.Network.Protocol.MoveState State {
-      get { return state_; }
-      set {
-        state_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "dir_x" field.</summary>
-    public const int DirXFieldNumber = 8;
-    private double dirX_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double DirX {
-      get { return dirX_; }
-      set {
-        dirX_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "dir_z" field.</summary>
-    public const int DirZFieldNumber = 9;
-    private double dirZ_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double DirZ {
-      get { return dirZ_; }
-      set {
-        dirZ_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "curve_norm" field.</summary>
-    public const int CurveNormFieldNumber = 10;
-    private double curveNorm_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double CurveNorm {
-      get { return curveNorm_; }
-      set {
-        curveNorm_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "state_start_ms" field.</summary>
-    public const int StateStartMsFieldNumber = 11;
-    private long stateStartMs_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long StateStartMs {
-      get { return stateStartMs_; }
-      set {
-        stateStartMs_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "fall_vel_y" field.</summary>
-    public const int FallVelYFieldNumber = 12;
-    private double fallVelY_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double FallVelY {
-      get { return fallVelY_; }
-      set {
-        fallVelY_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "sim_tick" field.</summary>
-    public const int SimTickFieldNumber = 13;
-    private long simTick_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long SimTick {
-      get { return simTick_; }
-      set {
-        simTick_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "account" field.</summary>
-    public const int AccountFieldNumber = 14;
-    private string account_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Account {
-      get { return account_; }
-      set {
-        account_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as EntityStatePb);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EntityStatePb other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (PlayerId != other.PlayerId) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(X, other.X)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Y, other.Y)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Z, other.Z)) return false;
-      if (VoxelK != other.VoxelK) return false;
-      if (Airborne != other.Airborne) return false;
-      if (State != other.State) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(DirX, other.DirX)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(DirZ, other.DirZ)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(CurveNorm, other.CurveNorm)) return false;
-      if (StateStartMs != other.StateStartMs) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(FallVelY, other.FallVelY)) return false;
-      if (SimTick != other.SimTick) return false;
-      if (Account != other.Account) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (PlayerId != 0UL) hash ^= PlayerId.GetHashCode();
-      if (X != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(X);
-      if (Y != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Y);
-      if (Z != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Z);
-      if (VoxelK != 0) hash ^= VoxelK.GetHashCode();
-      if (Airborne != false) hash ^= Airborne.GetHashCode();
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) hash ^= State.GetHashCode();
-      if (DirX != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(DirX);
-      if (DirZ != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(DirZ);
-      if (CurveNorm != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(CurveNorm);
-      if (StateStartMs != 0L) hash ^= StateStartMs.GetHashCode();
-      if (FallVelY != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(FallVelY);
-      if (SimTick != 0L) hash ^= SimTick.GetHashCode();
-      if (Account.Length != 0) hash ^= Account.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(PlayerId);
-      }
-      if (X != 0D) {
-        output.WriteRawTag(17);
-        output.WriteDouble(X);
-      }
-      if (Y != 0D) {
-        output.WriteRawTag(25);
-        output.WriteDouble(Y);
-      }
-      if (Z != 0D) {
-        output.WriteRawTag(33);
-        output.WriteDouble(Z);
-      }
-      if (VoxelK != 0) {
-        output.WriteRawTag(40);
-        output.WriteInt32(VoxelK);
-      }
-      if (Airborne != false) {
-        output.WriteRawTag(48);
-        output.WriteBool(Airborne);
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        output.WriteRawTag(56);
-        output.WriteEnum((int) State);
-      }
-      if (DirX != 0D) {
-        output.WriteRawTag(65);
-        output.WriteDouble(DirX);
-      }
-      if (DirZ != 0D) {
-        output.WriteRawTag(73);
-        output.WriteDouble(DirZ);
-      }
-      if (CurveNorm != 0D) {
-        output.WriteRawTag(81);
-        output.WriteDouble(CurveNorm);
-      }
-      if (StateStartMs != 0L) {
-        output.WriteRawTag(88);
-        output.WriteInt64(StateStartMs);
-      }
-      if (FallVelY != 0D) {
-        output.WriteRawTag(97);
-        output.WriteDouble(FallVelY);
-      }
-      if (SimTick != 0L) {
-        output.WriteRawTag(104);
-        output.WriteInt64(SimTick);
-      }
-      if (Account.Length != 0) {
-        output.WriteRawTag(114);
-        output.WriteString(Account);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(PlayerId);
-      }
-      if (X != 0D) {
-        output.WriteRawTag(17);
-        output.WriteDouble(X);
-      }
-      if (Y != 0D) {
-        output.WriteRawTag(25);
-        output.WriteDouble(Y);
-      }
-      if (Z != 0D) {
-        output.WriteRawTag(33);
-        output.WriteDouble(Z);
-      }
-      if (VoxelK != 0) {
-        output.WriteRawTag(40);
-        output.WriteInt32(VoxelK);
-      }
-      if (Airborne != false) {
-        output.WriteRawTag(48);
-        output.WriteBool(Airborne);
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        output.WriteRawTag(56);
-        output.WriteEnum((int) State);
-      }
-      if (DirX != 0D) {
-        output.WriteRawTag(65);
-        output.WriteDouble(DirX);
-      }
-      if (DirZ != 0D) {
-        output.WriteRawTag(73);
-        output.WriteDouble(DirZ);
-      }
-      if (CurveNorm != 0D) {
-        output.WriteRawTag(81);
-        output.WriteDouble(CurveNorm);
-      }
-      if (StateStartMs != 0L) {
-        output.WriteRawTag(88);
-        output.WriteInt64(StateStartMs);
-      }
-      if (FallVelY != 0D) {
-        output.WriteRawTag(97);
-        output.WriteDouble(FallVelY);
-      }
-      if (SimTick != 0L) {
-        output.WriteRawTag(104);
-        output.WriteInt64(SimTick);
-      }
-      if (Account.Length != 0) {
-        output.WriteRawTag(114);
-        output.WriteString(Account);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (PlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PlayerId);
-      }
-      if (X != 0D) {
-        size += 1 + 8;
-      }
-      if (Y != 0D) {
-        size += 1 + 8;
-      }
-      if (Z != 0D) {
-        size += 1 + 8;
-      }
-      if (VoxelK != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(VoxelK);
-      }
-      if (Airborne != false) {
-        size += 1 + 1;
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) State);
-      }
-      if (DirX != 0D) {
-        size += 1 + 8;
-      }
-      if (DirZ != 0D) {
-        size += 1 + 8;
-      }
-      if (CurveNorm != 0D) {
-        size += 1 + 8;
-      }
-      if (StateStartMs != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(StateStartMs);
-      }
-      if (FallVelY != 0D) {
-        size += 1 + 8;
-      }
-      if (SimTick != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(SimTick);
-      }
-      if (Account.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Account);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EntityStatePb other) {
-      if (other == null) {
-        return;
-      }
-      if (other.PlayerId != 0UL) {
-        PlayerId = other.PlayerId;
-      }
-      if (other.X != 0D) {
-        X = other.X;
-      }
-      if (other.Y != 0D) {
-        Y = other.Y;
-      }
-      if (other.Z != 0D) {
-        Z = other.Z;
-      }
-      if (other.VoxelK != 0) {
-        VoxelK = other.VoxelK;
-      }
-      if (other.Airborne != false) {
-        Airborne = other.Airborne;
-      }
-      if (other.State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        State = other.State;
-      }
-      if (other.DirX != 0D) {
-        DirX = other.DirX;
-      }
-      if (other.DirZ != 0D) {
-        DirZ = other.DirZ;
-      }
-      if (other.CurveNorm != 0D) {
-        CurveNorm = other.CurveNorm;
-      }
-      if (other.StateStartMs != 0L) {
-        StateStartMs = other.StateStartMs;
-      }
-      if (other.FallVelY != 0D) {
-        FallVelY = other.FallVelY;
-      }
-      if (other.SimTick != 0L) {
-        SimTick = other.SimTick;
-      }
-      if (other.Account.Length != 0) {
-        Account = other.Account;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 17: {
-            X = input.ReadDouble();
-            break;
-          }
-          case 25: {
-            Y = input.ReadDouble();
-            break;
-          }
-          case 33: {
-            Z = input.ReadDouble();
-            break;
-          }
-          case 40: {
-            VoxelK = input.ReadInt32();
-            break;
-          }
-          case 48: {
-            Airborne = input.ReadBool();
-            break;
-          }
-          case 56: {
-            State = (global::BigWorldClient.Network.Protocol.MoveState) input.ReadEnum();
-            break;
-          }
-          case 65: {
-            DirX = input.ReadDouble();
-            break;
-          }
-          case 73: {
-            DirZ = input.ReadDouble();
-            break;
-          }
-          case 81: {
-            CurveNorm = input.ReadDouble();
-            break;
-          }
-          case 88: {
-            StateStartMs = input.ReadInt64();
-            break;
-          }
-          case 97: {
-            FallVelY = input.ReadDouble();
-            break;
-          }
-          case 104: {
-            SimTick = input.ReadInt64();
-            break;
-          }
-          case 114: {
-            Account = input.ReadString();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 17: {
-            X = input.ReadDouble();
-            break;
-          }
-          case 25: {
-            Y = input.ReadDouble();
-            break;
-          }
-          case 33: {
-            Z = input.ReadDouble();
-            break;
-          }
-          case 40: {
-            VoxelK = input.ReadInt32();
-            break;
-          }
-          case 48: {
-            Airborne = input.ReadBool();
-            break;
-          }
-          case 56: {
-            State = (global::BigWorldClient.Network.Protocol.MoveState) input.ReadEnum();
-            break;
-          }
-          case 65: {
-            DirX = input.ReadDouble();
-            break;
-          }
-          case 73: {
-            DirZ = input.ReadDouble();
-            break;
-          }
-          case 81: {
-            CurveNorm = input.ReadDouble();
-            break;
-          }
-          case 88: {
-            StateStartMs = input.ReadInt64();
-            break;
-          }
-          case 97: {
-            FallVelY = input.ReadDouble();
-            break;
-          }
-          case 104: {
-            SimTick = input.ReadInt64();
-            break;
-          }
-          case 114: {
-            Account = input.ReadString();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EntityEnterNotify : pb::IMessage<EntityEnterNotify>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<EntityEnterNotify> _parser = new pb::MessageParser<EntityEnterNotify>(() => new EntityEnterNotify());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EntityEnterNotify> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[70]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityEnterNotify() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityEnterNotify(EntityEnterNotify other) : this() {
-      targetPlayerId_ = other.targetPlayerId_;
-      entity_ = other.entity_ != null ? other.entity_.Clone() : null;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityEnterNotify Clone() {
-      return new EntityEnterNotify(this);
-    }
-
-    /// <summary>Field number for the "target_player_id" field.</summary>
-    public const int TargetPlayerIdFieldNumber = 1;
-    private ulong targetPlayerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong TargetPlayerId {
-      get { return targetPlayerId_; }
-      set {
-        targetPlayerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "entity" field.</summary>
-    public const int EntityFieldNumber = 2;
-    private global::BigWorldClient.Network.Protocol.EntityStatePb entity_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::BigWorldClient.Network.Protocol.EntityStatePb Entity {
-      get { return entity_; }
-      set {
-        entity_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as EntityEnterNotify);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EntityEnterNotify other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (TargetPlayerId != other.TargetPlayerId) return false;
-      if (!object.Equals(Entity, other.Entity)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (TargetPlayerId != 0UL) hash ^= TargetPlayerId.GetHashCode();
-      if (entity_ != null) hash ^= Entity.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Entity);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Entity);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (TargetPlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Entity);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EntityEnterNotify other) {
-      if (other == null) {
-        return;
-      }
-      if (other.TargetPlayerId != 0UL) {
-        TargetPlayerId = other.TargetPlayerId;
-      }
-      if (other.entity_ != null) {
-        if (entity_ == null) {
-          Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-        }
-        Entity.MergeFrom(other.Entity);
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            if (entity_ == null) {
-              Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-            }
-            input.ReadMessage(Entity);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            if (entity_ == null) {
-              Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-            }
-            input.ReadMessage(Entity);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EntityLeaveNotify : pb::IMessage<EntityLeaveNotify>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<EntityLeaveNotify> _parser = new pb::MessageParser<EntityLeaveNotify>(() => new EntityLeaveNotify());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EntityLeaveNotify> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[71]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityLeaveNotify() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityLeaveNotify(EntityLeaveNotify other) : this() {
-      targetPlayerId_ = other.targetPlayerId_;
-      playerId_ = other.playerId_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityLeaveNotify Clone() {
-      return new EntityLeaveNotify(this);
-    }
-
-    /// <summary>Field number for the "target_player_id" field.</summary>
-    public const int TargetPlayerIdFieldNumber = 1;
-    private ulong targetPlayerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong TargetPlayerId {
-      get { return targetPlayerId_; }
-      set {
-        targetPlayerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "player_id" field.</summary>
-    public const int PlayerIdFieldNumber = 2;
-    private ulong playerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong PlayerId {
-      get { return playerId_; }
-      set {
-        playerId_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as EntityLeaveNotify);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EntityLeaveNotify other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (TargetPlayerId != other.TargetPlayerId) return false;
-      if (PlayerId != other.PlayerId) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (TargetPlayerId != 0UL) hash ^= TargetPlayerId.GetHashCode();
-      if (PlayerId != 0UL) hash ^= PlayerId.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (TargetPlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PlayerId);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EntityLeaveNotify other) {
-      if (other == null) {
-        return;
-      }
-      if (other.TargetPlayerId != 0UL) {
-        TargetPlayerId = other.TargetPlayerId;
-      }
-      if (other.PlayerId != 0UL) {
-        PlayerId = other.PlayerId;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EntityMoveEventNotify : pb::IMessage<EntityMoveEventNotify>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<EntityMoveEventNotify> _parser = new pb::MessageParser<EntityMoveEventNotify>(() => new EntityMoveEventNotify());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EntityMoveEventNotify> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[72]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityMoveEventNotify() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityMoveEventNotify(EntityMoveEventNotify other) : this() {
-      targetPlayerId_ = other.targetPlayerId_;
-      playerId_ = other.playerId_;
-      kind_ = other.kind_;
-      state_ = other.state_;
-      dirX_ = other.dirX_;
-      dirZ_ = other.dirZ_;
-      serverTimeMs_ = other.serverTimeMs_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntityMoveEventNotify Clone() {
-      return new EntityMoveEventNotify(this);
-    }
-
-    /// <summary>Field number for the "target_player_id" field.</summary>
-    public const int TargetPlayerIdFieldNumber = 1;
-    private ulong targetPlayerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong TargetPlayerId {
-      get { return targetPlayerId_; }
-      set {
-        targetPlayerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "player_id" field.</summary>
-    public const int PlayerIdFieldNumber = 2;
-    private ulong playerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong PlayerId {
-      get { return playerId_; }
-      set {
-        playerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "kind" field.</summary>
-    public const int KindFieldNumber = 3;
-    private uint kind_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public uint Kind {
-      get { return kind_; }
-      set {
-        kind_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "state" field.</summary>
-    public const int StateFieldNumber = 4;
-    private global::BigWorldClient.Network.Protocol.MoveState state_ = global::BigWorldClient.Network.Protocol.MoveState.MoveIdle;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::BigWorldClient.Network.Protocol.MoveState State {
-      get { return state_; }
-      set {
-        state_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "dir_x" field.</summary>
-    public const int DirXFieldNumber = 5;
-    private double dirX_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double DirX {
-      get { return dirX_; }
-      set {
-        dirX_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "dir_z" field.</summary>
-    public const int DirZFieldNumber = 6;
-    private double dirZ_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public double DirZ {
-      get { return dirZ_; }
-      set {
-        dirZ_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "server_time_ms" field.</summary>
-    public const int ServerTimeMsFieldNumber = 7;
-    private long serverTimeMs_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long ServerTimeMs {
-      get { return serverTimeMs_; }
-      set {
-        serverTimeMs_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as EntityMoveEventNotify);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EntityMoveEventNotify other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (TargetPlayerId != other.TargetPlayerId) return false;
-      if (PlayerId != other.PlayerId) return false;
-      if (Kind != other.Kind) return false;
-      if (State != other.State) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(DirX, other.DirX)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(DirZ, other.DirZ)) return false;
-      if (ServerTimeMs != other.ServerTimeMs) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (TargetPlayerId != 0UL) hash ^= TargetPlayerId.GetHashCode();
-      if (PlayerId != 0UL) hash ^= PlayerId.GetHashCode();
-      if (Kind != 0) hash ^= Kind.GetHashCode();
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) hash ^= State.GetHashCode();
-      if (DirX != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(DirX);
-      if (DirZ != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(DirZ);
-      if (ServerTimeMs != 0L) hash ^= ServerTimeMs.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (Kind != 0) {
-        output.WriteRawTag(24);
-        output.WriteUInt32(Kind);
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        output.WriteRawTag(32);
-        output.WriteEnum((int) State);
-      }
-      if (DirX != 0D) {
-        output.WriteRawTag(41);
-        output.WriteDouble(DirX);
-      }
-      if (DirZ != 0D) {
-        output.WriteRawTag(49);
-        output.WriteDouble(DirZ);
-      }
-      if (ServerTimeMs != 0L) {
-        output.WriteRawTag(56);
-        output.WriteInt64(ServerTimeMs);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        output.WriteRawTag(16);
-        output.WriteUInt64(PlayerId);
-      }
-      if (Kind != 0) {
-        output.WriteRawTag(24);
-        output.WriteUInt32(Kind);
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        output.WriteRawTag(32);
-        output.WriteEnum((int) State);
-      }
-      if (DirX != 0D) {
-        output.WriteRawTag(41);
-        output.WriteDouble(DirX);
-      }
-      if (DirZ != 0D) {
-        output.WriteRawTag(49);
-        output.WriteDouble(DirZ);
-      }
-      if (ServerTimeMs != 0L) {
-        output.WriteRawTag(56);
-        output.WriteInt64(ServerTimeMs);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (TargetPlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetPlayerId);
-      }
-      if (PlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PlayerId);
-      }
-      if (Kind != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(Kind);
-      }
-      if (State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) State);
-      }
-      if (DirX != 0D) {
-        size += 1 + 8;
-      }
-      if (DirZ != 0D) {
-        size += 1 + 8;
-      }
-      if (ServerTimeMs != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ServerTimeMs);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EntityMoveEventNotify other) {
-      if (other == null) {
-        return;
-      }
-      if (other.TargetPlayerId != 0UL) {
-        TargetPlayerId = other.TargetPlayerId;
-      }
-      if (other.PlayerId != 0UL) {
-        PlayerId = other.PlayerId;
-      }
-      if (other.Kind != 0) {
-        Kind = other.Kind;
-      }
-      if (other.State != global::BigWorldClient.Network.Protocol.MoveState.MoveIdle) {
-        State = other.State;
-      }
-      if (other.DirX != 0D) {
-        DirX = other.DirX;
-      }
-      if (other.DirZ != 0D) {
-        DirZ = other.DirZ;
-      }
-      if (other.ServerTimeMs != 0L) {
-        ServerTimeMs = other.ServerTimeMs;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 24: {
-            Kind = input.ReadUInt32();
-            break;
-          }
-          case 32: {
-            State = (global::BigWorldClient.Network.Protocol.MoveState) input.ReadEnum();
-            break;
-          }
-          case 41: {
-            DirX = input.ReadDouble();
-            break;
-          }
-          case 49: {
-            DirZ = input.ReadDouble();
-            break;
-          }
-          case 56: {
-            ServerTimeMs = input.ReadInt64();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 16: {
-            PlayerId = input.ReadUInt64();
-            break;
-          }
-          case 24: {
-            Kind = input.ReadUInt32();
-            break;
-          }
-          case 32: {
-            State = (global::BigWorldClient.Network.Protocol.MoveState) input.ReadEnum();
-            break;
-          }
-          case 41: {
-            DirX = input.ReadDouble();
-            break;
-          }
-          case 49: {
-            DirZ = input.ReadDouble();
-            break;
-          }
-          case 56: {
-            ServerTimeMs = input.ReadInt64();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EntitySnapshotNotify : pb::IMessage<EntitySnapshotNotify>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<EntitySnapshotNotify> _parser = new pb::MessageParser<EntitySnapshotNotify>(() => new EntitySnapshotNotify());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EntitySnapshotNotify> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[73]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntitySnapshotNotify() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntitySnapshotNotify(EntitySnapshotNotify other) : this() {
-      targetPlayerId_ = other.targetPlayerId_;
-      entity_ = other.entity_ != null ? other.entity_.Clone() : null;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EntitySnapshotNotify Clone() {
-      return new EntitySnapshotNotify(this);
-    }
-
-    /// <summary>Field number for the "target_player_id" field.</summary>
-    public const int TargetPlayerIdFieldNumber = 1;
-    private ulong targetPlayerId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ulong TargetPlayerId {
-      get { return targetPlayerId_; }
-      set {
-        targetPlayerId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "entity" field.</summary>
-    public const int EntityFieldNumber = 2;
-    private global::BigWorldClient.Network.Protocol.EntityStatePb entity_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::BigWorldClient.Network.Protocol.EntityStatePb Entity {
-      get { return entity_; }
-      set {
-        entity_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as EntitySnapshotNotify);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EntitySnapshotNotify other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (TargetPlayerId != other.TargetPlayerId) return false;
-      if (!object.Equals(Entity, other.Entity)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (TargetPlayerId != 0UL) hash ^= TargetPlayerId.GetHashCode();
-      if (entity_ != null) hash ^= Entity.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Entity);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (TargetPlayerId != 0UL) {
-        output.WriteRawTag(8);
-        output.WriteUInt64(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Entity);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (TargetPlayerId != 0UL) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(TargetPlayerId);
-      }
-      if (entity_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Entity);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EntitySnapshotNotify other) {
-      if (other == null) {
-        return;
-      }
-      if (other.TargetPlayerId != 0UL) {
-        TargetPlayerId = other.TargetPlayerId;
-      }
-      if (other.entity_ != null) {
-        if (entity_ == null) {
-          Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-        }
-        Entity.MergeFrom(other.Entity);
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            if (entity_ == null) {
-              Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-            }
-            input.ReadMessage(Entity);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            TargetPlayerId = input.ReadUInt64();
-            break;
-          }
-          case 18: {
-            if (entity_ == null) {
-              Entity = new global::BigWorldClient.Network.Protocol.EntityStatePb();
-            }
-            input.ReadMessage(Entity);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class BorderInterestNotify : pb::IMessage<BorderInterestNotify>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<BorderInterestNotify> _parser = new pb::MessageParser<BorderInterestNotify>(() => new BorderInterestNotify());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<BorderInterestNotify> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[74]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BorderInterestNotify() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BorderInterestNotify(BorderInterestNotify other) : this() {
-      fromWorldId_ = other.fromWorldId_;
-      sceneId_ = other.sceneId_;
-      entities_ = other.entities_.Clone();
-      removedPlayerIds_ = other.removedPlayerIds_.Clone();
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BorderInterestNotify Clone() {
-      return new BorderInterestNotify(this);
-    }
-
-    /// <summary>Field number for the "from_world_id" field.</summary>
-    public const int FromWorldIdFieldNumber = 1;
-    private string fromWorldId_ = "";
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string FromWorldId {
-      get { return fromWorldId_; }
-      set {
-        fromWorldId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    /// <summary>Field number for the "scene_id" field.</summary>
-    public const int SceneIdFieldNumber = 2;
-    private long sceneId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long SceneId {
-      get { return sceneId_; }
-      set {
-        sceneId_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "entities" field.</summary>
-    public const int EntitiesFieldNumber = 3;
-    private static readonly pb::FieldCodec<global::BigWorldClient.Network.Protocol.EntityStatePb> _repeated_entities_codec
-        = pb::FieldCodec.ForMessage(26, global::BigWorldClient.Network.Protocol.EntityStatePb.Parser);
-    private readonly pbc::RepeatedField<global::BigWorldClient.Network.Protocol.EntityStatePb> entities_ = new pbc::RepeatedField<global::BigWorldClient.Network.Protocol.EntityStatePb>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::BigWorldClient.Network.Protocol.EntityStatePb> Entities {
-      get { return entities_; }
-    }
-
-    /// <summary>Field number for the "removed_player_ids" field.</summary>
-    public const int RemovedPlayerIdsFieldNumber = 4;
-    private static readonly pb::FieldCodec<ulong> _repeated_removedPlayerIds_codec
-        = pb::FieldCodec.ForUInt64(34);
-    private readonly pbc::RepeatedField<ulong> removedPlayerIds_ = new pbc::RepeatedField<ulong>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<ulong> RemovedPlayerIds {
-      get { return removedPlayerIds_; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as BorderInterestNotify);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(BorderInterestNotify other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (FromWorldId != other.FromWorldId) return false;
-      if (SceneId != other.SceneId) return false;
-      if(!entities_.Equals(other.entities_)) return false;
-      if(!removedPlayerIds_.Equals(other.removedPlayerIds_)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (FromWorldId.Length != 0) hash ^= FromWorldId.GetHashCode();
-      if (SceneId != 0L) hash ^= SceneId.GetHashCode();
-      hash ^= entities_.GetHashCode();
-      hash ^= removedPlayerIds_.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (FromWorldId.Length != 0) {
-        output.WriteRawTag(10);
-        output.WriteString(FromWorldId);
-      }
-      if (SceneId != 0L) {
-        output.WriteRawTag(16);
-        output.WriteInt64(SceneId);
-      }
-      entities_.WriteTo(output, _repeated_entities_codec);
-      removedPlayerIds_.WriteTo(output, _repeated_removedPlayerIds_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (FromWorldId.Length != 0) {
-        output.WriteRawTag(10);
-        output.WriteString(FromWorldId);
-      }
-      if (SceneId != 0L) {
-        output.WriteRawTag(16);
-        output.WriteInt64(SceneId);
-      }
-      entities_.WriteTo(ref output, _repeated_entities_codec);
-      removedPlayerIds_.WriteTo(ref output, _repeated_removedPlayerIds_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (FromWorldId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(FromWorldId);
-      }
-      if (SceneId != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(SceneId);
-      }
-      size += entities_.CalculateSize(_repeated_entities_codec);
-      size += removedPlayerIds_.CalculateSize(_repeated_removedPlayerIds_codec);
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(BorderInterestNotify other) {
-      if (other == null) {
-        return;
-      }
-      if (other.FromWorldId.Length != 0) {
-        FromWorldId = other.FromWorldId;
-      }
-      if (other.SceneId != 0L) {
-        SceneId = other.SceneId;
-      }
-      entities_.Add(other.entities_);
-      removedPlayerIds_.Add(other.removedPlayerIds_);
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 10: {
-            FromWorldId = input.ReadString();
-            break;
-          }
-          case 16: {
-            SceneId = input.ReadInt64();
-            break;
-          }
-          case 26: {
-            entities_.AddEntriesFrom(input, _repeated_entities_codec);
-            break;
-          }
-          case 34:
-          case 32: {
-            removedPlayerIds_.AddEntriesFrom(input, _repeated_removedPlayerIds_codec);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 10: {
-            FromWorldId = input.ReadString();
-            break;
-          }
-          case 16: {
-            SceneId = input.ReadInt64();
-            break;
-          }
-          case 26: {
-            entities_.AddEntriesFrom(ref input, _repeated_entities_codec);
-            break;
-          }
-          case 34:
-          case 32: {
-            removedPlayerIds_.AddEntriesFrom(ref input, _repeated_removedPlayerIds_codec);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class SceneAssignNotify : pb::IMessage<SceneAssignNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -25260,7 +22613,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[75]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[67]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -25473,7 +22826,7 @@ namespace BigWorldClient.Network.Protocol {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[76]; }
+      get { return global::BigWorldClient.Network.Protocol.BigworldReflection.Descriptor.MessageTypes[68]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

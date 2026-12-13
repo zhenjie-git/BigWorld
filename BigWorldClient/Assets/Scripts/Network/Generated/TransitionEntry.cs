@@ -19,28 +19,44 @@ public struct TransitionEntry : IFlatbufferObject
   public void __init(int _i, ByteBuffer _bb) { __p = new Table(_i, _bb); }
   public TransitionEntry __assign(int _i, ByteBuffer _bb) { __init(_i, _bb); return this; }
 
-  public string Source { get { int o = __p.__offset(4); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public string Layer { get { int o = __p.__offset(4); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSourceBytes() { return __p.__vector_as_span<byte>(4, 1); }
+  public Span<byte> GetLayerBytes() { return __p.__vector_as_span<byte>(4, 1); }
 #else
-  public ArraySegment<byte>? GetSourceBytes() { return __p.__vector_as_arraysegment(4); }
+  public ArraySegment<byte>? GetLayerBytes() { return __p.__vector_as_arraysegment(4); }
 #endif
-  public byte[] GetSourceArray() { return __p.__vector_as_array<byte>(4); }
-  public BigWorldClient.Network.Protocol.EventPolicy Walk { get { int o = __p.__offset(6); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Run { get { int o = __p.__offset(8); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Sprint { get { int o = __p.__offset(10); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Jump { get { int o = __p.__offset(12); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Dash { get { int o = __p.__offset(14); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Roll { get { int o = __p.__offset(16); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy StopLight { get { int o = __p.__offset(18); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy StopMed { get { int o = __p.__offset(20); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy StopHard { get { int o = __p.__offset(22); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy Halt { get { int o = __p.__offset(24); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public BigWorldClient.Network.Protocol.EventPolicy DirChange { get { int o = __p.__offset(26); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
-  public bool BlocksTravel { get { int o = __p.__offset(28); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public byte[] GetLayerArray() { return __p.__vector_as_array<byte>(4); }
+  public string Source { get { int o = __p.__offset(6); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetSourceBytes() { return __p.__vector_as_span<byte>(6, 1); }
+#else
+  public ArraySegment<byte>? GetSourceBytes() { return __p.__vector_as_arraysegment(6); }
+#endif
+  public byte[] GetSourceArray() { return __p.__vector_as_array<byte>(6); }
+  public string TargetEvents(int j) { int o = __p.__offset(8); return o != 0 ? __p.__string(__p.__vector(o) + j * 4) : null; }
+  public int TargetEventsLength { get { int o = __p.__offset(8); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public bool BlocksTravel { get { int o = __p.__offset(10); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Walk { get { int o = __p.__offset(12); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Run { get { int o = __p.__offset(14); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Sprint { get { int o = __p.__offset(16); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Jump { get { int o = __p.__offset(18); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Dash { get { int o = __p.__offset(20); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Roll { get { int o = __p.__offset(22); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy StopLight { get { int o = __p.__offset(24); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy StopMed { get { int o = __p.__offset(26); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy StopHard { get { int o = __p.__offset(28); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Halt { get { int o = __p.__offset(30); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy DirChange { get { int o = __p.__offset(32); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Equip { get { int o = __p.__offset(34); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy EquipDone { get { int o = __p.__offset(36); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy Unequip { get { int o = __p.__offset(38); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
+  public BigWorldClient.Network.Protocol.EventPolicy UnequipDone { get { int o = __p.__offset(40); return o != 0 ? (BigWorldClient.Network.Protocol.EventPolicy)__p.bb.Get(o + __p.bb_pos) : BigWorldClient.Network.Protocol.EventPolicy.Keep; } }
 
   public static Offset<BigWorldClient.Network.Protocol.TransitionEntry> CreateTransitionEntry(FlatBufferBuilder builder,
+      StringOffset layerOffset = default(StringOffset),
       StringOffset sourceOffset = default(StringOffset),
+      VectorOffset target_eventsOffset = default(VectorOffset),
+      bool blocks_travel = false,
       BigWorldClient.Network.Protocol.EventPolicy Walk = BigWorldClient.Network.Protocol.EventPolicy.Keep,
       BigWorldClient.Network.Protocol.EventPolicy Run = BigWorldClient.Network.Protocol.EventPolicy.Keep,
       BigWorldClient.Network.Protocol.EventPolicy Sprint = BigWorldClient.Network.Protocol.EventPolicy.Keep,
@@ -52,10 +68,18 @@ public struct TransitionEntry : IFlatbufferObject
       BigWorldClient.Network.Protocol.EventPolicy StopHard = BigWorldClient.Network.Protocol.EventPolicy.Keep,
       BigWorldClient.Network.Protocol.EventPolicy Halt = BigWorldClient.Network.Protocol.EventPolicy.Keep,
       BigWorldClient.Network.Protocol.EventPolicy DirChange = BigWorldClient.Network.Protocol.EventPolicy.Keep,
-      bool blocks_travel = false) {
-    builder.StartTable(13);
+      BigWorldClient.Network.Protocol.EventPolicy Equip = BigWorldClient.Network.Protocol.EventPolicy.Keep,
+      BigWorldClient.Network.Protocol.EventPolicy EquipDone = BigWorldClient.Network.Protocol.EventPolicy.Keep,
+      BigWorldClient.Network.Protocol.EventPolicy Unequip = BigWorldClient.Network.Protocol.EventPolicy.Keep,
+      BigWorldClient.Network.Protocol.EventPolicy UnequipDone = BigWorldClient.Network.Protocol.EventPolicy.Keep) {
+    builder.StartTable(19);
+    TransitionEntry.AddTargetEvents(builder, target_eventsOffset);
     TransitionEntry.AddSource(builder, sourceOffset);
-    TransitionEntry.AddBlocksTravel(builder, blocks_travel);
+    TransitionEntry.AddLayer(builder, layerOffset);
+    TransitionEntry.AddUnequipDone(builder, UnequipDone);
+    TransitionEntry.AddUnequip(builder, Unequip);
+    TransitionEntry.AddEquipDone(builder, EquipDone);
+    TransitionEntry.AddEquip(builder, Equip);
     TransitionEntry.AddDirChange(builder, DirChange);
     TransitionEntry.AddHalt(builder, Halt);
     TransitionEntry.AddStopHard(builder, StopHard);
@@ -67,23 +91,35 @@ public struct TransitionEntry : IFlatbufferObject
     TransitionEntry.AddSprint(builder, Sprint);
     TransitionEntry.AddRun(builder, Run);
     TransitionEntry.AddWalk(builder, Walk);
+    TransitionEntry.AddBlocksTravel(builder, blocks_travel);
     return TransitionEntry.EndTransitionEntry(builder);
   }
 
-  public static void StartTransitionEntry(FlatBufferBuilder builder) { builder.StartTable(13); }
-  public static void AddSource(FlatBufferBuilder builder, StringOffset sourceOffset) { builder.AddOffset(0, sourceOffset.Value, 0); }
-  public static void AddWalk(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy walk) { builder.AddByte(1, (byte)walk, 0); }
-  public static void AddRun(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy run) { builder.AddByte(2, (byte)run, 0); }
-  public static void AddSprint(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy sprint) { builder.AddByte(3, (byte)sprint, 0); }
-  public static void AddJump(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy jump) { builder.AddByte(4, (byte)jump, 0); }
-  public static void AddDash(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy dash) { builder.AddByte(5, (byte)dash, 0); }
-  public static void AddRoll(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy roll) { builder.AddByte(6, (byte)roll, 0); }
-  public static void AddStopLight(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopLight) { builder.AddByte(7, (byte)stopLight, 0); }
-  public static void AddStopMed(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopMed) { builder.AddByte(8, (byte)stopMed, 0); }
-  public static void AddStopHard(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopHard) { builder.AddByte(9, (byte)stopHard, 0); }
-  public static void AddHalt(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy halt) { builder.AddByte(10, (byte)halt, 0); }
-  public static void AddDirChange(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy dirChange) { builder.AddByte(11, (byte)dirChange, 0); }
-  public static void AddBlocksTravel(FlatBufferBuilder builder, bool blocksTravel) { builder.AddBool(12, blocksTravel, false); }
+  public static void StartTransitionEntry(FlatBufferBuilder builder) { builder.StartTable(19); }
+  public static void AddLayer(FlatBufferBuilder builder, StringOffset layerOffset) { builder.AddOffset(0, layerOffset.Value, 0); }
+  public static void AddSource(FlatBufferBuilder builder, StringOffset sourceOffset) { builder.AddOffset(1, sourceOffset.Value, 0); }
+  public static void AddTargetEvents(FlatBufferBuilder builder, VectorOffset targetEventsOffset) { builder.AddOffset(2, targetEventsOffset.Value, 0); }
+  public static VectorOffset CreateTargetEventsVector(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); for (int i = data.Length - 1; i >= 0; i--) builder.AddOffset(data[i].Value); return builder.EndVector(); }
+  public static VectorOffset CreateTargetEventsVectorBlock(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateTargetEventsVectorBlock(FlatBufferBuilder builder, ArraySegment<StringOffset> data) { builder.StartVector(4, data.Count, 4); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateTargetEventsVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<StringOffset>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartTargetEventsVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(4, numElems, 4); }
+  public static void AddBlocksTravel(FlatBufferBuilder builder, bool blocksTravel) { builder.AddBool(3, blocksTravel, false); }
+  public static void AddWalk(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy walk) { builder.AddByte(4, (byte)walk, 0); }
+  public static void AddRun(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy run) { builder.AddByte(5, (byte)run, 0); }
+  public static void AddSprint(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy sprint) { builder.AddByte(6, (byte)sprint, 0); }
+  public static void AddJump(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy jump) { builder.AddByte(7, (byte)jump, 0); }
+  public static void AddDash(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy dash) { builder.AddByte(8, (byte)dash, 0); }
+  public static void AddRoll(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy roll) { builder.AddByte(9, (byte)roll, 0); }
+  public static void AddStopLight(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopLight) { builder.AddByte(10, (byte)stopLight, 0); }
+  public static void AddStopMed(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopMed) { builder.AddByte(11, (byte)stopMed, 0); }
+  public static void AddStopHard(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy stopHard) { builder.AddByte(12, (byte)stopHard, 0); }
+  public static void AddHalt(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy halt) { builder.AddByte(13, (byte)halt, 0); }
+  public static void AddDirChange(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy dirChange) { builder.AddByte(14, (byte)dirChange, 0); }
+  public static void AddEquip(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy equip) { builder.AddByte(15, (byte)equip, 0); }
+  public static void AddEquipDone(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy equipDone) { builder.AddByte(16, (byte)equipDone, 0); }
+  public static void AddUnequip(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy unequip) { builder.AddByte(17, (byte)unequip, 0); }
+  public static void AddUnequipDone(FlatBufferBuilder builder, BigWorldClient.Network.Protocol.EventPolicy unequipDone) { builder.AddByte(18, (byte)unequipDone, 0); }
   public static Offset<BigWorldClient.Network.Protocol.TransitionEntry> EndTransitionEntry(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<BigWorldClient.Network.Protocol.TransitionEntry>(o);
@@ -94,7 +130,11 @@ public struct TransitionEntry : IFlatbufferObject
     return _o;
   }
   public void UnPackTo(TransitionEntryT _o) {
+    _o.Layer = this.Layer;
     _o.Source = this.Source;
+    _o.TargetEvents = new List<string>();
+    for (var _j = 0; _j < this.TargetEventsLength; ++_j) {_o.TargetEvents.Add(this.TargetEvents(_j));}
+    _o.BlocksTravel = this.BlocksTravel;
     _o.Walk = this.Walk;
     _o.Run = this.Run;
     _o.Sprint = this.Sprint;
@@ -106,14 +146,27 @@ public struct TransitionEntry : IFlatbufferObject
     _o.StopHard = this.StopHard;
     _o.Halt = this.Halt;
     _o.DirChange = this.DirChange;
-    _o.BlocksTravel = this.BlocksTravel;
+    _o.Equip = this.Equip;
+    _o.EquipDone = this.EquipDone;
+    _o.Unequip = this.Unequip;
+    _o.UnequipDone = this.UnequipDone;
   }
   public static Offset<BigWorldClient.Network.Protocol.TransitionEntry> Pack(FlatBufferBuilder builder, TransitionEntryT _o) {
     if (_o == null) return default(Offset<BigWorldClient.Network.Protocol.TransitionEntry>);
+    var _layer = _o.Layer == null ? default(StringOffset) : builder.CreateString(_o.Layer);
     var _source = _o.Source == null ? default(StringOffset) : builder.CreateString(_o.Source);
+    var _target_events = default(VectorOffset);
+    if (_o.TargetEvents != null) {
+      var __target_events = new StringOffset[_o.TargetEvents.Count];
+      for (var _j = 0; _j < __target_events.Length; ++_j) { __target_events[_j] = builder.CreateString(_o.TargetEvents[_j]); }
+      _target_events = CreateTargetEventsVector(builder, __target_events);
+    }
     return CreateTransitionEntry(
       builder,
+      _layer,
       _source,
+      _target_events,
+      _o.BlocksTravel,
       _o.Walk,
       _o.Run,
       _o.Sprint,
@@ -125,13 +178,19 @@ public struct TransitionEntry : IFlatbufferObject
       _o.StopHard,
       _o.Halt,
       _o.DirChange,
-      _o.BlocksTravel);
+      _o.Equip,
+      _o.EquipDone,
+      _o.Unequip,
+      _o.UnequipDone);
   }
 }
 
 public class TransitionEntryT
 {
+  public string Layer { get; set; }
   public string Source { get; set; }
+  public List<string> TargetEvents { get; set; }
+  public bool BlocksTravel { get; set; }
   public BigWorldClient.Network.Protocol.EventPolicy Walk { get; set; }
   public BigWorldClient.Network.Protocol.EventPolicy Run { get; set; }
   public BigWorldClient.Network.Protocol.EventPolicy Sprint { get; set; }
@@ -143,10 +202,16 @@ public class TransitionEntryT
   public BigWorldClient.Network.Protocol.EventPolicy StopHard { get; set; }
   public BigWorldClient.Network.Protocol.EventPolicy Halt { get; set; }
   public BigWorldClient.Network.Protocol.EventPolicy DirChange { get; set; }
-  public bool BlocksTravel { get; set; }
+  public BigWorldClient.Network.Protocol.EventPolicy Equip { get; set; }
+  public BigWorldClient.Network.Protocol.EventPolicy EquipDone { get; set; }
+  public BigWorldClient.Network.Protocol.EventPolicy Unequip { get; set; }
+  public BigWorldClient.Network.Protocol.EventPolicy UnequipDone { get; set; }
 
   public TransitionEntryT() {
+    this.Layer = null;
     this.Source = null;
+    this.TargetEvents = null;
+    this.BlocksTravel = false;
     this.Walk = BigWorldClient.Network.Protocol.EventPolicy.Keep;
     this.Run = BigWorldClient.Network.Protocol.EventPolicy.Keep;
     this.Sprint = BigWorldClient.Network.Protocol.EventPolicy.Keep;
@@ -158,7 +223,10 @@ public class TransitionEntryT
     this.StopHard = BigWorldClient.Network.Protocol.EventPolicy.Keep;
     this.Halt = BigWorldClient.Network.Protocol.EventPolicy.Keep;
     this.DirChange = BigWorldClient.Network.Protocol.EventPolicy.Keep;
-    this.BlocksTravel = false;
+    this.Equip = BigWorldClient.Network.Protocol.EventPolicy.Keep;
+    this.EquipDone = BigWorldClient.Network.Protocol.EventPolicy.Keep;
+    this.Unequip = BigWorldClient.Network.Protocol.EventPolicy.Keep;
+    this.UnequipDone = BigWorldClient.Network.Protocol.EventPolicy.Keep;
   }
 }
 
@@ -168,19 +236,25 @@ static public class TransitionEntryVerify
   static public bool Verify(Google.FlatBuffers.Verifier verifier, uint tablePos)
   {
     return verifier.VerifyTableStart(tablePos)
-      && verifier.VerifyString(tablePos, 4 /*Source*/, false)
-      && verifier.VerifyField(tablePos, 6 /*Walk*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 8 /*Run*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 10 /*Sprint*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 12 /*Jump*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 14 /*Dash*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 16 /*Roll*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 18 /*StopLight*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 20 /*StopMed*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 22 /*StopHard*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 24 /*Halt*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 26 /*DirChange*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
-      && verifier.VerifyField(tablePos, 28 /*BlocksTravel*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 4 /*Layer*/, false)
+      && verifier.VerifyString(tablePos, 6 /*Source*/, false)
+      && verifier.VerifyVectorOfStrings(tablePos, 8 /*TargetEvents*/, false)
+      && verifier.VerifyField(tablePos, 10 /*BlocksTravel*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 12 /*Walk*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 14 /*Run*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 16 /*Sprint*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 18 /*Jump*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 20 /*Dash*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 22 /*Roll*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 24 /*StopLight*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 26 /*StopMed*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 28 /*StopHard*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 30 /*Halt*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 32 /*DirChange*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 34 /*Equip*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 36 /*EquipDone*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 38 /*Unequip*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
+      && verifier.VerifyField(tablePos, 40 /*UnequipDone*/, 1 /*BigWorldClient.Network.Protocol.EventPolicy*/, 1, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

@@ -179,31 +179,6 @@ func (t *SceneConfigTable) ZoneAt(id SceneID, x, z float64) (SceneID, bool) {
 	return target, true
 }
 
-func (t *SceneConfigTable) NeighborZones(id SceneID) []SceneID {
-	entry, ok := t.Get(id)
-	if !ok || !entry.Zoned() {
-		return nil
-	}
-	var neighbors []SceneID
-	for dx := -1; dx <= 1; dx++ {
-		for dz := -1; dz <= 1; dz++ {
-			if dx == 0 && dz == 0 {
-				continue
-			}
-			gx := entry.GridX + dx
-			gz := entry.GridZ + dz
-			if gx < 0 || gx > MaxZoneCoord || gz < 0 || gz > MaxZoneCoord {
-				continue
-			}
-			neighbor := MakeSceneID(entry.Template, gx, gz, id.Instance())
-			if _, ok := t.entries[neighbor.Main()]; ok {
-				neighbors = append(neighbors, neighbor)
-			}
-		}
-	}
-	return neighbors
-}
-
 func FloorDiv(v, step float64) float64 {
 	if step <= 0 {
 		return 0

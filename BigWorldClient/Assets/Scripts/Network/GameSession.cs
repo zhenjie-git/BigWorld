@@ -31,26 +31,6 @@ namespace BigWorldClient.Network
         }
     }
 
-    public enum RemoteEntityEventKind { Enter, Leave, MoveEvent, Snapshot }
-
-    public struct RemoteEntityEvent
-    {
-        public RemoteEntityEventKind Kind;
-        public ulong PlayerId;
-        public string Account;
-        public uint EventKind;
-        public double X, Y, Z;
-        public int VoxelK;
-        public bool Airborne;
-        public MoveState State;
-        public double DirX, DirZ;
-        public double CurveNorm;
-        public long StateStartMs;
-        public double FallVelY;
-        public long SimTick;
-        public long ServerTimeMs;
-    }
-
     public readonly struct SessionEvent
     {
         public readonly SessionEventKind Kind;
@@ -118,7 +98,6 @@ namespace BigWorldClient.Network
         private volatile NetClient _client;
         private readonly ConcurrentQueue<SessionEvent> _events = new ConcurrentQueue<SessionEvent>();
         private readonly ConcurrentQueue<MoveRspInfo> _moveResponses = new ConcurrentQueue<MoveRspInfo>();
-        private readonly ConcurrentQueue<RemoteEntityEvent> _remoteEvents = new ConcurrentQueue<RemoteEntityEvent>();
 
         private Thread _thread;
         private volatile bool _running;
@@ -146,8 +125,6 @@ namespace BigWorldClient.Network
         public bool TryDequeue(out SessionEvent evt) => _events.TryDequeue(out evt);
 
         public bool TryDequeueMove(out MoveRspInfo info) => _moveResponses.TryDequeue(out info);
-
-        public bool TryDequeueRemote(out RemoteEntityEvent evt) => _remoteEvents.TryDequeue(out evt);
 
         public void ClearMoveResponses()
         {
@@ -368,10 +345,6 @@ private void HandleNetEvent(NetClient client, NetClient.NetEvent evt)
                 [MessageTypes.Wd2Cli_MoveRsp] = HandleMoveRsp,
                 [MessageTypes.Gw2Cli_LogoutRsp] = HandleForceKickRsp,
                 [MessageTypes.Wd2Cli_EnterSceneNotify] = HandleInGameEnterSceneNotify,
-                [MessageTypes.Wd2Cli_EntityEnterNotify] = HandleEntityEnterNotify,
-                [MessageTypes.Wd2Cli_EntityLeaveNotify] = HandleEntityLeaveNotify,
-                [MessageTypes.Wd2Cli_EntityMoveEventNotify] = HandleEntityMoveEventNotify,
-                [MessageTypes.Wd2Cli_EntitySnapshotNotify] = HandleEntitySnapshotNotify,
             };
 
             _phaseHandlers[State.LoggingOut] = new Dictionary<int, MessageHandler>
@@ -451,64 +424,6 @@ private void HandleNetEvent(NetClient client, NetClient.NetEvent evt)
             _z = n.Z;
             Push(SessionEventKind.SceneTransfer, "",
                 new PlayerInfo(_playerId, _worldId, _worldAddr, _sceneId, _x, _z, n.Seamless));
-        }
-
-        private static RemoteEntityEvent FromEntityState(EntityStatePb s)
-        {
-            return new RemoteEntityEvent
-            {
-                PlayerId = s.PlayerId,
-                Account = s.Account,
-                X = s.X,
-                Y = s.Y,
-                Z = s.Z,
-                VoxelK = s.VoxelK,
-                Airborne = s.Airborne,
-                State = s.State,
-                DirX = s.DirX,
-                DirZ = s.DirZ,
-                CurveNorm = s.CurveNorm,
-                StateStartMs = s.StateStartMs,
-                FallVelY = s.FallVelY,
-                SimTick = s.SimTick,
-            };
-        }
-
-        private void HandleEntityEnterNotify(NetClient client, byte[] payload)
-        {
-            var n = EntityEnterNotify.Parser.ParseFrom(payload);
-            RemoteEntityEvent evt = FromEntityState(n.Entity);
-            evt.Kind = RemoteEntityEventKind.Enter;
-            _remoteEvents.Enqueue(evt);
-        }
-
-        private void HandleEntityLeaveNotify(NetClient client, byte[] payload)
-        {
-            var n = EntityLeaveNotify.Parser.ParseFrom(payload);
-            _remoteEvents.Enqueue(new RemoteEntityEvent { Kind = RemoteEntityEventKind.Leave, PlayerId = n.PlayerId });
-        }
-
-        private void HandleEntityMoveEventNotify(NetClient client, byte[] payload)
-        {
-            var n = EntityMoveEventNotify.Parser.ParseFrom(payload);
-            _remoteEvents.Enqueue(new RemoteEntityEvent
-            {
-                Kind = RemoteEntityEventKind.MoveEvent,
-                PlayerId = n.PlayerId,
-                EventKind = n.Kind,
-                State = n.State,
-                DirX = n.DirX,
-                DirZ = n.DirZ,
-                ServerTimeMs = n.ServerTimeMs,
-            });
-        }
-
-        private void HandleEntitySnapshotNotify(NetClient client, byte[] payload)
-        {
-            var n = EntitySnapshotNotify.Parser.ParseFrom(payload);
-            RemoteEntityEvent evt = FromEntityState(n.Entity);
-            evt.Kind = RemoteEntityEventKind.Snapshot;
-            _remoteEvents.Enqueue(evt);
         }
 
         private void HandleServerShutdownNotify(NetClient client, byte[] payload)
@@ -598,7 +513,6 @@ private void HandleNetEvent(NetClient client, NetClient.NetEvent evt)
             _client?.Drain();
             while (_events.TryDequeue(out _)) { }
             while (_moveResponses.TryDequeue(out _)) { }
-            while (_remoteEvents.TryDequeue(out _)) { }
         }
 
         private void StopThread()

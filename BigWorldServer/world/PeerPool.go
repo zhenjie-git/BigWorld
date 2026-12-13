@@ -20,7 +20,7 @@ const (
 	peerOutboxTTL           = 3 * time.Second
 )
 
-type worldPeer struct {
+type WorldPeer struct {
 	ID        string
 	Addr      string
 	Conn      *common.ConnWrapper
@@ -33,24 +33,24 @@ type worldPeer struct {
 	LastPing  time.Time
 }
 
-type queuedPeerMsg struct {
+type QueuedPeerMsg struct {
 	MsgType  common.MessageType
 	Data     []byte
 	ExpireAt time.Time
 }
 
-type worldPeerMgr struct {
-	world      *worldServer
+type WorldPeerMgr struct {
+	world      *WorldServer
 	selfID     string
 	selfAddr   string
 	heartbeat  time.Duration
 	timeout    time.Duration
 	backoffMax time.Duration
-	peers      map[string]*worldPeer
-	outbox     map[string][]queuedPeerMsg
+	peers      map[string]*WorldPeer
+	outbox     map[string][]QueuedPeerMsg
 }
 
-func NewWorldPeerMgr(ss *worldServer, cfg common.ServerConfig) *worldPeerMgr {
+func NewWorldPeerMgr(ss *WorldServer, cfg common.ServerConfig) *WorldPeerMgr {
 	heartbeat := time.Duration(cfg.PeerHeartbeatMs) * time.Millisecond
 	if heartbeat <= 0 {
 		heartbeat = defaultPeerHeartbeatMs * time.Millisecond
@@ -63,29 +63,29 @@ func NewWorldPeerMgr(ss *worldServer, cfg common.ServerConfig) *worldPeerMgr {
 	if backoffMax <= 0 {
 		backoffMax = defaultPeerBackoffMaxMs * time.Millisecond
 	}
-	return &worldPeerMgr{
+	return &WorldPeerMgr{
 		world:      ss,
 		selfID:     ss.ServerID,
 		selfAddr:   ss.ListenAddr,
 		heartbeat:  heartbeat,
 		timeout:    timeout,
 		backoffMax: backoffMax,
-		peers:      make(map[string]*worldPeer),
-		outbox:     make(map[string][]queuedPeerMsg),
+		peers:      make(map[string]*WorldPeer),
+		outbox:     make(map[string][]QueuedPeerMsg),
 	}
 }
 
-func (m *worldPeerMgr) ShouldDial(peerID string) bool {
+func (m *WorldPeerMgr) ShouldDial(peerID string) bool {
 	return m.selfID < peerID
 }
 
-func (m *worldPeerMgr) AddRoute(worldID, addr string) {
+func (m *WorldPeerMgr) AddRoute(worldID, addr string) {
 	if worldID == "" || worldID == m.selfID || addr == "" {
 		return
 	}
 	p := m.peers[worldID]
 	if p == nil {
-		p = &worldPeer{ID: worldID, Backoff: time.Second, NextRetry: time.Now()}
+		p = &WorldPeer{ID: worldID, Backoff: time.Second, NextRetry: time.Now()}
 		m.peers[worldID] = p
 	}
 	if p.Addr != addr {
@@ -102,7 +102,7 @@ func (m *worldPeerMgr) AddRoute(worldID, addr string) {
 	}
 }
 
-func (m *worldPeerMgr) RemoveRoute(worldID string) {
+func (m *WorldPeerMgr) RemoveRoute(worldID string) {
 	p := m.peers[worldID]
 	if p == nil {
 		return
@@ -116,7 +116,7 @@ func (m *worldPeerMgr) RemoveRoute(worldID string) {
 	log.Printf("[world %s] peer route removed: %s", m.selfID, worldID)
 }
 
-func (m *worldPeerMgr) Ensure(worldID string) bool {
+func (m *WorldPeerMgr) Ensure(worldID string) bool {
 	p := m.peers[worldID]
 	if p == nil {
 		return false
@@ -130,7 +130,7 @@ func (m *worldPeerMgr) Ensure(worldID string) bool {
 	return false
 }
 
-func (m *worldPeerMgr) SendWorld(worldID string, msgType common.MessageType, msg proto.Message) error {
+func (m *WorldPeerMgr) SendWorld(worldID string, msgType common.MessageType, msg proto.Message) error {
 	p := m.peers[worldID]
 	if p == nil {
 		return fmt.Errorf("world peer %s not registered", worldID)
@@ -156,16 +156,16 @@ func (m *worldPeerMgr) SendWorld(worldID string, msgType common.MessageType, msg
 	return nil
 }
 
-func (m *worldPeerMgr) Enqueue(worldID string, msgType common.MessageType, data []byte) {
+func (m *WorldPeerMgr) Enqueue(worldID string, msgType common.MessageType, data []byte) {
 	q := m.outbox[worldID]
 	if len(q) >= peerOutboxMax {
 		q = q[1:]
 	}
-	q = append(q, queuedPeerMsg{MsgType: msgType, Data: data, ExpireAt: time.Now().Add(peerOutboxTTL)})
+	q = append(q, QueuedPeerMsg{MsgType: msgType, Data: data, ExpireAt: time.Now().Add(peerOutboxTTL)})
 	m.outbox[worldID] = q
 }
 
-func (m *worldPeerMgr) FlushOutbox(p *worldPeer) {
+func (m *WorldPeerMgr) FlushOutbox(p *WorldPeer) {
 	q := m.outbox[p.ID]
 	if len(q) == 0 || p.Conn == nil {
 		return
@@ -183,7 +183,7 @@ func (m *worldPeerMgr) FlushOutbox(p *worldPeer) {
 	delete(m.outbox, p.ID)
 }
 
-func (m *worldPeerMgr) TryDial(worldID string) {
+func (m *WorldPeerMgr) TryDial(worldID string) {
 	p := m.peers[worldID]
 	if p == nil || p.Conn != nil || p.Dialing || p.Addr == "" {
 		return
@@ -201,7 +201,7 @@ func (m *worldPeerMgr) TryDial(worldID string) {
 	go m.DialRoutine(worldID, addr, gen)
 }
 
-func (m *worldPeerMgr) DialRoutine(worldID, addr string, gen int) {
+func (m *WorldPeerMgr) DialRoutine(worldID, addr string, gen int) {
 	conn, err := net.DialTimeout("tcp", addr, peerDialTimeout)
 	if err != nil {
 		m.PostDialFailed(worldID, gen, err)
@@ -282,7 +282,7 @@ func (m *worldPeerMgr) DialRoutine(worldID, addr string, gen int) {
 	}
 }
 
-func (m *worldPeerMgr) PostDialFailed(worldID string, gen int, err error) {
+func (m *WorldPeerMgr) PostDialFailed(worldID string, gen int, err error) {
 	m.world.Loop.Defer(func() {
 		p := m.peers[worldID]
 		if p == nil || p.DialGen != gen {
@@ -302,7 +302,7 @@ func (m *worldPeerMgr) PostDialFailed(worldID string, gen int, err error) {
 	})
 }
 
-func (m *worldPeerMgr) HandlePeerHello(conn *common.ConnWrapper, req *common.HelloReq) *common.HelloRsp {
+func (m *WorldPeerMgr) HandlePeerHello(conn *common.ConnWrapper, req *common.HelloReq) *common.HelloRsp {
 	if req.ServerType != common.ServerWorld {
 		return &common.HelloRsp{Success: false, Message: "unsupported peer type"}
 	}
@@ -332,7 +332,7 @@ func (m *worldPeerMgr) HandlePeerHello(conn *common.ConnWrapper, req *common.Hel
 	return &common.HelloRsp{Success: true, Message: "peer accepted", Registered: true}
 }
 
-func (m *worldPeerMgr) HandleDisconnect(conn *common.ConnWrapper) {
+func (m *WorldPeerMgr) HandleDisconnect(conn *common.ConnWrapper) {
 	for _, p := range m.peers {
 		if p.Conn != conn {
 			continue
@@ -347,7 +347,7 @@ func (m *worldPeerMgr) HandleDisconnect(conn *common.ConnWrapper) {
 	}
 }
 
-func (m *worldPeerMgr) ClosePeerConn(p *worldPeer, reason string) {
+func (m *WorldPeerMgr) ClosePeerConn(p *WorldPeer, reason string) {
 	if p == nil || p.Conn == nil {
 		return
 	}
@@ -360,7 +360,7 @@ func (m *worldPeerMgr) ClosePeerConn(p *worldPeer, reason string) {
 	}
 }
 
-func (m *worldPeerMgr) PeerByConn(conn *common.ConnWrapper) *worldPeer {
+func (m *WorldPeerMgr) PeerByConn(conn *common.ConnWrapper) *WorldPeer {
 	for _, p := range m.peers {
 		if p.Conn == conn {
 			return p
@@ -369,23 +369,7 @@ func (m *worldPeerMgr) PeerByConn(conn *common.ConnWrapper) *worldPeer {
 	return nil
 }
 
-func (m *worldPeerMgr) BroadcastPeers(msgType common.MessageType, msg proto.Message) {
-	data, err := common.MarshalHelper(msg)
-	if err != nil {
-		return
-	}
-	for id, p := range m.peers {
-		if p.Conn == nil {
-			continue
-		}
-		if err := p.Conn.Send(common.Message{Type: msgType, Data: data}); err != nil {
-			m.ClosePeerConn(p, "broadcast send failed")
-			log.Printf("[world %s] broadcast to %s failed: %v", m.selfID, id, err)
-		}
-	}
-}
-
-func (m *worldPeerMgr) HandleHeartbeatReq(conn *common.ConnWrapper, req *common.HeartbeatReq) {
+func (m *WorldPeerMgr) HandleHeartbeatReq(conn *common.ConnWrapper, req *common.HeartbeatReq) {
 	p := m.PeerByConn(conn)
 	if p == nil {
 		return
@@ -395,7 +379,7 @@ func (m *worldPeerMgr) HandleHeartbeatReq(conn *common.ConnWrapper, req *common.
 	_ = common.SendMsg(conn, common.Wd2Wd_HeartbeatRsp, &rsp)
 }
 
-func (m *worldPeerMgr) HandleHeartbeatRsp(conn *common.ConnWrapper, rsp *common.HeartbeatRsp) {
+func (m *WorldPeerMgr) HandleHeartbeatRsp(conn *common.ConnWrapper, rsp *common.HeartbeatRsp) {
 	p := m.PeerByConn(conn)
 	if p == nil {
 		return
@@ -403,7 +387,7 @@ func (m *worldPeerMgr) HandleHeartbeatRsp(conn *common.ConnWrapper, rsp *common.
 	p.LastRecv = time.Now()
 }
 
-func (m *worldPeerMgr) OnTick(now time.Time) {
+func (m *WorldPeerMgr) OnTick(now time.Time) {
 	for id, p := range m.peers {
 		if p.Conn == nil {
 			m.TryDial(id)

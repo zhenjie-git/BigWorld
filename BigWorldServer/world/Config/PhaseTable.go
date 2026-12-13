@@ -11,7 +11,6 @@ type PhaseDef struct {
 	Phase            string
 	AcceptsMoveInput bool
 	Simulates        bool
-	JoinsAoi         bool
 	SendsMoveRsp     bool
 	CanStartTravel   bool
 	SavesToDb        bool
@@ -44,7 +43,6 @@ func (t *PhaseTable) Load(path string) error {
 			Phase:            string(e.Phase()),
 			AcceptsMoveInput: e.AcceptsMoveInput(),
 			Simulates:        e.Simulates(),
-			JoinsAoi:         e.JoinsAoi(),
 			SendsMoveRsp:     e.SendsMoveRsp(),
 			CanStartTravel:   e.CanStartTravel(),
 			SavesToDb:        e.SavesToDb(),

@@ -27,53 +27,59 @@ namespace BigWorldClient
             using (var zip = ZipFile.OpenRead(xlsxPath))
             {
 
-                var workbookDoc = LoadXml(zip, "xl/workbook.xml");
-                if (workbookDoc.Root == null) throw new InvalidDataException("xl/workbook.xml 为空");
-                if (workbookDoc.Root.Name.Namespace == StrictMainNs)
-                    throw new InvalidDataException(
-                        "不支持 Strict Open XML 格式的 .xlsx。请在 Excel 里“另存为”普通 .xlsx（默认格式）后重试");
-
-                string relationId = null;
-                var sheets = workbookDoc.Root
-                    .Elements(MainNs + "sheets")
-                    .Elements(MainNs + "sheet");
-                foreach (var sheet in sheets)
-                {
-                    var name = (string)sheet.Attribute("name");
-                    if (string.Equals(name, sheetName, StringComparison.OrdinalIgnoreCase))
-                    {
-                        relationId = (string)sheet.Attribute(RelNs + "id")
-                                     ?? (string)sheet.Attribute("id");
-                        break;
-                    }
-                }
-
-                if (relationId == null)
-                    throw new InvalidDataException($"工作簿里找不到名为 \"{sheetName}\" 的工作表");
-
-                var relsDoc = LoadXml(zip, "xl/_rels/workbook.xml.rels");
-                string target = null;
-                var rels = relsDoc.Root.Elements(PkgRelNs + "Relationship");
-                foreach (var rel in rels)
-                {
-                    if (string.Equals((string)rel.Attribute("Id"), relationId, StringComparison.Ordinal))
-                    {
-                        target = (string)rel.Attribute("Target");
-                        break;
-                    }
-                }
-
-                if (target == null)
-                    throw new InvalidDataException($"找不到工作表 \"{sheetName}\" 的 Relationship 目标");
-
-                target = target.Replace('\\', '/').TrimStart('/');
-                if (!target.StartsWith("xl/", StringComparison.OrdinalIgnoreCase))
-                    target = "xl/" + target;
-
+                string target = SheetPath(zip, sheetName);
                 var sharedStrings = ReadSharedStrings(zip);
                 var sheetDoc = LoadXml(zip, target);
                 return ReadCells(sheetDoc, sharedStrings);
             }
+        }
+
+        internal static string SheetPath(ZipArchive zip, string sheetName)
+        {
+            var workbookDoc = LoadXml(zip, "xl/workbook.xml");
+            if (workbookDoc.Root == null) throw new InvalidDataException("xl/workbook.xml 为空");
+            if (workbookDoc.Root.Name.Namespace == StrictMainNs)
+                throw new InvalidDataException(
+                    "不支持 Strict Open XML 格式的 .xlsx。请在 Excel 里“另存为”普通 .xlsx（默认格式）后重试");
+
+            string relationId = null;
+            var sheets = workbookDoc.Root
+                .Elements(MainNs + "sheets")
+                .Elements(MainNs + "sheet");
+            foreach (var sheet in sheets)
+            {
+                var name = (string)sheet.Attribute("name");
+                if (string.Equals(name, sheetName, StringComparison.OrdinalIgnoreCase))
+                {
+                    relationId = (string)sheet.Attribute(RelNs + "id")
+                                 ?? (string)sheet.Attribute("id");
+                    break;
+                }
+            }
+
+            if (relationId == null)
+                throw new InvalidDataException($"工作簿里找不到名为 \"{sheetName}\" 的工作表");
+
+            var relsDoc = LoadXml(zip, "xl/_rels/workbook.xml.rels");
+            string target = null;
+            var rels = relsDoc.Root.Elements(PkgRelNs + "Relationship");
+            foreach (var rel in rels)
+            {
+                if (string.Equals((string)rel.Attribute("Id"), relationId, StringComparison.Ordinal))
+                {
+                    target = (string)rel.Attribute("Target");
+                    break;
+                }
+            }
+
+            if (target == null)
+                throw new InvalidDataException($"找不到工作表 \"{sheetName}\" 的 Relationship 目标");
+
+            target = target.Replace('\\', '/').TrimStart('/');
+            if (!target.StartsWith("xl/", StringComparison.OrdinalIgnoreCase))
+                target = "xl/" + target;
+
+            return target;
         }
 
         static XDocument LoadXml(ZipArchive zip, string entryName)
@@ -88,7 +94,7 @@ namespace BigWorldClient
             }
         }
 
-        static ZipArchiveEntry FindEntry(ZipArchive zip, string entryName)
+        internal static ZipArchiveEntry FindEntry(ZipArchive zip, string entryName)
         {
             var normalized = entryName.Replace('\\', '/').TrimStart('/');
             var entry = zip.GetEntry(normalized);
@@ -189,7 +195,7 @@ namespace BigWorldClient
             return v == null ? "" : v.Value;
         }
 
-        static int ParseColumnReference(string cellRef, int fallback)
+        internal static int ParseColumnReference(string cellRef, int fallback)
         {
             if (string.IsNullOrEmpty(cellRef)) return fallback;
 

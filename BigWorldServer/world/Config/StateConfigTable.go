@@ -99,9 +99,21 @@ func (t *StateConfigTable) Load(path string) error {
 			}
 			ds.SetCurve("z", keys)
 		}
+		if _, dup := t.States[name]; dup || ds.Duration <= 0 || math.IsNaN(ds.Duration) || math.IsInf(ds.Duration, 0) {
+			return fmt.Errorf("state config: duplicate state or invalid duration %q", stateName)
+		}
+		if state != pb.MoveState_MOVE_IDLE && state != pb.MoveState_MOVE_FALL && state != pb.MoveState_MOVE_LAND_LIGHT && len(ds.Curves) == 0 {
+			return fmt.Errorf("state config: missing movement curve for %q", stateName)
+		}
+		if (state == pb.MoveState_MOVE_JUMP_UP || state == pb.MoveState_MOVE_JUMP_DOWN) && len(ds.Curves["y"]) == 0 {
+			return fmt.Errorf("state config: missing jump height for %q", stateName)
+		}
 		t.States[name] = ds
 	}
 
+	if len(t.States) != len(pb.MoveState_name) {
+		return fmt.Errorf("state config: missing state rows")
+	}
 	t.BuildCaps()
 	return nil
 }

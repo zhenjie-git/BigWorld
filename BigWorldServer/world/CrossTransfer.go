@@ -14,7 +14,7 @@ const (
 	crossTransferGiveUpTimeout = 8 * time.Second
 )
 
-type outboundTransfer struct {
+type OutboundTransfer struct {
 	TransferID  string
 	ReqID       uint64
 	PlayerID    uint64
@@ -31,16 +31,16 @@ type outboundTransfer struct {
 	OldY        float64
 	OldZ        float64
 	OldVoxelK   int
-	OldScene    *scene
-	Snap        entitySnapshot
-	Inputs      []moveInput
+	OldScene    *Scene
+	Snap        EntitySnapshot
+	Inputs      []MoveInput
 	InputSeq    uint64
 	Deadline    time.Time
 	GiveUpAt    time.Time
 	AbortSent   bool
 }
 
-type incomingTransfer struct {
+type IncomingTransfer struct {
 	TransferID  string
 	PlayerID    uint64
 	Account     string
@@ -56,8 +56,8 @@ type incomingTransfer struct {
 	AbortSent   bool
 }
 
-func (ss *worldServer) BeginCrossWorldTransfer(e *playerEntity, toSceneID config.SceneID, toX, toZ float64, seamless bool, now time.Time) bool {
-	if e == nil || e.Scene == nil || !e.Phase.CanStartTravel() || !toSceneID.Valid() {
+func (ss *WorldServer) BeginCrossWorldTransfer(e *Character, toSceneID config.SceneID, toX, toZ float64, seamless bool, now time.Time) bool {
+	if e == nil || e.Scene == nil || !e.StateComponent.CanStartTravel() || !toSceneID.Valid() {
 		return false
 	}
 	if _, ok := config.SceneConfig().Get(toSceneID); !ok {
@@ -67,7 +67,7 @@ func (ss *worldServer) BeginCrossWorldTransfer(e *playerEntity, toSceneID config
 	ss.transferReqSeq++
 	reqID := ss.transferReqSeq
 	transferID := fmt.Sprintf("%s-%d-%d", ss.ServerID, reqID, now.UnixNano())
-	ot := &outboundTransfer{
+	ot := &OutboundTransfer{
 		TransferID:  transferID,
 		ReqID:       reqID,
 		PlayerID:    e.PlayerID,
@@ -90,9 +90,9 @@ func (ss *worldServer) BeginCrossWorldTransfer(e *playerEntity, toSceneID config
 	ss.outboundTransfers[transferID] = ot
 
 	if seamless {
-		ss.applyPhase(e, PhaseZoneHandoff)
+		e.StateComponent.applyPhase(PhaseZoneHandoff)
 	} else {
-		ss.applyPhase(e, PhaseWorldHandoff)
+		e.StateComponent.applyPhase(PhaseWorldHandoff)
 	}
 	e.TransferID = transferID
 
@@ -117,13 +117,13 @@ func (ss *worldServer) BeginCrossWorldTransfer(e *playerEntity, toSceneID config
 	return true
 }
 
-func (ss *worldServer) CompleteLocalOutbound(ot *outboundTransfer) {
+func (ss *WorldServer) CompleteLocalOutbound(ot *OutboundTransfer) {
 	e := ss.players[ot.PlayerID]
 	if e == nil || e.TransferID != ot.TransferID {
 		delete(ss.outboundTransfers, ot.TransferID)
 		return
 	}
-	ss.applyPhase(e, PhaseActive)
+	e.StateComponent.applyPhase(PhaseActive)
 	if ot.Seamless {
 		if !ss.TransferEntityZoneLocal(e, ot.ToSceneID, time.Now()) {
 			ss.AbortOutbound(ot, "local transfer failed")
@@ -136,7 +136,7 @@ func (ss *worldServer) CompleteLocalOutbound(ot *outboundTransfer) {
 	delete(ss.outboundTransfers, ot.TransferID)
 }
 
-func (ss *worldServer) OutboundByReqID(reqID uint64) *outboundTransfer {
+func (ss *WorldServer) OutboundByReqID(reqID uint64) *OutboundTransfer {
 	for _, ot := range ss.outboundTransfers {
 		if ot.ReqID == reqID {
 			return ot
@@ -145,8 +145,8 @@ func (ss *worldServer) OutboundByReqID(reqID uint64) *outboundTransfer {
 	return nil
 }
 
-func fillTimelineReq(req *common.TransferEntityReq, e *playerEntity) {
-	snap := CaptureEntitySnapshot(e)
+func fillTimelineReq(req *common.TransferEntityReq, e *Character) {
+	snap := e.MoveComponent.CaptureEntitySnapshot()
 	req.Y = snap.Y
 	req.VoxelK = int32(snap.VoxelK)
 	req.Airborne = snap.Airborne
@@ -171,30 +171,28 @@ func fillTimelineReq(req *common.TransferEntityReq, e *playerEntity) {
 	}
 }
 
-func applyTimelineEntity(e *playerEntity, req *common.TransferEntityReq) {
+func applyTimelineEntity(e *Character, req *common.TransferEntityReq) {
 	e.Y = req.Y
 	e.VoxelK = int(req.VoxelK)
 	e.Airborne = req.Airborne
-	e.State = req.State
+	e.StateComponent.RestoreMoveState(req.State, req.StateStartMs, req.CurveNorm)
 	e.MoveDirX = req.MoveDirX
 	e.MoveDirZ = req.MoveDirZ
-	e.CurveNorm = req.CurveNorm
-	e.StateStartMs = req.StateStartMs
 	e.FallVelY = req.FallVelY
 	e.SimTick = req.SimTick
 	e.InputSeq = req.InputSeq
 	if req.SimTick > 0 {
-		e.Snapshots = []entitySnapshot{CaptureEntitySnapshot(e)}
+		e.Snapshots = []EntitySnapshot{e.MoveComponent.CaptureEntitySnapshot()}
 	}
 	e.Inputs = nil
 	for _, in := range req.Inputs {
 		if in == nil {
 			continue
 		}
-		e.Inputs = append(e.Inputs, moveInput{
+		e.Inputs = append(e.Inputs, MoveInput{
 			Seq:   in.Seq,
 			Tick:  in.Tick,
-			Kind:  moveInputKind(in.Kind),
+			Kind:  MoveInputKind(in.Kind),
 			State: in.State,
 			DirX:  float64(in.DirX),
 			DirZ:  float64(in.DirZ),
@@ -202,7 +200,7 @@ func applyTimelineEntity(e *playerEntity, req *common.TransferEntityReq) {
 	}
 }
 
-func (ss *worldServer) HandleCentralTransferPrepareRsp(_ *common.ConnWrapper, rsp *common.TransferPrepareRsp) {
+func (ss *WorldServer) HandleCentralTransferPrepareRsp(_ *common.ConnWrapper, rsp *common.TransferPrepareRsp) {
 	log.Printf("[world %s] transfer prepare rsp req=%d success=%v transfer=%s", ss.ServerID, rsp.ReqId, rsp.Success, rsp.TransferId)
 	ot := ss.OutboundByReqID(rsp.ReqId)
 	if ot == nil {
@@ -241,8 +239,8 @@ func (ss *worldServer) HandleCentralTransferPrepareRsp(_ *common.ConnWrapper, rs
 	if ot.Seamless {
 		ot.ToX, ot.ToZ = e.X, e.Z
 	}
-	ot.Snap = CaptureEntitySnapshot(e)
-	ot.Inputs = append([]moveInput(nil), e.Inputs...)
+	ot.Snap = e.MoveComponent.CaptureEntitySnapshot()
+	ot.Inputs = append([]MoveInput(nil), e.Inputs...)
 	ot.InputSeq = e.InputSeq
 	ss.SavePlayerAt(ot)
 	ss.peerMgr.AddRoute(ot.ToWorldID, rsp.ToWorldAddr)
@@ -271,7 +269,7 @@ func (ss *worldServer) HandleCentralTransferPrepareRsp(_ *common.ConnWrapper, rs
 	log.Printf("[world %s] cross transfer entity sent player=%d to %s scene=%s", ss.ServerID, ot.PlayerID, ot.ToWorldID, config.SceneConfig().NameOf(ot.ToSceneID))
 }
 
-func (ss *worldServer) HandlePeerTransferEntityRsp(_ *common.ConnWrapper, rsp *common.TransferEntityRsp) {
+func (ss *WorldServer) HandlePeerTransferEntityRsp(_ *common.ConnWrapper, rsp *common.TransferEntityRsp) {
 	ot := ss.outboundTransfers[rsp.TransferId]
 	if ot == nil {
 		return
@@ -284,7 +282,7 @@ func (ss *worldServer) HandlePeerTransferEntityRsp(_ *common.ConnWrapper, rsp *c
 	log.Printf("[world %s] cross transfer target ready player=%d transfer=%s", ss.ServerID, ot.PlayerID, rsp.TransferId)
 }
 
-func (ss *worldServer) HandleCentralTransferIncomingNotify(_ *common.ConnWrapper, notify *common.TransferIncomingNotify) {
+func (ss *WorldServer) HandleCentralTransferIncomingNotify(_ *common.ConnWrapper, notify *common.TransferIncomingNotify) {
 	ack := func(success bool, message string) {
 		rsp := &common.TransferIncomingAck{TransferId: notify.TransferId, Success: success, Message: message}
 		if err := ss.SendToCentralMsg(common.Wd2Ct_TransferIncomingAck, rsp); err != nil {
@@ -305,7 +303,7 @@ func (ss *worldServer) HandleCentralTransferIncomingNotify(_ *common.ConnWrapper
 		return
 	}
 	if _, exists := ss.incomingTransfers[notify.TransferId]; !exists {
-		ss.incomingTransfers[notify.TransferId] = &incomingTransfer{
+		ss.incomingTransfers[notify.TransferId] = &IncomingTransfer{
 			TransferID:  notify.TransferId,
 			PlayerID:    notify.PlayerId,
 			Account:     notify.Account,
@@ -323,7 +321,7 @@ func (ss *worldServer) HandleCentralTransferIncomingNotify(_ *common.ConnWrapper
 	ack(true, "reserved")
 }
 
-func (ss *worldServer) HandlePeerTransferEntityReq(conn *common.ConnWrapper, req *common.TransferEntityReq) {
+func (ss *WorldServer) HandlePeerTransferEntityReq(conn *common.ConnWrapper, req *common.TransferEntityReq) {
 	log.Printf("[world %s] transfer peer entity req transfer=%s player=%d account=%s scene=%s seamless=%v", ss.ServerID, req.TransferId, req.PlayerId, req.Account, config.SceneConfig().NameOf(config.SceneID(req.ToSceneId)), req.Seamless)
 	rsp := &common.TransferEntityRsp{TransferId: req.TransferId}
 	it := ss.incomingTransfers[req.TransferId]
@@ -365,19 +363,14 @@ func (ss *worldServer) HandlePeerTransferEntityReq(conn *common.ConnWrapper, req
 	if req.Seamless {
 		phase = PhaseArriving
 	}
-	e := &playerEntity{
-		PlayerID:    req.PlayerId,
-		Account:     req.Account,
-		GatewayID:   req.GatewayId,
-		SessionID:   req.SessionId,
-		GatewayConn: gatewayConn,
-		X:           x,
-		Z:           z,
-		VoxelK:      k,
-		Scene:       target,
-		Phase:       phase,
-		TransferID:  req.TransferId,
-	}
+	e := ss.NewCharacter(target, phase)
+	e.PlayerID = req.PlayerId
+	e.Account = req.Account
+	e.GatewayID = req.GatewayId
+	e.SessionID = req.SessionId
+	e.GatewayConn = gatewayConn
+	e.TransferID = req.TransferId
+	e.X, e.Z, e.VoxelK = x, z, k
 	applyTimelineEntity(e, req)
 	if !req.Seamless {
 		if cx, cz, ok := target.voxelWorldColumn(x, z); ok {
@@ -388,15 +381,14 @@ func (ss *worldServer) HandlePeerTransferEntityReq(conn *common.ConnWrapper, req
 		if target.voxelGrid != nil {
 			e.Y = target.voxelGrid.SurfaceHeight(x, z, e.VoxelK)
 		}
-		ss.resetMovement(e)
+		e.StateComponent.resetMovement()
 	}
 	if target.voxelGrid != nil && e.Y == 0 {
 		e.Y = target.voxelGrid.SurfaceHeight(x, z, k)
 	}
 	if e.SimTick <= 0 {
-		ss.InitEntityTimeline(e)
+		e.MoveComponent.InitEntityTimeline()
 	}
-	ss.RemoveForeign(req.PlayerId)
 	ss.ReplacePlayerEntity(e)
 
 	rsp.Success = true
@@ -419,7 +411,7 @@ func (ss *worldServer) HandlePeerTransferEntityReq(conn *common.ConnWrapper, req
 	log.Printf("[world %s] cross transfer incoming player=%d ready scene=%s", ss.ServerID, req.PlayerId, target.SceneName)
 }
 
-func (ss *worldServer) HandleCentralTransferFinishNotify(_ *common.ConnWrapper, notify *common.TransferFinishNotify) {
+func (ss *WorldServer) HandleCentralTransferFinishNotify(_ *common.ConnWrapper, notify *common.TransferFinishNotify) {
 	if notify.Success {
 		if ot := ss.outboundTransfers[notify.TransferId]; ot != nil {
 			ss.CommitOutbound(ot)
@@ -437,7 +429,7 @@ func (ss *worldServer) HandleCentralTransferFinishNotify(_ *common.ConnWrapper, 
 	}
 }
 
-func (ss *worldServer) CommitOutbound(ot *outboundTransfer) {
+func (ss *WorldServer) CommitOutbound(ot *OutboundTransfer) {
 	if e := ss.players[ot.PlayerID]; e != nil && e.TransferID == ot.TransferID {
 		ss.RemoveEntityLocal(e)
 	}
@@ -445,20 +437,20 @@ func (ss *worldServer) CommitOutbound(ot *outboundTransfer) {
 	log.Printf("[world %s] cross transfer commit out player=%d -> %s", ss.ServerID, ot.PlayerID, ot.ToWorldID)
 }
 
-func (ss *worldServer) AbortOutbound(ot *outboundTransfer, reason string) {
+func (ss *WorldServer) AbortOutbound(ot *OutboundTransfer, reason string) {
 	e := ss.players[ot.PlayerID]
 	if e != nil && e.TransferID == ot.TransferID {
 		e.TransferCooldown = time.Now().Add(2 * time.Second)
 		if ot.Seamless {
-			ss.applyPhase(e, PhaseActive)
+			e.StateComponent.applyPhase(PhaseActive)
 		} else {
 			e.Scene = ot.OldScene
 			e.X = ot.OldX
 			e.Y = ot.OldY
 			e.Z = ot.OldZ
 			e.VoxelK = ot.OldVoxelK
-			ss.resetMovement(e)
-			ss.applyPhase(e, PhaseActive)
+			e.StateComponent.resetMovement()
+			e.StateComponent.applyPhase(PhaseActive)
 			if e.Scene != nil && e.Scene.Players[e.PlayerID] != e {
 				e.Scene.Players[e.PlayerID] = e
 			}
@@ -469,15 +461,15 @@ func (ss *worldServer) AbortOutbound(ot *outboundTransfer, reason string) {
 	log.Printf("[world %s] cross transfer abort out player=%d: %s", ss.ServerID, ot.PlayerID, reason)
 }
 
-func (ss *worldServer) CommitIncoming(it *incomingTransfer) {
+func (ss *WorldServer) CommitIncoming(it *IncomingTransfer) {
 	if e := ss.players[it.PlayerID]; e != nil && e.TransferID == it.TransferID {
-		ss.applyPhase(e, PhaseActive)
+		e.StateComponent.applyPhase(PhaseActive)
 	}
 	delete(ss.incomingTransfers, it.TransferID)
 	log.Printf("[world %s] cross transfer commit in player=%d", ss.ServerID, it.PlayerID)
 }
 
-func (ss *worldServer) AbortIncoming(it *incomingTransfer) {
+func (ss *WorldServer) AbortIncoming(it *IncomingTransfer) {
 	if e := ss.players[it.PlayerID]; e != nil && e.TransferID == it.TransferID {
 		ss.RemoveEntityLocal(e)
 	}
@@ -485,7 +477,7 @@ func (ss *worldServer) AbortIncoming(it *incomingTransfer) {
 	log.Printf("[world %s] cross transfer abort in player=%d", ss.ServerID, it.PlayerID)
 }
 
-func (ss *worldServer) RemoveEntityLocal(e *playerEntity) {
+func (ss *WorldServer) RemoveEntityLocal(e *Character) {
 	if e == nil {
 		return
 	}
@@ -498,7 +490,7 @@ func (ss *worldServer) RemoveEntityLocal(e *playerEntity) {
 	}
 }
 
-func (ss *worldServer) SavePlayerAt(ot *outboundTransfer) {
+func (ss *WorldServer) SavePlayerAt(ot *OutboundTransfer) {
 	req := &common.SavePlayerReq{Players: []*common.PlayerData{{
 		PlayerId: ot.PlayerID,
 		Account:  ot.Account,
@@ -511,14 +503,14 @@ func (ss *worldServer) SavePlayerAt(ot *outboundTransfer) {
 	}
 }
 
-func (ss *worldServer) SendAbortToCentral(transferID, reason string) {
+func (ss *WorldServer) SendAbortToCentral(transferID, reason string) {
 	req := &common.TransferAbortReq{TransferId: transferID, Reason: reason}
 	if err := ss.SendToCentralMsg(common.Wd2Ct_TransferAbortReq, req); err != nil {
 		log.Printf("[world %s] transfer abort send failed transfer=%s: %v", ss.ServerID, transferID, err)
 	}
 }
 
-func (ss *worldServer) CheckTransferTimeouts(now time.Time) {
+func (ss *WorldServer) CheckTransferTimeouts(now time.Time) {
 	for _, ot := range ss.outboundTransfers {
 		if now.After(ot.GiveUpAt) {
 			ss.AbortOutbound(ot, "no verdict")

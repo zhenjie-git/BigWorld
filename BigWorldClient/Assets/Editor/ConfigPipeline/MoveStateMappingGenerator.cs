@@ -13,17 +13,16 @@ namespace BigWorldClient
 
     public static class MoveStateMappingGenerator
     {
-        const string ExcelRelativePath = "StateConfig/state_config.xlsx";
         const string ClientGenPath = "Assets/Scripts/Config/MoveStateMappings.gen.cs";
         static string ServerGenPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "BigWorldServer", "World", "Config", "MoveStateMapping.gen.go"));
 
         public static void Generate()
         {
-            string xlsxPath = Path.Combine(ConfigTableRegistry.GameConfigDir, ExcelRelativePath);
+            string xlsxPath = Path.Combine(ConfigTableRegistry.GameConfigDir, ConfigTableDefinitions.StateConfig.ExcelRelativePath);
             if (!File.Exists(xlsxPath))
                 throw new FileNotFoundException($"状态配置表不存在: {xlsxPath}", xlsxPath);
 
-            List<string[]> rows = ConfigTableExporter.ReadSheetRows(xlsxPath, "state_config");
+            List<string[]> rows = ConfigTableExporter.ReadSheetRows(xlsxPath, ConfigTableDefinitions.StateConfig.SheetName);
             if (rows.Count < 4)
                 throw new InvalidOperationException("state_config 需要 3 行表头 + 至少一条数据");
 

@@ -15,7 +15,7 @@ const (
 	transferReadyTimeout    = 1500 * time.Millisecond
 )
 
-type transferRecord struct {
+type TransferRecord struct {
 	ID          string
 	ReqID       uint64
 	Account     string
@@ -40,7 +40,7 @@ const (
 	transferStageReady
 )
 
-func (cs *centralServer) HandleTransferPrepareReq(conn *common.ConnWrapper, req *common.TransferPrepareReq) {
+func (cs *CentralServer) HandleTransferPrepareReq(conn *common.ConnWrapper, req *common.TransferPrepareReq) {
 	sender := cs.connToID[conn]
 	fail := func(message string) {
 		rsp := &common.TransferPrepareRsp{ReqId: req.ReqId, Success: false, Message: message}
@@ -100,7 +100,7 @@ func (cs *centralServer) HandleTransferPrepareReq(conn *common.ConnWrapper, req 
 	}
 	cs.transferSeq++
 	transferID := fmt.Sprintf("%s-%d-%d", cs.ServerID, cs.transferSeq, time.Now().UnixNano())
-	rec := &transferRecord{
+	rec := &TransferRecord{
 		ID:          transferID,
 		ReqID:       req.ReqId,
 		Account:     req.Account,
@@ -145,7 +145,7 @@ func (cs *centralServer) HandleTransferPrepareReq(conn *common.ConnWrapper, req 
 	log.Printf("[central] transfer %s prepared player=%d %s -> %s scene=%s", transferID, req.PlayerId, sender, targetWorldID, req.ToSceneId)
 }
 
-func (cs *centralServer) HandleTransferIncomingAck(conn *common.ConnWrapper, ack *common.TransferIncomingAck) {
+func (cs *CentralServer) HandleTransferIncomingAck(conn *common.ConnWrapper, ack *common.TransferIncomingAck) {
 	sender := cs.connToID[conn]
 	rec := cs.transfers[ack.TransferId]
 	if rec == nil || sender != rec.ToWorldID {
@@ -179,7 +179,7 @@ func (cs *centralServer) HandleTransferIncomingAck(conn *common.ConnWrapper, ack
 	log.Printf("[central] transfer %s authorized %s -> %s", rec.ID, rec.FromWorldID, rec.ToWorldID)
 }
 
-func (cs *centralServer) HandleTransferReadyReq(conn *common.ConnWrapper, req *common.TransferReadyReq) {
+func (cs *CentralServer) HandleTransferReadyReq(conn *common.ConnWrapper, req *common.TransferReadyReq) {
 	sender := cs.connToID[conn]
 	rec := cs.transfers[req.TransferId]
 	if rec == nil || sender != rec.ToWorldID {
@@ -196,7 +196,7 @@ func (cs *centralServer) HandleTransferReadyReq(conn *common.ConnWrapper, req *c
 	cs.FinishTransfer(rec, true, "ready")
 }
 
-func (cs *centralServer) HandleTransferAbortReq(conn *common.ConnWrapper, req *common.TransferAbortReq) {
+func (cs *CentralServer) HandleTransferAbortReq(conn *common.ConnWrapper, req *common.TransferAbortReq) {
 	sender := cs.connToID[conn]
 	rec := cs.transfers[req.TransferId]
 	if rec == nil || (sender != rec.FromWorldID && sender != rec.ToWorldID) {
@@ -205,12 +205,12 @@ func (cs *centralServer) HandleTransferAbortReq(conn *common.ConnWrapper, req *c
 	cs.FinishTransfer(rec, false, req.Reason)
 }
 
-func (cs *centralServer) SendTransferPrepareFailure(rec *transferRecord, message string) {
+func (cs *CentralServer) SendTransferPrepareFailure(rec *TransferRecord, message string) {
 	rsp := &common.TransferPrepareRsp{ReqId: rec.ReqID, Success: false, Message: message}
 	_ = cs.SendToWorldMsg(rec.FromWorldID, common.Ct2Wd_TransferPrepareRsp, rsp)
 }
 
-func (cs *centralServer) SendToWorldMsg(worldID string, msgType common.MessageType, msg proto.Message) error {
+func (cs *CentralServer) SendToWorldMsg(worldID string, msgType common.MessageType, msg proto.Message) error {
 	rec, ok := cs.servers[worldID]
 	if !ok || rec.conn == nil {
 		return fmt.Errorf("world %s not connected", worldID)
@@ -222,7 +222,7 @@ func (cs *centralServer) SendToWorldMsg(worldID string, msgType common.MessageTy
 	return rec.conn.Send(common.Message{Type: msgType, Data: data})
 }
 
-func (cs *centralServer) FinishTransfer(rec *transferRecord, success bool, reason string) {
+func (cs *CentralServer) FinishTransfer(rec *TransferRecord, success bool, reason string) {
 	if rec == nil {
 		return
 	}
@@ -272,7 +272,7 @@ func (cs *centralServer) FinishTransfer(rec *transferRecord, success bool, reaso
 	log.Printf("[central] transfer %s finished success=%v reason=%s", rec.ID, success, reason)
 }
 
-func (cs *centralServer) CheckTransferTimeouts(now time.Time) {
+func (cs *CentralServer) CheckTransferTimeouts(now time.Time) {
 	for _, rec := range cs.transfers {
 		if now.After(rec.Deadline) {
 			cs.FinishTransfer(rec, false, "timeout")

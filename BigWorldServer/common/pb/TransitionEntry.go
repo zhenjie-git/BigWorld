@@ -7,7 +7,10 @@ import (
 )
 
 type TransitionEntryT struct {
+	Layer string `json:"layer"`
 	Source string `json:"source"`
+	TargetEvents []string `json:"target_events"`
+	BlocksTravel bool `json:"blocks_travel"`
 	Walk EventPolicy `json:"Walk"`
 	Run EventPolicy `json:"Run"`
 	Sprint EventPolicy `json:"Sprint"`
@@ -19,19 +22,42 @@ type TransitionEntryT struct {
 	StopHard EventPolicy `json:"StopHard"`
 	Halt EventPolicy `json:"Halt"`
 	DirChange EventPolicy `json:"DirChange"`
-	BlocksTravel bool `json:"blocks_travel"`
+	Equip EventPolicy `json:"Equip"`
+	EquipDone EventPolicy `json:"EquipDone"`
+	Unequip EventPolicy `json:"Unequip"`
+	UnequipDone EventPolicy `json:"UnequipDone"`
 }
 
 func (t *TransitionEntryT) Pack(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	if t == nil {
 		return 0
 	}
+	layerOffset := flatbuffers.UOffsetT(0)
+	if t.Layer != "" {
+		layerOffset = builder.CreateString(t.Layer)
+	}
 	sourceOffset := flatbuffers.UOffsetT(0)
 	if t.Source != "" {
 		sourceOffset = builder.CreateString(t.Source)
 	}
+	targetEventsOffset := flatbuffers.UOffsetT(0)
+	if t.TargetEvents != nil {
+		targetEventsLength := len(t.TargetEvents)
+		targetEventsOffsets := make([]flatbuffers.UOffsetT, targetEventsLength)
+		for j := 0; j < targetEventsLength; j++ {
+			targetEventsOffsets[j] = builder.CreateString(t.TargetEvents[j])
+		}
+		TransitionEntryStartTargetEventsVector(builder, targetEventsLength)
+		for j := targetEventsLength - 1; j >= 0; j-- {
+			builder.PrependUOffsetT(targetEventsOffsets[j])
+		}
+		targetEventsOffset = builder.EndVector(targetEventsLength)
+	}
 	TransitionEntryStart(builder)
+	TransitionEntryAddLayer(builder, layerOffset)
 	TransitionEntryAddSource(builder, sourceOffset)
+	TransitionEntryAddTargetEvents(builder, targetEventsOffset)
+	TransitionEntryAddBlocksTravel(builder, t.BlocksTravel)
 	TransitionEntryAddWalk(builder, t.Walk)
 	TransitionEntryAddRun(builder, t.Run)
 	TransitionEntryAddSprint(builder, t.Sprint)
@@ -43,12 +69,22 @@ func (t *TransitionEntryT) Pack(builder *flatbuffers.Builder) flatbuffers.UOffse
 	TransitionEntryAddStopHard(builder, t.StopHard)
 	TransitionEntryAddHalt(builder, t.Halt)
 	TransitionEntryAddDirChange(builder, t.DirChange)
-	TransitionEntryAddBlocksTravel(builder, t.BlocksTravel)
+	TransitionEntryAddEquip(builder, t.Equip)
+	TransitionEntryAddEquipDone(builder, t.EquipDone)
+	TransitionEntryAddUnequip(builder, t.Unequip)
+	TransitionEntryAddUnequipDone(builder, t.UnequipDone)
 	return TransitionEntryEnd(builder)
 }
 
 func (rcv *TransitionEntry) UnPackTo(t *TransitionEntryT) {
+	t.Layer = string(rcv.Layer())
 	t.Source = string(rcv.Source())
+	targetEventsLength := rcv.TargetEventsLength()
+	t.TargetEvents = make([]string, targetEventsLength)
+	for j := 0; j < targetEventsLength; j++ {
+		t.TargetEvents[j] = string(rcv.TargetEvents(j))
+	}
+	t.BlocksTravel = rcv.BlocksTravel()
 	t.Walk = rcv.Walk()
 	t.Run = rcv.Run()
 	t.Sprint = rcv.Sprint()
@@ -60,7 +96,10 @@ func (rcv *TransitionEntry) UnPackTo(t *TransitionEntryT) {
 	t.StopHard = rcv.StopHard()
 	t.Halt = rcv.Halt()
 	t.DirChange = rcv.DirChange()
-	t.BlocksTravel = rcv.BlocksTravel()
+	t.Equip = rcv.Equip()
+	t.EquipDone = rcv.EquipDone()
+	t.Unequip = rcv.Unequip()
+	t.UnequipDone = rcv.UnequipDone()
 }
 
 func (rcv *TransitionEntry) UnPack() *TransitionEntryT {
@@ -107,7 +146,7 @@ func (rcv *TransitionEntry) Table() flatbuffers.Table {
 	return rcv._tab
 }
 
-func (rcv *TransitionEntry) Source() []byte {
+func (rcv *TransitionEntry) Layer() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(4))
 	if o != 0 {
 		return rcv._tab.ByteVector(o + rcv._tab.Pos)
@@ -115,140 +154,33 @@ func (rcv *TransitionEntry) Source() []byte {
 	return nil
 }
 
-func (rcv *TransitionEntry) Walk() EventPolicy {
+func (rcv *TransitionEntry) Source() []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(6))
 	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+		return rcv._tab.ByteVector(o + rcv._tab.Pos)
 	}
-	return 0
+	return nil
 }
 
-func (rcv *TransitionEntry) MutateWalk(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(6, byte(n))
-}
-
-func (rcv *TransitionEntry) Run() EventPolicy {
+func (rcv *TransitionEntry) TargetEvents(j int) []byte {
 	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
 	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+		a := rcv._tab.Vector(o)
+		return rcv._tab.ByteVector(a + flatbuffers.UOffsetT(j*4))
 	}
-	return 0
+	return nil
 }
 
-func (rcv *TransitionEntry) MutateRun(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(8, byte(n))
-}
-
-func (rcv *TransitionEntry) Sprint() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(10))
+func (rcv *TransitionEntry) TargetEventsLength() int {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
 	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+		return rcv._tab.VectorLen(o)
 	}
 	return 0
-}
-
-func (rcv *TransitionEntry) MutateSprint(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(10, byte(n))
-}
-
-func (rcv *TransitionEntry) Jump() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(12))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateJump(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(12, byte(n))
-}
-
-func (rcv *TransitionEntry) Dash() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateDash(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(14, byte(n))
-}
-
-func (rcv *TransitionEntry) Roll() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateRoll(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(16, byte(n))
-}
-
-func (rcv *TransitionEntry) StopLight() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(18))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateStopLight(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(18, byte(n))
-}
-
-func (rcv *TransitionEntry) StopMed() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateStopMed(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(20, byte(n))
-}
-
-func (rcv *TransitionEntry) StopHard() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateStopHard(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(22, byte(n))
-}
-
-func (rcv *TransitionEntry) Halt() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateHalt(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(24, byte(n))
-}
-
-func (rcv *TransitionEntry) DirChange() EventPolicy {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(26))
-	if o != 0 {
-		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
-	}
-	return 0
-}
-
-func (rcv *TransitionEntry) MutateDirChange(n EventPolicy) bool {
-	return rcv._tab.MutateByteSlot(26, byte(n))
 }
 
 func (rcv *TransitionEntry) BlocksTravel() bool {
-	o := flatbuffers.UOffsetT(rcv._tab.Offset(28))
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(10))
 	if o != 0 {
 		return rcv._tab.GetBool(o + rcv._tab.Pos)
 	}
@@ -256,50 +188,251 @@ func (rcv *TransitionEntry) BlocksTravel() bool {
 }
 
 func (rcv *TransitionEntry) MutateBlocksTravel(n bool) bool {
-	return rcv._tab.MutateBoolSlot(28, n)
+	return rcv._tab.MutateBoolSlot(10, n)
+}
+
+func (rcv *TransitionEntry) Walk() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(12))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateWalk(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(12, byte(n))
+}
+
+func (rcv *TransitionEntry) Run() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(14))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateRun(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(14, byte(n))
+}
+
+func (rcv *TransitionEntry) Sprint() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(16))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateSprint(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(16, byte(n))
+}
+
+func (rcv *TransitionEntry) Jump() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(18))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateJump(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(18, byte(n))
+}
+
+func (rcv *TransitionEntry) Dash() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(20))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateDash(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(20, byte(n))
+}
+
+func (rcv *TransitionEntry) Roll() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(22))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateRoll(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(22, byte(n))
+}
+
+func (rcv *TransitionEntry) StopLight() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(24))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateStopLight(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(24, byte(n))
+}
+
+func (rcv *TransitionEntry) StopMed() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(26))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateStopMed(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(26, byte(n))
+}
+
+func (rcv *TransitionEntry) StopHard() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(28))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateStopHard(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(28, byte(n))
+}
+
+func (rcv *TransitionEntry) Halt() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(30))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateHalt(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(30, byte(n))
+}
+
+func (rcv *TransitionEntry) DirChange() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(32))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateDirChange(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(32, byte(n))
+}
+
+func (rcv *TransitionEntry) Equip() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(34))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateEquip(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(34, byte(n))
+}
+
+func (rcv *TransitionEntry) EquipDone() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(36))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateEquipDone(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(36, byte(n))
+}
+
+func (rcv *TransitionEntry) Unequip() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(38))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateUnequip(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(38, byte(n))
+}
+
+func (rcv *TransitionEntry) UnequipDone() EventPolicy {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(40))
+	if o != 0 {
+		return EventPolicy(rcv._tab.GetByte(o + rcv._tab.Pos))
+	}
+	return 0
+}
+
+func (rcv *TransitionEntry) MutateUnequipDone(n EventPolicy) bool {
+	return rcv._tab.MutateByteSlot(40, byte(n))
 }
 
 func TransitionEntryStart(builder *flatbuffers.Builder) {
-	builder.StartObject(13)
+	builder.StartObject(19)
+}
+func TransitionEntryAddLayer(builder *flatbuffers.Builder, layer flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(0, flatbuffers.UOffsetT(layer), 0)
 }
 func TransitionEntryAddSource(builder *flatbuffers.Builder, source flatbuffers.UOffsetT) {
-	builder.PrependUOffsetTSlot(0, flatbuffers.UOffsetT(source), 0)
+	builder.PrependUOffsetTSlot(1, flatbuffers.UOffsetT(source), 0)
 }
-func TransitionEntryAddWalk(builder *flatbuffers.Builder, walk EventPolicy) {
-	builder.PrependByteSlot(1, byte(walk), 0)
+func TransitionEntryAddTargetEvents(builder *flatbuffers.Builder, targetEvents flatbuffers.UOffsetT) {
+	builder.PrependUOffsetTSlot(2, flatbuffers.UOffsetT(targetEvents), 0)
 }
-func TransitionEntryAddRun(builder *flatbuffers.Builder, run EventPolicy) {
-	builder.PrependByteSlot(2, byte(run), 0)
-}
-func TransitionEntryAddSprint(builder *flatbuffers.Builder, sprint EventPolicy) {
-	builder.PrependByteSlot(3, byte(sprint), 0)
-}
-func TransitionEntryAddJump(builder *flatbuffers.Builder, jump EventPolicy) {
-	builder.PrependByteSlot(4, byte(jump), 0)
-}
-func TransitionEntryAddDash(builder *flatbuffers.Builder, dash EventPolicy) {
-	builder.PrependByteSlot(5, byte(dash), 0)
-}
-func TransitionEntryAddRoll(builder *flatbuffers.Builder, roll EventPolicy) {
-	builder.PrependByteSlot(6, byte(roll), 0)
-}
-func TransitionEntryAddStopLight(builder *flatbuffers.Builder, stopLight EventPolicy) {
-	builder.PrependByteSlot(7, byte(stopLight), 0)
-}
-func TransitionEntryAddStopMed(builder *flatbuffers.Builder, stopMed EventPolicy) {
-	builder.PrependByteSlot(8, byte(stopMed), 0)
-}
-func TransitionEntryAddStopHard(builder *flatbuffers.Builder, stopHard EventPolicy) {
-	builder.PrependByteSlot(9, byte(stopHard), 0)
-}
-func TransitionEntryAddHalt(builder *flatbuffers.Builder, halt EventPolicy) {
-	builder.PrependByteSlot(10, byte(halt), 0)
-}
-func TransitionEntryAddDirChange(builder *flatbuffers.Builder, dirChange EventPolicy) {
-	builder.PrependByteSlot(11, byte(dirChange), 0)
+func TransitionEntryStartTargetEventsVector(builder *flatbuffers.Builder, numElems int) flatbuffers.UOffsetT {
+	return builder.StartVector(4, numElems, 4)
 }
 func TransitionEntryAddBlocksTravel(builder *flatbuffers.Builder, blocksTravel bool) {
-	builder.PrependBoolSlot(12, blocksTravel, false)
+	builder.PrependBoolSlot(3, blocksTravel, false)
+}
+func TransitionEntryAddWalk(builder *flatbuffers.Builder, walk EventPolicy) {
+	builder.PrependByteSlot(4, byte(walk), 0)
+}
+func TransitionEntryAddRun(builder *flatbuffers.Builder, run EventPolicy) {
+	builder.PrependByteSlot(5, byte(run), 0)
+}
+func TransitionEntryAddSprint(builder *flatbuffers.Builder, sprint EventPolicy) {
+	builder.PrependByteSlot(6, byte(sprint), 0)
+}
+func TransitionEntryAddJump(builder *flatbuffers.Builder, jump EventPolicy) {
+	builder.PrependByteSlot(7, byte(jump), 0)
+}
+func TransitionEntryAddDash(builder *flatbuffers.Builder, dash EventPolicy) {
+	builder.PrependByteSlot(8, byte(dash), 0)
+}
+func TransitionEntryAddRoll(builder *flatbuffers.Builder, roll EventPolicy) {
+	builder.PrependByteSlot(9, byte(roll), 0)
+}
+func TransitionEntryAddStopLight(builder *flatbuffers.Builder, stopLight EventPolicy) {
+	builder.PrependByteSlot(10, byte(stopLight), 0)
+}
+func TransitionEntryAddStopMed(builder *flatbuffers.Builder, stopMed EventPolicy) {
+	builder.PrependByteSlot(11, byte(stopMed), 0)
+}
+func TransitionEntryAddStopHard(builder *flatbuffers.Builder, stopHard EventPolicy) {
+	builder.PrependByteSlot(12, byte(stopHard), 0)
+}
+func TransitionEntryAddHalt(builder *flatbuffers.Builder, halt EventPolicy) {
+	builder.PrependByteSlot(13, byte(halt), 0)
+}
+func TransitionEntryAddDirChange(builder *flatbuffers.Builder, dirChange EventPolicy) {
+	builder.PrependByteSlot(14, byte(dirChange), 0)
+}
+func TransitionEntryAddEquip(builder *flatbuffers.Builder, equip EventPolicy) {
+	builder.PrependByteSlot(15, byte(equip), 0)
+}
+func TransitionEntryAddEquipDone(builder *flatbuffers.Builder, equipDone EventPolicy) {
+	builder.PrependByteSlot(16, byte(equipDone), 0)
+}
+func TransitionEntryAddUnequip(builder *flatbuffers.Builder, unequip EventPolicy) {
+	builder.PrependByteSlot(17, byte(unequip), 0)
+}
+func TransitionEntryAddUnequipDone(builder *flatbuffers.Builder, unequipDone EventPolicy) {
+	builder.PrependByteSlot(18, byte(unequipDone), 0)
 }
 func TransitionEntryEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

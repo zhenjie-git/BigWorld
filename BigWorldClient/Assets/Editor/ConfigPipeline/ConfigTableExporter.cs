@@ -27,6 +27,7 @@ namespace BigWorldClient
         public Type EntryObjectType;
         public Action<GenericTable> Validate;
         public Func<GenericTable, GenericTable> PostParse;
+        public Func<string, List<string[]>, List<string[]>> SelectRows;
         public Func<TableDef, List<string[]>, List<string>> PreProcess;
     }
 
@@ -36,7 +37,10 @@ namespace BigWorldClient
         {
             try
             {
-                return ExportResult.Ok(ExportCore(def, withCurves));
+                var outputs = new List<string>();
+                GenericTable table = Prepare(def, withCurves, outputs);
+                WriteTable(def, table, outputs);
+                return ExportResult.Ok(outputs.ToArray());
             }
             catch (Exception e)
             {
@@ -44,7 +48,7 @@ namespace BigWorldClient
             }
         }
 
-        static string[] ExportCore(TableDef def, bool withCurves)
+        internal static GenericTable Prepare(TableDef def, bool withCurves, List<string> outputs)
         {
             string xlsxPath = Path.Combine(ConfigTableRegistry.GameConfigDir, def.ExcelRelativePath);
             if (!File.Exists(xlsxPath))
@@ -52,7 +56,6 @@ namespace BigWorldClient
 
             var rawRows = ReadSheetRows(xlsxPath, def.SheetName);
 
-            var outputs = new List<string>();
             if (withCurves && def.PreProcess != null)
             {
                 List<string> generated = def.PreProcess(def, rawRows);
@@ -60,11 +63,17 @@ namespace BigWorldClient
                     outputs.AddRange(generated);
             }
 
+            if (def.SelectRows != null)
+                rawRows = def.SelectRows(xlsxPath, rawRows);
             GenericTable table = ConfigTableParser.Parse(def.SheetName, rawRows);
             if (def.PostParse != null)
                 table = def.PostParse(table);
             def.Validate?.Invoke(table);
+            return table;
+        }
 
+        internal static void WriteTable(TableDef def, GenericTable table, List<string> outputs)
+        {
             if (def.ServerBytesRelativePath != null)
             {
                 string path = Path.Combine(ConfigTableRegistry.GameConfigDir, def.ServerBytesRelativePath);
@@ -83,7 +92,6 @@ namespace BigWorldClient
             AssetDatabase.Refresh();
             if (def.ClientBytesAssetPath != null)
                 AssetDatabase.ImportAsset(def.ClientBytesAssetPath, ImportAssetOptions.ForceUpdate);
-            return outputs.ToArray();
         }
 
         public static byte[] BuildBytes(GenericTable table, TableDef def, string endpoint)

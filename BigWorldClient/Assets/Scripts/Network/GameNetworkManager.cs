@@ -82,12 +82,6 @@ namespace BigWorldClient.Network
             SessionEvent evt;
             while (_session != null && _session.TryDequeue(out evt))
                 HandleSessionEvent(evt);
-
-            if (_session != null)
-            {
-                while (_session.TryDequeueRemote(out RemoteEntityEvent remote))
-                    RemotePlayerManager.Instance?.HandleEvent(remote);
-            }
         }
 
         public void StartLogin(string host, int port, string username, string password)

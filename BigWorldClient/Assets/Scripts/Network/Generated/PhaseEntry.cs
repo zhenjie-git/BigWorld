@@ -28,23 +28,21 @@ public struct PhaseEntry : IFlatbufferObject
   public byte[] GetPhaseArray() { return __p.__vector_as_array<byte>(4); }
   public bool AcceptsMoveInput { get { int o = __p.__offset(6); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
   public bool Simulates { get { int o = __p.__offset(8); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool JoinsAoi { get { int o = __p.__offset(10); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool SendsMoveRsp { get { int o = __p.__offset(12); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool CanStartTravel { get { int o = __p.__offset(14); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool SavesToDb { get { int o = __p.__offset(16); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool ForcesMoveIdle { get { int o = __p.__offset(18); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool Active { get { int o = __p.__offset(20); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool TeleportFrozen { get { int o = __p.__offset(22); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool ZoneHandoff { get { int o = __p.__offset(24); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool WorldHandoff { get { int o = __p.__offset(26); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool Arriving { get { int o = __p.__offset(28); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool ArrivingFrozen { get { int o = __p.__offset(30); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool SendsMoveRsp { get { int o = __p.__offset(10); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool CanStartTravel { get { int o = __p.__offset(12); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool SavesToDb { get { int o = __p.__offset(14); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool ForcesMoveIdle { get { int o = __p.__offset(16); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool Active { get { int o = __p.__offset(18); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool TeleportFrozen { get { int o = __p.__offset(20); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool ZoneHandoff { get { int o = __p.__offset(22); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool WorldHandoff { get { int o = __p.__offset(24); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool Arriving { get { int o = __p.__offset(26); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool ArrivingFrozen { get { int o = __p.__offset(28); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
 
   public static Offset<BigWorldClient.Network.Protocol.PhaseEntry> CreatePhaseEntry(FlatBufferBuilder builder,
       StringOffset phaseOffset = default(StringOffset),
       bool accepts_move_input = false,
       bool simulates = false,
-      bool joins_aoi = false,
       bool sends_move_rsp = false,
       bool can_start_travel = false,
       bool saves_to_db = false,
@@ -55,7 +53,7 @@ public struct PhaseEntry : IFlatbufferObject
       bool WorldHandoff = false,
       bool Arriving = false,
       bool ArrivingFrozen = false) {
-    builder.StartTable(14);
+    builder.StartTable(13);
     PhaseEntry.AddPhase(builder, phaseOffset);
     PhaseEntry.AddArrivingFrozen(builder, ArrivingFrozen);
     PhaseEntry.AddArriving(builder, Arriving);
@@ -67,27 +65,25 @@ public struct PhaseEntry : IFlatbufferObject
     PhaseEntry.AddSavesToDb(builder, saves_to_db);
     PhaseEntry.AddCanStartTravel(builder, can_start_travel);
     PhaseEntry.AddSendsMoveRsp(builder, sends_move_rsp);
-    PhaseEntry.AddJoinsAoi(builder, joins_aoi);
     PhaseEntry.AddSimulates(builder, simulates);
     PhaseEntry.AddAcceptsMoveInput(builder, accepts_move_input);
     return PhaseEntry.EndPhaseEntry(builder);
   }
 
-  public static void StartPhaseEntry(FlatBufferBuilder builder) { builder.StartTable(14); }
+  public static void StartPhaseEntry(FlatBufferBuilder builder) { builder.StartTable(13); }
   public static void AddPhase(FlatBufferBuilder builder, StringOffset phaseOffset) { builder.AddOffset(0, phaseOffset.Value, 0); }
   public static void AddAcceptsMoveInput(FlatBufferBuilder builder, bool acceptsMoveInput) { builder.AddBool(1, acceptsMoveInput, false); }
   public static void AddSimulates(FlatBufferBuilder builder, bool simulates) { builder.AddBool(2, simulates, false); }
-  public static void AddJoinsAoi(FlatBufferBuilder builder, bool joinsAoi) { builder.AddBool(3, joinsAoi, false); }
-  public static void AddSendsMoveRsp(FlatBufferBuilder builder, bool sendsMoveRsp) { builder.AddBool(4, sendsMoveRsp, false); }
-  public static void AddCanStartTravel(FlatBufferBuilder builder, bool canStartTravel) { builder.AddBool(5, canStartTravel, false); }
-  public static void AddSavesToDb(FlatBufferBuilder builder, bool savesToDb) { builder.AddBool(6, savesToDb, false); }
-  public static void AddForcesMoveIdle(FlatBufferBuilder builder, bool forcesMoveIdle) { builder.AddBool(7, forcesMoveIdle, false); }
-  public static void AddActive(FlatBufferBuilder builder, bool active) { builder.AddBool(8, active, false); }
-  public static void AddTeleportFrozen(FlatBufferBuilder builder, bool teleportFrozen) { builder.AddBool(9, teleportFrozen, false); }
-  public static void AddZoneHandoff(FlatBufferBuilder builder, bool zoneHandoff) { builder.AddBool(10, zoneHandoff, false); }
-  public static void AddWorldHandoff(FlatBufferBuilder builder, bool worldHandoff) { builder.AddBool(11, worldHandoff, false); }
-  public static void AddArriving(FlatBufferBuilder builder, bool arriving) { builder.AddBool(12, arriving, false); }
-  public static void AddArrivingFrozen(FlatBufferBuilder builder, bool arrivingFrozen) { builder.AddBool(13, arrivingFrozen, false); }
+  public static void AddSendsMoveRsp(FlatBufferBuilder builder, bool sendsMoveRsp) { builder.AddBool(3, sendsMoveRsp, false); }
+  public static void AddCanStartTravel(FlatBufferBuilder builder, bool canStartTravel) { builder.AddBool(4, canStartTravel, false); }
+  public static void AddSavesToDb(FlatBufferBuilder builder, bool savesToDb) { builder.AddBool(5, savesToDb, false); }
+  public static void AddForcesMoveIdle(FlatBufferBuilder builder, bool forcesMoveIdle) { builder.AddBool(6, forcesMoveIdle, false); }
+  public static void AddActive(FlatBufferBuilder builder, bool active) { builder.AddBool(7, active, false); }
+  public static void AddTeleportFrozen(FlatBufferBuilder builder, bool teleportFrozen) { builder.AddBool(8, teleportFrozen, false); }
+  public static void AddZoneHandoff(FlatBufferBuilder builder, bool zoneHandoff) { builder.AddBool(9, zoneHandoff, false); }
+  public static void AddWorldHandoff(FlatBufferBuilder builder, bool worldHandoff) { builder.AddBool(10, worldHandoff, false); }
+  public static void AddArriving(FlatBufferBuilder builder, bool arriving) { builder.AddBool(11, arriving, false); }
+  public static void AddArrivingFrozen(FlatBufferBuilder builder, bool arrivingFrozen) { builder.AddBool(12, arrivingFrozen, false); }
   public static Offset<BigWorldClient.Network.Protocol.PhaseEntry> EndPhaseEntry(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<BigWorldClient.Network.Protocol.PhaseEntry>(o);
@@ -101,7 +97,6 @@ public struct PhaseEntry : IFlatbufferObject
     _o.Phase = this.Phase;
     _o.AcceptsMoveInput = this.AcceptsMoveInput;
     _o.Simulates = this.Simulates;
-    _o.JoinsAoi = this.JoinsAoi;
     _o.SendsMoveRsp = this.SendsMoveRsp;
     _o.CanStartTravel = this.CanStartTravel;
     _o.SavesToDb = this.SavesToDb;
@@ -121,7 +116,6 @@ public struct PhaseEntry : IFlatbufferObject
       _phase,
       _o.AcceptsMoveInput,
       _o.Simulates,
-      _o.JoinsAoi,
       _o.SendsMoveRsp,
       _o.CanStartTravel,
       _o.SavesToDb,
@@ -140,7 +134,6 @@ public class PhaseEntryT
   public string Phase { get; set; }
   public bool AcceptsMoveInput { get; set; }
   public bool Simulates { get; set; }
-  public bool JoinsAoi { get; set; }
   public bool SendsMoveRsp { get; set; }
   public bool CanStartTravel { get; set; }
   public bool SavesToDb { get; set; }
@@ -156,7 +149,6 @@ public class PhaseEntryT
     this.Phase = null;
     this.AcceptsMoveInput = false;
     this.Simulates = false;
-    this.JoinsAoi = false;
     this.SendsMoveRsp = false;
     this.CanStartTravel = false;
     this.SavesToDb = false;
@@ -179,17 +171,16 @@ static public class PhaseEntryVerify
       && verifier.VerifyString(tablePos, 4 /*Phase*/, false)
       && verifier.VerifyField(tablePos, 6 /*AcceptsMoveInput*/, 1 /*bool*/, 1, false)
       && verifier.VerifyField(tablePos, 8 /*Simulates*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 10 /*JoinsAoi*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 12 /*SendsMoveRsp*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 14 /*CanStartTravel*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 16 /*SavesToDb*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 18 /*ForcesMoveIdle*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 20 /*Active*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 22 /*TeleportFrozen*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 24 /*ZoneHandoff*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 26 /*WorldHandoff*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 28 /*Arriving*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 30 /*ArrivingFrozen*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 10 /*SendsMoveRsp*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 12 /*CanStartTravel*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 14 /*SavesToDb*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 16 /*ForcesMoveIdle*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 18 /*Active*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 20 /*TeleportFrozen*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 22 /*ZoneHandoff*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 24 /*WorldHandoff*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 26 /*Arriving*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 28 /*ArrivingFrozen*/, 1 /*bool*/, 1, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

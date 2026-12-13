@@ -1,100 +1,118 @@
+using System;
 using System.Collections.Generic;
 using BigWorldClient.Network.Protocol;
 using UnityEngine;
 
 namespace BigWorldClient
 {
-
-    public enum MoveEvent { Walk = 0, Run, Sprint, Jump, Dash, Roll, StopLight, StopMed, StopHard, Halt, DirChange }
-
-    public sealed class MoveTransitionTable
+    public enum MoveEvent
     {
-        private readonly Dictionary<MoveState, Dictionary<string, EventPolicy>> _policies = new();
-        private static readonly HashSet<string> Warned = new();
+        Walk, Run, Sprint, Jump, Dash, Roll, StopLight, StopMed, StopHard, Halt, DirChange,
+        Equip, EquipDone, Unequip, UnequipDone
+    }
 
-        static readonly Dictionary<MoveState, string> EventOfTarget = new()
-        {
-            { MoveState.MoveWalk, "Walk" },
-            { MoveState.MoveRun, "Run" },
-            { MoveState.MoveSprint, "Sprint" },
-            { MoveState.MoveJumpUp, "Jump" },
-            { MoveState.MoveDash, "Dash" },
-            { MoveState.MoveRoll, "Roll" },
-            { MoveState.MoveStopLight, "StopLight" },
-            { MoveState.MoveStopMed, "StopMed" },
-            { MoveState.MoveStopHard, "StopHard" },
-            { MoveState.MoveIdle, "Halt" },
-        };
-
-        static MoveTransitionTable _cached;
-
+    internal sealed class MoveTransitionTable
+    {
+        private static MoveTransitionTable _cached;
         public static MoveTransitionTable Instance => _cached ??= Load();
 
-        static MoveTransitionTable Load()
+        private readonly Dictionary<string, EventPolicy[]> _global = new();
+        private readonly Dictionary<MoveState, EventPolicy[]> _lower = new();
+        private readonly Dictionary<UpperBodyState, EventPolicy[]> _upper = new();
+        private readonly Dictionary<MoveEvent, MoveState> _lowerTargets = new();
+        private readonly Dictionary<MoveEvent, UpperBodyState> _upperTargets = new();
+
+        private static MoveTransitionTable Load()
         {
-            var table = new MoveTransitionTable();
-            TextAsset asset = Resources.Load<TextAsset>("Config/StateTransitionTable");
-            if (asset == null)
+            try
             {
-                Debug.LogError("[MoveTransitionTable] 缺少 Resources/Config/StateTransitionTable.bytes，所有移动转移将被拒绝（重新执行配置导出中心导出状态迁移表）");
+                var table = new MoveTransitionTable();
+                var asset = Resources.Load<TextAsset>("Config/StateTransitionTable");
+                if (asset == null) throw new InvalidOperationException("缺少 StateTransitionTable.bytes");
+                var msg = TransitionTableMsg.GetRootAsTransitionTableMsg(new Google.FlatBuffers.ByteBuffer(asset.bytes));
+                for (int i = 0; i < msg.EntriesLength; i++)
+                    table.Add(msg.Entries(i).Value);
+                table.Validate();
                 return table;
             }
-
-            TransitionTableMsg msg = TransitionTableMsg.GetRootAsTransitionTableMsg(
-                new Google.FlatBuffers.ByteBuffer(asset.bytes));
-            for (int i = 0; i < msg.EntriesLength; i++)
+            catch (Exception ex)
             {
-                var entry = msg.Entries(i);
-                if (!entry.HasValue || !TryParseStateName(entry.Value.Source, out MoveState from)) continue;
-
-                var row = new Dictionary<string, EventPolicy>
-                {
-                    { "Walk", entry.Value.Walk },
-                    { "Run", entry.Value.Run },
-                    { "Sprint", entry.Value.Sprint },
-                    { "Jump", entry.Value.Jump },
-                    { "Dash", entry.Value.Dash },
-                    { "Roll", entry.Value.Roll },
-                    { "StopLight", entry.Value.StopLight },
-                    { "StopMed", entry.Value.StopMed },
-                    { "StopHard", entry.Value.StopHard },
-                    { "Halt", entry.Value.Halt },
-                    { "DirChange", entry.Value.DirChange },
-                };
-                table._policies[from] = row;
+                Debug.LogError($"[MoveTransitionTable] {ex.Message}");
+                return new MoveTransitionTable();
             }
-            return table;
         }
 
-        public EventPolicy PolicyOf(MoveState from, MoveEvent ev)
+        private void Add(TransitionEntry entry)
         {
-            if (!_policies.TryGetValue(from, out Dictionary<string, EventPolicy> row))
+            EventPolicy[] row =
             {
-                WarnOnce($"源状态 {from} 不在状态迁移表中");
-                return EventPolicy.Block;
-            }
-            if (!row.TryGetValue(ev.ToString(), out EventPolicy policy))
+                entry.Walk, entry.Run, entry.Sprint, entry.Jump, entry.Dash, entry.Roll,
+                entry.StopLight, entry.StopMed, entry.StopHard, entry.Halt, entry.DirChange,
+                entry.Equip, entry.EquipDone, entry.Unequip, entry.UnequipDone
+            };
+            if (Array.Exists(row, p => p > EventPolicy.Interrupt))
+                throw new InvalidOperationException($"{entry.Source} 事件策略非法");
+
+            switch (entry.Layer)
             {
-                WarnOnce($"事件 {ev} 缺少 source={from} 的策略格");
-                return EventPolicy.Block;
+                case "Global":
+                    if (entry.TargetEventsLength != 0 || Array.IndexOf(row, EventPolicy.Interrupt) >= 0)
+                        throw new InvalidOperationException("普通动作不能修改全局阶段");
+                    _global.Add(entry.Source, row);
+                    break;
+                case "LowerBody":
+                    if (!TryParseStateName(entry.Source, out MoveState lower))
+                        throw new InvalidOperationException($"未知下半身状态 {entry.Source}");
+                    _lower.Add(lower, row);
+                    for (int i = 0; i < entry.TargetEventsLength; i++)
+                    {
+                        MoveEvent ev = Enum.Parse<MoveEvent>(entry.TargetEvents(i));
+                        _lowerTargets.Add(ev, lower);
+                    }
+                    break;
+                case "UpperBody":
+                    var upper = Enum.Parse<UpperBodyState>(entry.Source);
+                    _upper.Add(upper, row);
+                    for (int i = 0; i < entry.TargetEventsLength; i++)
+                        _upperTargets.Add(Enum.Parse<MoveEvent>(entry.TargetEvents(i)), upper);
+                    break;
+                default:
+                    throw new InvalidOperationException($"未知状态层 {entry.Layer}");
             }
-            return policy;
         }
 
-        public bool CanTransition(MoveState from, MoveState to)
+        private void Validate()
         {
-            if (from == to) return true;
-            if (_policies.Count == 0) return false;
-            if (!_policies.TryGetValue(from, out Dictionary<string, EventPolicy> row)) return false;
-            if (!EventOfTarget.TryGetValue(to, out string ev)) return false;
-            if (!row.TryGetValue(ev, out EventPolicy policy)) return false;
-            return policy != EventPolicy.Block;
+            if (!_global.ContainsKey("Active") || _lower.Count != MoveStateMappings.Mappings.Length ||
+                _upper.Count != Enum.GetValues(typeof(UpperBodyState)).Length)
+                throw new InvalidOperationException("缺少状态行");
+            foreach (MoveEvent ev in Enum.GetValues(typeof(MoveEvent)))
+            {
+                foreach (var row in _lower.Values)
+                    if ((ev <= MoveEvent.Halt || row[(int)ev] == EventPolicy.Interrupt) && !_lowerTargets.ContainsKey(ev))
+                        throw new InvalidOperationException($"缺少下半身目标 {ev}");
+                foreach (var row in _upper.Values)
+                    if (row[(int)ev] == EventPolicy.Interrupt && !_upperTargets.ContainsKey(ev))
+                        throw new InvalidOperationException($"缺少上半身目标 {ev}");
+            }
         }
 
-        private static void WarnOnce(string message)
+        public bool TryGetTarget(MoveEvent ev, out MoveState state) => _lowerTargets.TryGetValue(ev, out state);
+
+        public bool TryResolve(MoveEvent ev, string phase, ref MoveState lower, ref UpperBodyState upper)
         {
-            if (Warned.Add(message))
-                Debug.LogError($"[MoveTransitionTable] {message}，按 BLOCK 关死（重新执行配置导出中心导出状态迁移表）");
+            if (!_global.TryGetValue(phase, out var globalRow) ||
+                !_lower.TryGetValue(lower, out var lowerRow) || !_upper.TryGetValue(upper, out var upperRow))
+                return false;
+
+            int i = (int)ev;
+            if (i < 0 || i >= globalRow.Length || globalRow[i] == EventPolicy.Block ||
+                lowerRow[i] == EventPolicy.Block || upperRow[i] == EventPolicy.Block)
+                return false;
+
+            if (lowerRow[i] == EventPolicy.Interrupt) lower = _lowerTargets[ev];
+            if (upperRow[i] == EventPolicy.Interrupt) upper = _upperTargets[ev];
+            return true;
         }
 
         private static bool TryParseStateName(string name, out MoveState state)

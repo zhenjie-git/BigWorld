@@ -3134,118 +3134,6 @@ func (x *MoveRsp) GetFallVelY() float64 {
 	return 0
 }
 
-type SkillReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PlayerId      uint64                 `protobuf:"varint,1,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	SkillId       string                 `protobuf:"bytes,2,opt,name=skill_id,json=skillId,proto3" json:"skill_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SkillReq) Reset() {
-	*x = SkillReq{}
-	mi := &file_bigworld_proto_msgTypes[42]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SkillReq) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SkillReq) ProtoMessage() {}
-
-func (x *SkillReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[42]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SkillReq.ProtoReflect.Descriptor instead.
-func (*SkillReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{42}
-}
-
-func (x *SkillReq) GetPlayerId() uint64 {
-	if x != nil {
-		return x.PlayerId
-	}
-	return 0
-}
-
-func (x *SkillReq) GetSkillId() string {
-	if x != nil {
-		return x.SkillId
-	}
-	return ""
-}
-
-type SkillRsp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	PlayerId      uint64                 `protobuf:"varint,2,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SkillRsp) Reset() {
-	*x = SkillRsp{}
-	mi := &file_bigworld_proto_msgTypes[43]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SkillRsp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SkillRsp) ProtoMessage() {}
-
-func (x *SkillRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[43]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SkillRsp.ProtoReflect.Descriptor instead.
-func (*SkillRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{43}
-}
-
-func (x *SkillRsp) GetSuccess() bool {
-	if x != nil {
-		return x.Success
-	}
-	return false
-}
-
-func (x *SkillRsp) GetPlayerId() uint64 {
-	if x != nil {
-		return x.PlayerId
-	}
-	return 0
-}
-
-func (x *SkillRsp) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
 type ClientHeartbeatReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClientTimeMs  int64                  `protobuf:"varint,1,opt,name=client_time_ms,json=clientTimeMs,proto3" json:"client_time_ms,omitempty"`
@@ -3255,7 +3143,7 @@ type ClientHeartbeatReq struct {
 
 func (x *ClientHeartbeatReq) Reset() {
 	*x = ClientHeartbeatReq{}
-	mi := &file_bigworld_proto_msgTypes[44]
+	mi := &file_bigworld_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3267,7 +3155,7 @@ func (x *ClientHeartbeatReq) String() string {
 func (*ClientHeartbeatReq) ProtoMessage() {}
 
 func (x *ClientHeartbeatReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[44]
+	mi := &file_bigworld_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3280,7 +3168,7 @@ func (x *ClientHeartbeatReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientHeartbeatReq.ProtoReflect.Descriptor instead.
 func (*ClientHeartbeatReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{44}
+	return file_bigworld_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ClientHeartbeatReq) GetClientTimeMs() int64 {
@@ -3300,7 +3188,7 @@ type ClientHeartbeatRsp struct {
 
 func (x *ClientHeartbeatRsp) Reset() {
 	*x = ClientHeartbeatRsp{}
-	mi := &file_bigworld_proto_msgTypes[45]
+	mi := &file_bigworld_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3312,7 +3200,7 @@ func (x *ClientHeartbeatRsp) String() string {
 func (*ClientHeartbeatRsp) ProtoMessage() {}
 
 func (x *ClientHeartbeatRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[45]
+	mi := &file_bigworld_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3325,7 +3213,7 @@ func (x *ClientHeartbeatRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientHeartbeatRsp.ProtoReflect.Descriptor instead.
 func (*ClientHeartbeatRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{45}
+	return file_bigworld_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ClientHeartbeatRsp) GetServerTimeMs() int64 {
@@ -3354,7 +3242,7 @@ type ValidateAccountReq struct {
 
 func (x *ValidateAccountReq) Reset() {
 	*x = ValidateAccountReq{}
-	mi := &file_bigworld_proto_msgTypes[46]
+	mi := &file_bigworld_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3366,7 +3254,7 @@ func (x *ValidateAccountReq) String() string {
 func (*ValidateAccountReq) ProtoMessage() {}
 
 func (x *ValidateAccountReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[46]
+	mi := &file_bigworld_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3379,7 +3267,7 @@ func (x *ValidateAccountReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateAccountReq.ProtoReflect.Descriptor instead.
 func (*ValidateAccountReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{46}
+	return file_bigworld_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ValidateAccountReq) GetReqId() uint64 {
@@ -3415,7 +3303,7 @@ type ValidateAccountRsp struct {
 
 func (x *ValidateAccountRsp) Reset() {
 	*x = ValidateAccountRsp{}
-	mi := &file_bigworld_proto_msgTypes[47]
+	mi := &file_bigworld_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3427,7 +3315,7 @@ func (x *ValidateAccountRsp) String() string {
 func (*ValidateAccountRsp) ProtoMessage() {}
 
 func (x *ValidateAccountRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[47]
+	mi := &file_bigworld_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3440,7 +3328,7 @@ func (x *ValidateAccountRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateAccountRsp.ProtoReflect.Descriptor instead.
 func (*ValidateAccountRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{47}
+	return file_bigworld_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ValidateAccountRsp) GetReqId() uint64 {
@@ -3483,7 +3371,7 @@ type LoadPlayerReq struct {
 
 func (x *LoadPlayerReq) Reset() {
 	*x = LoadPlayerReq{}
-	mi := &file_bigworld_proto_msgTypes[48]
+	mi := &file_bigworld_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3495,7 +3383,7 @@ func (x *LoadPlayerReq) String() string {
 func (*LoadPlayerReq) ProtoMessage() {}
 
 func (x *LoadPlayerReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[48]
+	mi := &file_bigworld_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3508,7 +3396,7 @@ func (x *LoadPlayerReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoadPlayerReq.ProtoReflect.Descriptor instead.
 func (*LoadPlayerReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{48}
+	return file_bigworld_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *LoadPlayerReq) GetAccount() string {
@@ -3534,7 +3422,7 @@ type LoadPlayerRsp struct {
 
 func (x *LoadPlayerRsp) Reset() {
 	*x = LoadPlayerRsp{}
-	mi := &file_bigworld_proto_msgTypes[49]
+	mi := &file_bigworld_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3546,7 +3434,7 @@ func (x *LoadPlayerRsp) String() string {
 func (*LoadPlayerRsp) ProtoMessage() {}
 
 func (x *LoadPlayerRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[49]
+	mi := &file_bigworld_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3559,7 +3447,7 @@ func (x *LoadPlayerRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoadPlayerRsp.ProtoReflect.Descriptor instead.
 func (*LoadPlayerRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{49}
+	return file_bigworld_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *LoadPlayerRsp) GetFound() bool {
@@ -3632,7 +3520,7 @@ type PlayerData struct {
 
 func (x *PlayerData) Reset() {
 	*x = PlayerData{}
-	mi := &file_bigworld_proto_msgTypes[50]
+	mi := &file_bigworld_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3644,7 +3532,7 @@ func (x *PlayerData) String() string {
 func (*PlayerData) ProtoMessage() {}
 
 func (x *PlayerData) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[50]
+	mi := &file_bigworld_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3657,7 +3545,7 @@ func (x *PlayerData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerData.ProtoReflect.Descriptor instead.
 func (*PlayerData) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{50}
+	return file_bigworld_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PlayerData) GetPlayerId() uint64 {
@@ -3705,7 +3593,7 @@ type SavePlayerReq struct {
 
 func (x *SavePlayerReq) Reset() {
 	*x = SavePlayerReq{}
-	mi := &file_bigworld_proto_msgTypes[51]
+	mi := &file_bigworld_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3717,7 +3605,7 @@ func (x *SavePlayerReq) String() string {
 func (*SavePlayerReq) ProtoMessage() {}
 
 func (x *SavePlayerReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[51]
+	mi := &file_bigworld_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3730,7 +3618,7 @@ func (x *SavePlayerReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePlayerReq.ProtoReflect.Descriptor instead.
 func (*SavePlayerReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{51}
+	return file_bigworld_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *SavePlayerReq) GetReqId() uint64 {
@@ -3758,7 +3646,7 @@ type SavePlayerRsp struct {
 
 func (x *SavePlayerRsp) Reset() {
 	*x = SavePlayerRsp{}
-	mi := &file_bigworld_proto_msgTypes[52]
+	mi := &file_bigworld_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3770,7 +3658,7 @@ func (x *SavePlayerRsp) String() string {
 func (*SavePlayerRsp) ProtoMessage() {}
 
 func (x *SavePlayerRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[52]
+	mi := &file_bigworld_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3783,7 +3671,7 @@ func (x *SavePlayerRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavePlayerRsp.ProtoReflect.Descriptor instead.
 func (*SavePlayerRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{52}
+	return file_bigworld_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *SavePlayerRsp) GetReqId() uint64 {
@@ -3816,7 +3704,7 @@ type ShutdownReq struct {
 
 func (x *ShutdownReq) Reset() {
 	*x = ShutdownReq{}
-	mi := &file_bigworld_proto_msgTypes[53]
+	mi := &file_bigworld_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3828,7 +3716,7 @@ func (x *ShutdownReq) String() string {
 func (*ShutdownReq) ProtoMessage() {}
 
 func (x *ShutdownReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[53]
+	mi := &file_bigworld_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3841,7 +3729,7 @@ func (x *ShutdownReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShutdownReq.ProtoReflect.Descriptor instead.
 func (*ShutdownReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{53}
+	return file_bigworld_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ShutdownReq) GetReason() string {
@@ -3861,7 +3749,7 @@ type ShutdownRsp struct {
 
 func (x *ShutdownRsp) Reset() {
 	*x = ShutdownRsp{}
-	mi := &file_bigworld_proto_msgTypes[54]
+	mi := &file_bigworld_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3873,7 +3761,7 @@ func (x *ShutdownRsp) String() string {
 func (*ShutdownRsp) ProtoMessage() {}
 
 func (x *ShutdownRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[54]
+	mi := &file_bigworld_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3886,7 +3774,7 @@ func (x *ShutdownRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShutdownRsp.ProtoReflect.Descriptor instead.
 func (*ShutdownRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{54}
+	return file_bigworld_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ShutdownRsp) GetSuccess() bool {
@@ -3912,7 +3800,7 @@ type ShutdownNotify struct {
 
 func (x *ShutdownNotify) Reset() {
 	*x = ShutdownNotify{}
-	mi := &file_bigworld_proto_msgTypes[55]
+	mi := &file_bigworld_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3924,7 +3812,7 @@ func (x *ShutdownNotify) String() string {
 func (*ShutdownNotify) ProtoMessage() {}
 
 func (x *ShutdownNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[55]
+	mi := &file_bigworld_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3937,7 +3825,7 @@ func (x *ShutdownNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShutdownNotify.ProtoReflect.Descriptor instead.
 func (*ShutdownNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{55}
+	return file_bigworld_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ShutdownNotify) GetReason() string {
@@ -3956,7 +3844,7 @@ type ShutdownAck struct {
 
 func (x *ShutdownAck) Reset() {
 	*x = ShutdownAck{}
-	mi := &file_bigworld_proto_msgTypes[56]
+	mi := &file_bigworld_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3968,7 +3856,7 @@ func (x *ShutdownAck) String() string {
 func (*ShutdownAck) ProtoMessage() {}
 
 func (x *ShutdownAck) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[56]
+	mi := &file_bigworld_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3981,7 +3869,7 @@ func (x *ShutdownAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShutdownAck.ProtoReflect.Descriptor instead.
 func (*ShutdownAck) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{56}
+	return file_bigworld_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ShutdownAck) GetServerId() string {
@@ -4000,7 +3888,7 @@ type ServerShutdownNotify struct {
 
 func (x *ServerShutdownNotify) Reset() {
 	*x = ServerShutdownNotify{}
-	mi := &file_bigworld_proto_msgTypes[57]
+	mi := &file_bigworld_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4012,7 +3900,7 @@ func (x *ServerShutdownNotify) String() string {
 func (*ServerShutdownNotify) ProtoMessage() {}
 
 func (x *ServerShutdownNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[57]
+	mi := &file_bigworld_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4025,7 +3913,7 @@ func (x *ServerShutdownNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerShutdownNotify.ProtoReflect.Descriptor instead.
 func (*ServerShutdownNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{57}
+	return file_bigworld_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ServerShutdownNotify) GetMessage() string {
@@ -4053,7 +3941,7 @@ type TransferPrepareReq struct {
 
 func (x *TransferPrepareReq) Reset() {
 	*x = TransferPrepareReq{}
-	mi := &file_bigworld_proto_msgTypes[58]
+	mi := &file_bigworld_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4065,7 +3953,7 @@ func (x *TransferPrepareReq) String() string {
 func (*TransferPrepareReq) ProtoMessage() {}
 
 func (x *TransferPrepareReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[58]
+	mi := &file_bigworld_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4078,7 +3966,7 @@ func (x *TransferPrepareReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferPrepareReq.ProtoReflect.Descriptor instead.
 func (*TransferPrepareReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{58}
+	return file_bigworld_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *TransferPrepareReq) GetReqId() uint64 {
@@ -4170,7 +4058,7 @@ type TransferIncomingNotify struct {
 
 func (x *TransferIncomingNotify) Reset() {
 	*x = TransferIncomingNotify{}
-	mi := &file_bigworld_proto_msgTypes[59]
+	mi := &file_bigworld_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4182,7 +4070,7 @@ func (x *TransferIncomingNotify) String() string {
 func (*TransferIncomingNotify) ProtoMessage() {}
 
 func (x *TransferIncomingNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[59]
+	mi := &file_bigworld_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4195,7 +4083,7 @@ func (x *TransferIncomingNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferIncomingNotify.ProtoReflect.Descriptor instead.
 func (*TransferIncomingNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{59}
+	return file_bigworld_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *TransferIncomingNotify) GetTransferId() string {
@@ -4286,7 +4174,7 @@ type TransferIncomingAck struct {
 
 func (x *TransferIncomingAck) Reset() {
 	*x = TransferIncomingAck{}
-	mi := &file_bigworld_proto_msgTypes[60]
+	mi := &file_bigworld_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4298,7 +4186,7 @@ func (x *TransferIncomingAck) String() string {
 func (*TransferIncomingAck) ProtoMessage() {}
 
 func (x *TransferIncomingAck) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[60]
+	mi := &file_bigworld_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4311,7 +4199,7 @@ func (x *TransferIncomingAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferIncomingAck.ProtoReflect.Descriptor instead.
 func (*TransferIncomingAck) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{60}
+	return file_bigworld_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *TransferIncomingAck) GetTransferId() string {
@@ -4353,7 +4241,7 @@ type TransferPrepareRsp struct {
 
 func (x *TransferPrepareRsp) Reset() {
 	*x = TransferPrepareRsp{}
-	mi := &file_bigworld_proto_msgTypes[61]
+	mi := &file_bigworld_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4365,7 +4253,7 @@ func (x *TransferPrepareRsp) String() string {
 func (*TransferPrepareRsp) ProtoMessage() {}
 
 func (x *TransferPrepareRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[61]
+	mi := &file_bigworld_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4378,7 +4266,7 @@ func (x *TransferPrepareRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferPrepareRsp.ProtoReflect.Descriptor instead.
 func (*TransferPrepareRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{61}
+	return file_bigworld_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *TransferPrepareRsp) GetReqId() uint64 {
@@ -4461,7 +4349,7 @@ type TransferAbortReq struct {
 
 func (x *TransferAbortReq) Reset() {
 	*x = TransferAbortReq{}
-	mi := &file_bigworld_proto_msgTypes[62]
+	mi := &file_bigworld_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4473,7 +4361,7 @@ func (x *TransferAbortReq) String() string {
 func (*TransferAbortReq) ProtoMessage() {}
 
 func (x *TransferAbortReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[62]
+	mi := &file_bigworld_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4486,7 +4374,7 @@ func (x *TransferAbortReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferAbortReq.ProtoReflect.Descriptor instead.
 func (*TransferAbortReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{62}
+	return file_bigworld_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *TransferAbortReq) GetTransferId() string {
@@ -4518,7 +4406,7 @@ type TransferReadyReq struct {
 
 func (x *TransferReadyReq) Reset() {
 	*x = TransferReadyReq{}
-	mi := &file_bigworld_proto_msgTypes[63]
+	mi := &file_bigworld_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4530,7 +4418,7 @@ func (x *TransferReadyReq) String() string {
 func (*TransferReadyReq) ProtoMessage() {}
 
 func (x *TransferReadyReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[63]
+	mi := &file_bigworld_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4543,7 +4431,7 @@ func (x *TransferReadyReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferReadyReq.ProtoReflect.Descriptor instead.
 func (*TransferReadyReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{63}
+	return file_bigworld_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *TransferReadyReq) GetTransferId() string {
@@ -4605,7 +4493,7 @@ type TransferFinishNotify struct {
 
 func (x *TransferFinishNotify) Reset() {
 	*x = TransferFinishNotify{}
-	mi := &file_bigworld_proto_msgTypes[64]
+	mi := &file_bigworld_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4617,7 +4505,7 @@ func (x *TransferFinishNotify) String() string {
 func (*TransferFinishNotify) ProtoMessage() {}
 
 func (x *TransferFinishNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[64]
+	mi := &file_bigworld_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4630,7 +4518,7 @@ func (x *TransferFinishNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferFinishNotify.ProtoReflect.Descriptor instead.
 func (*TransferFinishNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{64}
+	return file_bigworld_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *TransferFinishNotify) GetTransferId() string {
@@ -4661,7 +4549,7 @@ type MoveInputPb struct {
 
 func (x *MoveInputPb) Reset() {
 	*x = MoveInputPb{}
-	mi := &file_bigworld_proto_msgTypes[65]
+	mi := &file_bigworld_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4673,7 +4561,7 @@ func (x *MoveInputPb) String() string {
 func (*MoveInputPb) ProtoMessage() {}
 
 func (x *MoveInputPb) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[65]
+	mi := &file_bigworld_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4686,7 +4574,7 @@ func (x *MoveInputPb) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveInputPb.ProtoReflect.Descriptor instead.
 func (*MoveInputPb) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{65}
+	return file_bigworld_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *MoveInputPb) GetSeq() uint64 {
@@ -4762,7 +4650,7 @@ type TransferEntityReq struct {
 
 func (x *TransferEntityReq) Reset() {
 	*x = TransferEntityReq{}
-	mi := &file_bigworld_proto_msgTypes[66]
+	mi := &file_bigworld_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4774,7 +4662,7 @@ func (x *TransferEntityReq) String() string {
 func (*TransferEntityReq) ProtoMessage() {}
 
 func (x *TransferEntityReq) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[66]
+	mi := &file_bigworld_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4787,7 +4675,7 @@ func (x *TransferEntityReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferEntityReq.ProtoReflect.Descriptor instead.
 func (*TransferEntityReq) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{66}
+	return file_bigworld_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *TransferEntityReq) GetTransferId() string {
@@ -4966,7 +4854,7 @@ type TransferEntityRsp struct {
 
 func (x *TransferEntityRsp) Reset() {
 	*x = TransferEntityRsp{}
-	mi := &file_bigworld_proto_msgTypes[67]
+	mi := &file_bigworld_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4978,7 +4866,7 @@ func (x *TransferEntityRsp) String() string {
 func (*TransferEntityRsp) ProtoMessage() {}
 
 func (x *TransferEntityRsp) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[67]
+	mi := &file_bigworld_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4991,7 +4879,7 @@ func (x *TransferEntityRsp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferEntityRsp.ProtoReflect.Descriptor instead.
 func (*TransferEntityRsp) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{67}
+	return file_bigworld_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *TransferEntityRsp) GetTransferId() string {
@@ -5062,7 +4950,7 @@ type TransferCommitNotify struct {
 
 func (x *TransferCommitNotify) Reset() {
 	*x = TransferCommitNotify{}
-	mi := &file_bigworld_proto_msgTypes[68]
+	mi := &file_bigworld_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5074,7 +4962,7 @@ func (x *TransferCommitNotify) String() string {
 func (*TransferCommitNotify) ProtoMessage() {}
 
 func (x *TransferCommitNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[68]
+	mi := &file_bigworld_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5087,7 +4975,7 @@ func (x *TransferCommitNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferCommitNotify.ProtoReflect.Descriptor instead.
 func (*TransferCommitNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{68}
+	return file_bigworld_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *TransferCommitNotify) GetTransferId() string {
@@ -5167,470 +5055,6 @@ func (x *TransferCommitNotify) GetSeamless() bool {
 	return false
 }
 
-type EntityStatePb struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PlayerId      uint64                 `protobuf:"varint,1,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	X             float64                `protobuf:"fixed64,2,opt,name=x,proto3" json:"x,omitempty"`
-	Y             float64                `protobuf:"fixed64,3,opt,name=y,proto3" json:"y,omitempty"`
-	Z             float64                `protobuf:"fixed64,4,opt,name=z,proto3" json:"z,omitempty"`
-	VoxelK        int32                  `protobuf:"varint,5,opt,name=voxel_k,json=voxelK,proto3" json:"voxel_k,omitempty"`
-	Airborne      bool                   `protobuf:"varint,6,opt,name=airborne,proto3" json:"airborne,omitempty"`
-	State         MoveState              `protobuf:"varint,7,opt,name=state,proto3,enum=bigworld.MoveState" json:"state,omitempty"`
-	DirX          float64                `protobuf:"fixed64,8,opt,name=dir_x,json=dirX,proto3" json:"dir_x,omitempty"`
-	DirZ          float64                `protobuf:"fixed64,9,opt,name=dir_z,json=dirZ,proto3" json:"dir_z,omitempty"`
-	CurveNorm     float64                `protobuf:"fixed64,10,opt,name=curve_norm,json=curveNorm,proto3" json:"curve_norm,omitempty"`
-	StateStartMs  int64                  `protobuf:"varint,11,opt,name=state_start_ms,json=stateStartMs,proto3" json:"state_start_ms,omitempty"`
-	FallVelY      float64                `protobuf:"fixed64,12,opt,name=fall_vel_y,json=fallVelY,proto3" json:"fall_vel_y,omitempty"`
-	SimTick       int64                  `protobuf:"varint,13,opt,name=sim_tick,json=simTick,proto3" json:"sim_tick,omitempty"`
-	Account       string                 `protobuf:"bytes,14,opt,name=account,proto3" json:"account,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EntityStatePb) Reset() {
-	*x = EntityStatePb{}
-	mi := &file_bigworld_proto_msgTypes[69]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntityStatePb) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntityStatePb) ProtoMessage() {}
-
-func (x *EntityStatePb) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[69]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntityStatePb.ProtoReflect.Descriptor instead.
-func (*EntityStatePb) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{69}
-}
-
-func (x *EntityStatePb) GetPlayerId() uint64 {
-	if x != nil {
-		return x.PlayerId
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetX() float64 {
-	if x != nil {
-		return x.X
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetY() float64 {
-	if x != nil {
-		return x.Y
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetZ() float64 {
-	if x != nil {
-		return x.Z
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetVoxelK() int32 {
-	if x != nil {
-		return x.VoxelK
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetAirborne() bool {
-	if x != nil {
-		return x.Airborne
-	}
-	return false
-}
-
-func (x *EntityStatePb) GetState() MoveState {
-	if x != nil {
-		return x.State
-	}
-	return MoveState_MOVE_IDLE
-}
-
-func (x *EntityStatePb) GetDirX() float64 {
-	if x != nil {
-		return x.DirX
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetDirZ() float64 {
-	if x != nil {
-		return x.DirZ
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetCurveNorm() float64 {
-	if x != nil {
-		return x.CurveNorm
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetStateStartMs() int64 {
-	if x != nil {
-		return x.StateStartMs
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetFallVelY() float64 {
-	if x != nil {
-		return x.FallVelY
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetSimTick() int64 {
-	if x != nil {
-		return x.SimTick
-	}
-	return 0
-}
-
-func (x *EntityStatePb) GetAccount() string {
-	if x != nil {
-		return x.Account
-	}
-	return ""
-}
-
-type EntityEnterNotify struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	TargetPlayerId uint64                 `protobuf:"varint,1,opt,name=target_player_id,json=targetPlayerId,proto3" json:"target_player_id,omitempty"`
-	Entity         *EntityStatePb         `protobuf:"bytes,2,opt,name=entity,proto3" json:"entity,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *EntityEnterNotify) Reset() {
-	*x = EntityEnterNotify{}
-	mi := &file_bigworld_proto_msgTypes[70]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntityEnterNotify) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntityEnterNotify) ProtoMessage() {}
-
-func (x *EntityEnterNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[70]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntityEnterNotify.ProtoReflect.Descriptor instead.
-func (*EntityEnterNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{70}
-}
-
-func (x *EntityEnterNotify) GetTargetPlayerId() uint64 {
-	if x != nil {
-		return x.TargetPlayerId
-	}
-	return 0
-}
-
-func (x *EntityEnterNotify) GetEntity() *EntityStatePb {
-	if x != nil {
-		return x.Entity
-	}
-	return nil
-}
-
-type EntityLeaveNotify struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	TargetPlayerId uint64                 `protobuf:"varint,1,opt,name=target_player_id,json=targetPlayerId,proto3" json:"target_player_id,omitempty"`
-	PlayerId       uint64                 `protobuf:"varint,2,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *EntityLeaveNotify) Reset() {
-	*x = EntityLeaveNotify{}
-	mi := &file_bigworld_proto_msgTypes[71]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntityLeaveNotify) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntityLeaveNotify) ProtoMessage() {}
-
-func (x *EntityLeaveNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[71]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntityLeaveNotify.ProtoReflect.Descriptor instead.
-func (*EntityLeaveNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{71}
-}
-
-func (x *EntityLeaveNotify) GetTargetPlayerId() uint64 {
-	if x != nil {
-		return x.TargetPlayerId
-	}
-	return 0
-}
-
-func (x *EntityLeaveNotify) GetPlayerId() uint64 {
-	if x != nil {
-		return x.PlayerId
-	}
-	return 0
-}
-
-type EntityMoveEventNotify struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	TargetPlayerId uint64                 `protobuf:"varint,1,opt,name=target_player_id,json=targetPlayerId,proto3" json:"target_player_id,omitempty"`
-	PlayerId       uint64                 `protobuf:"varint,2,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	Kind           uint32                 `protobuf:"varint,3,opt,name=kind,proto3" json:"kind,omitempty"`
-	State          MoveState              `protobuf:"varint,4,opt,name=state,proto3,enum=bigworld.MoveState" json:"state,omitempty"`
-	DirX           float64                `protobuf:"fixed64,5,opt,name=dir_x,json=dirX,proto3" json:"dir_x,omitempty"`
-	DirZ           float64                `protobuf:"fixed64,6,opt,name=dir_z,json=dirZ,proto3" json:"dir_z,omitempty"`
-	ServerTimeMs   int64                  `protobuf:"varint,7,opt,name=server_time_ms,json=serverTimeMs,proto3" json:"server_time_ms,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *EntityMoveEventNotify) Reset() {
-	*x = EntityMoveEventNotify{}
-	mi := &file_bigworld_proto_msgTypes[72]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntityMoveEventNotify) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntityMoveEventNotify) ProtoMessage() {}
-
-func (x *EntityMoveEventNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[72]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntityMoveEventNotify.ProtoReflect.Descriptor instead.
-func (*EntityMoveEventNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{72}
-}
-
-func (x *EntityMoveEventNotify) GetTargetPlayerId() uint64 {
-	if x != nil {
-		return x.TargetPlayerId
-	}
-	return 0
-}
-
-func (x *EntityMoveEventNotify) GetPlayerId() uint64 {
-	if x != nil {
-		return x.PlayerId
-	}
-	return 0
-}
-
-func (x *EntityMoveEventNotify) GetKind() uint32 {
-	if x != nil {
-		return x.Kind
-	}
-	return 0
-}
-
-func (x *EntityMoveEventNotify) GetState() MoveState {
-	if x != nil {
-		return x.State
-	}
-	return MoveState_MOVE_IDLE
-}
-
-func (x *EntityMoveEventNotify) GetDirX() float64 {
-	if x != nil {
-		return x.DirX
-	}
-	return 0
-}
-
-func (x *EntityMoveEventNotify) GetDirZ() float64 {
-	if x != nil {
-		return x.DirZ
-	}
-	return 0
-}
-
-func (x *EntityMoveEventNotify) GetServerTimeMs() int64 {
-	if x != nil {
-		return x.ServerTimeMs
-	}
-	return 0
-}
-
-type EntitySnapshotNotify struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	TargetPlayerId uint64                 `protobuf:"varint,1,opt,name=target_player_id,json=targetPlayerId,proto3" json:"target_player_id,omitempty"`
-	Entity         *EntityStatePb         `protobuf:"bytes,2,opt,name=entity,proto3" json:"entity,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *EntitySnapshotNotify) Reset() {
-	*x = EntitySnapshotNotify{}
-	mi := &file_bigworld_proto_msgTypes[73]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntitySnapshotNotify) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntitySnapshotNotify) ProtoMessage() {}
-
-func (x *EntitySnapshotNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[73]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntitySnapshotNotify.ProtoReflect.Descriptor instead.
-func (*EntitySnapshotNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{73}
-}
-
-func (x *EntitySnapshotNotify) GetTargetPlayerId() uint64 {
-	if x != nil {
-		return x.TargetPlayerId
-	}
-	return 0
-}
-
-func (x *EntitySnapshotNotify) GetEntity() *EntityStatePb {
-	if x != nil {
-		return x.Entity
-	}
-	return nil
-}
-
-type BorderInterestNotify struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	FromWorldId      string                 `protobuf:"bytes,1,opt,name=from_world_id,json=fromWorldId,proto3" json:"from_world_id,omitempty"`
-	SceneId          int64                  `protobuf:"varint,2,opt,name=scene_id,json=sceneId,proto3" json:"scene_id,omitempty"`
-	Entities         []*EntityStatePb       `protobuf:"bytes,3,rep,name=entities,proto3" json:"entities,omitempty"`
-	RemovedPlayerIds []uint64               `protobuf:"varint,4,rep,packed,name=removed_player_ids,json=removedPlayerIds,proto3" json:"removed_player_ids,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *BorderInterestNotify) Reset() {
-	*x = BorderInterestNotify{}
-	mi := &file_bigworld_proto_msgTypes[74]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BorderInterestNotify) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BorderInterestNotify) ProtoMessage() {}
-
-func (x *BorderInterestNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[74]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BorderInterestNotify.ProtoReflect.Descriptor instead.
-func (*BorderInterestNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{74}
-}
-
-func (x *BorderInterestNotify) GetFromWorldId() string {
-	if x != nil {
-		return x.FromWorldId
-	}
-	return ""
-}
-
-func (x *BorderInterestNotify) GetSceneId() int64 {
-	if x != nil {
-		return x.SceneId
-	}
-	return 0
-}
-
-func (x *BorderInterestNotify) GetEntities() []*EntityStatePb {
-	if x != nil {
-		return x.Entities
-	}
-	return nil
-}
-
-func (x *BorderInterestNotify) GetRemovedPlayerIds() []uint64 {
-	if x != nil {
-		return x.RemovedPlayerIds
-	}
-	return nil
-}
-
 type SceneAssignNotify struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AddScenes     []string               `protobuf:"bytes,1,rep,name=add_scenes,json=addScenes,proto3" json:"add_scenes,omitempty"`
@@ -5641,7 +5065,7 @@ type SceneAssignNotify struct {
 
 func (x *SceneAssignNotify) Reset() {
 	*x = SceneAssignNotify{}
-	mi := &file_bigworld_proto_msgTypes[75]
+	mi := &file_bigworld_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5653,7 +5077,7 @@ func (x *SceneAssignNotify) String() string {
 func (*SceneAssignNotify) ProtoMessage() {}
 
 func (x *SceneAssignNotify) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[75]
+	mi := &file_bigworld_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5666,7 +5090,7 @@ func (x *SceneAssignNotify) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SceneAssignNotify.ProtoReflect.Descriptor instead.
 func (*SceneAssignNotify) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{75}
+	return file_bigworld_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *SceneAssignNotify) GetAddScenes() []string {
@@ -5693,7 +5117,7 @@ type SceneAssignAck struct {
 
 func (x *SceneAssignAck) Reset() {
 	*x = SceneAssignAck{}
-	mi := &file_bigworld_proto_msgTypes[76]
+	mi := &file_bigworld_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5705,7 +5129,7 @@ func (x *SceneAssignAck) String() string {
 func (*SceneAssignAck) ProtoMessage() {}
 
 func (x *SceneAssignAck) ProtoReflect() protoreflect.Message {
-	mi := &file_bigworld_proto_msgTypes[76]
+	mi := &file_bigworld_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5718,7 +5142,7 @@ func (x *SceneAssignAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SceneAssignAck.ProtoReflect.Descriptor instead.
 func (*SceneAssignAck) Descriptor() ([]byte, []int) {
-	return file_bigworld_proto_rawDescGZIP(), []int{76}
+	return file_bigworld_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SceneAssignAck) GetSceneIds() []string {
@@ -6000,14 +5424,7 @@ const file_bigworld_proto_rawDesc = "" +
 	"curve_norm\x18\x0f \x01(\x01R\tcurveNorm\x12$\n" +
 	"\x0estate_start_ms\x18\x10 \x01(\x03R\fstateStartMs\x12\x1c\n" +
 	"\n" +
-	"fall_vel_y\x18\x11 \x01(\x01R\bfallVelY\"B\n" +
-	"\bSkillReq\x12\x1b\n" +
-	"\tplayer_id\x18\x01 \x01(\x04R\bplayerId\x12\x19\n" +
-	"\bskill_id\x18\x02 \x01(\tR\askillId\"[\n" +
-	"\bSkillRsp\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1b\n" +
-	"\tplayer_id\x18\x02 \x01(\x04R\bplayerId\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage\":\n" +
+	"fall_vel_y\x18\x11 \x01(\x01R\bfallVelY\":\n" +
 	"\x12ClientHeartbeatReq\x12$\n" +
 	"\x0eclient_time_ms\x18\x01 \x01(\x03R\fclientTimeMs\"`\n" +
 	"\x12ClientHeartbeatRsp\x12$\n" +
@@ -6185,47 +5602,7 @@ const file_bigworld_proto_rawDesc = "" +
 	"\x05width\x18\t \x01(\x01R\x05width\x12\x16\n" +
 	"\x06height\x18\n" +
 	" \x01(\x01R\x06height\x12\x1a\n" +
-	"\bseamless\x18\v \x01(\bR\bseamless\"\xf8\x02\n" +
-	"\rEntityStatePb\x12\x1b\n" +
-	"\tplayer_id\x18\x01 \x01(\x04R\bplayerId\x12\f\n" +
-	"\x01x\x18\x02 \x01(\x01R\x01x\x12\f\n" +
-	"\x01y\x18\x03 \x01(\x01R\x01y\x12\f\n" +
-	"\x01z\x18\x04 \x01(\x01R\x01z\x12\x17\n" +
-	"\avoxel_k\x18\x05 \x01(\x05R\x06voxelK\x12\x1a\n" +
-	"\bairborne\x18\x06 \x01(\bR\bairborne\x12)\n" +
-	"\x05state\x18\a \x01(\x0e2\x13.bigworld.MoveStateR\x05state\x12\x13\n" +
-	"\x05dir_x\x18\b \x01(\x01R\x04dirX\x12\x13\n" +
-	"\x05dir_z\x18\t \x01(\x01R\x04dirZ\x12\x1d\n" +
-	"\n" +
-	"curve_norm\x18\n" +
-	" \x01(\x01R\tcurveNorm\x12$\n" +
-	"\x0estate_start_ms\x18\v \x01(\x03R\fstateStartMs\x12\x1c\n" +
-	"\n" +
-	"fall_vel_y\x18\f \x01(\x01R\bfallVelY\x12\x19\n" +
-	"\bsim_tick\x18\r \x01(\x03R\asimTick\x12\x18\n" +
-	"\aaccount\x18\x0e \x01(\tR\aaccount\"n\n" +
-	"\x11EntityEnterNotify\x12(\n" +
-	"\x10target_player_id\x18\x01 \x01(\x04R\x0etargetPlayerId\x12/\n" +
-	"\x06entity\x18\x02 \x01(\v2\x17.bigworld.EntityStatePbR\x06entity\"Z\n" +
-	"\x11EntityLeaveNotify\x12(\n" +
-	"\x10target_player_id\x18\x01 \x01(\x04R\x0etargetPlayerId\x12\x1b\n" +
-	"\tplayer_id\x18\x02 \x01(\x04R\bplayerId\"\xed\x01\n" +
-	"\x15EntityMoveEventNotify\x12(\n" +
-	"\x10target_player_id\x18\x01 \x01(\x04R\x0etargetPlayerId\x12\x1b\n" +
-	"\tplayer_id\x18\x02 \x01(\x04R\bplayerId\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\rR\x04kind\x12)\n" +
-	"\x05state\x18\x04 \x01(\x0e2\x13.bigworld.MoveStateR\x05state\x12\x13\n" +
-	"\x05dir_x\x18\x05 \x01(\x01R\x04dirX\x12\x13\n" +
-	"\x05dir_z\x18\x06 \x01(\x01R\x04dirZ\x12$\n" +
-	"\x0eserver_time_ms\x18\a \x01(\x03R\fserverTimeMs\"q\n" +
-	"\x14EntitySnapshotNotify\x12(\n" +
-	"\x10target_player_id\x18\x01 \x01(\x04R\x0etargetPlayerId\x12/\n" +
-	"\x06entity\x18\x02 \x01(\v2\x17.bigworld.EntityStatePbR\x06entity\"\xb8\x01\n" +
-	"\x14BorderInterestNotify\x12\"\n" +
-	"\rfrom_world_id\x18\x01 \x01(\tR\vfromWorldId\x12\x19\n" +
-	"\bscene_id\x18\x02 \x01(\x03R\asceneId\x123\n" +
-	"\bentities\x18\x03 \x03(\v2\x17.bigworld.EntityStatePbR\bentities\x12,\n" +
-	"\x12removed_player_ids\x18\x04 \x03(\x04R\x10removedPlayerIds\"W\n" +
+	"\bseamless\x18\v \x01(\bR\bseamless\"W\n" +
 	"\x11SceneAssignNotify\x12\x1d\n" +
 	"\n" +
 	"add_scenes\x18\x01 \x03(\tR\taddScenes\x12#\n" +
@@ -6270,7 +5647,7 @@ func file_bigworld_proto_rawDescGZIP() []byte {
 }
 
 var file_bigworld_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_bigworld_proto_msgTypes = make([]protoimpl.MessageInfo, 77)
+var file_bigworld_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_bigworld_proto_goTypes = []any{
 	(ServerType)(0),                // 0: bigworld.ServerType
 	(MoveState)(0),                 // 1: bigworld.MoveState
@@ -6316,41 +5693,33 @@ var file_bigworld_proto_goTypes = []any{
 	(*MoveHaltReq)(nil),            // 41: bigworld.MoveHaltReq
 	(*MoveDirChangeReq)(nil),       // 42: bigworld.MoveDirChangeReq
 	(*MoveRsp)(nil),                // 43: bigworld.MoveRsp
-	(*SkillReq)(nil),               // 44: bigworld.SkillReq
-	(*SkillRsp)(nil),               // 45: bigworld.SkillRsp
-	(*ClientHeartbeatReq)(nil),     // 46: bigworld.ClientHeartbeatReq
-	(*ClientHeartbeatRsp)(nil),     // 47: bigworld.ClientHeartbeatRsp
-	(*ValidateAccountReq)(nil),     // 48: bigworld.ValidateAccountReq
-	(*ValidateAccountRsp)(nil),     // 49: bigworld.ValidateAccountRsp
-	(*LoadPlayerReq)(nil),          // 50: bigworld.LoadPlayerReq
-	(*LoadPlayerRsp)(nil),          // 51: bigworld.LoadPlayerRsp
-	(*PlayerData)(nil),             // 52: bigworld.PlayerData
-	(*SavePlayerReq)(nil),          // 53: bigworld.SavePlayerReq
-	(*SavePlayerRsp)(nil),          // 54: bigworld.SavePlayerRsp
-	(*ShutdownReq)(nil),            // 55: bigworld.ShutdownReq
-	(*ShutdownRsp)(nil),            // 56: bigworld.ShutdownRsp
-	(*ShutdownNotify)(nil),         // 57: bigworld.ShutdownNotify
-	(*ShutdownAck)(nil),            // 58: bigworld.ShutdownAck
-	(*ServerShutdownNotify)(nil),   // 59: bigworld.ServerShutdownNotify
-	(*TransferPrepareReq)(nil),     // 60: bigworld.TransferPrepareReq
-	(*TransferIncomingNotify)(nil), // 61: bigworld.TransferIncomingNotify
-	(*TransferIncomingAck)(nil),    // 62: bigworld.TransferIncomingAck
-	(*TransferPrepareRsp)(nil),     // 63: bigworld.TransferPrepareRsp
-	(*TransferAbortReq)(nil),       // 64: bigworld.TransferAbortReq
-	(*TransferReadyReq)(nil),       // 65: bigworld.TransferReadyReq
-	(*TransferFinishNotify)(nil),   // 66: bigworld.TransferFinishNotify
-	(*MoveInputPb)(nil),            // 67: bigworld.MoveInputPb
-	(*TransferEntityReq)(nil),      // 68: bigworld.TransferEntityReq
-	(*TransferEntityRsp)(nil),      // 69: bigworld.TransferEntityRsp
-	(*TransferCommitNotify)(nil),   // 70: bigworld.TransferCommitNotify
-	(*EntityStatePb)(nil),          // 71: bigworld.EntityStatePb
-	(*EntityEnterNotify)(nil),      // 72: bigworld.EntityEnterNotify
-	(*EntityLeaveNotify)(nil),      // 73: bigworld.EntityLeaveNotify
-	(*EntityMoveEventNotify)(nil),  // 74: bigworld.EntityMoveEventNotify
-	(*EntitySnapshotNotify)(nil),   // 75: bigworld.EntitySnapshotNotify
-	(*BorderInterestNotify)(nil),   // 76: bigworld.BorderInterestNotify
-	(*SceneAssignNotify)(nil),      // 77: bigworld.SceneAssignNotify
-	(*SceneAssignAck)(nil),         // 78: bigworld.SceneAssignAck
+	(*ClientHeartbeatReq)(nil),     // 44: bigworld.ClientHeartbeatReq
+	(*ClientHeartbeatRsp)(nil),     // 45: bigworld.ClientHeartbeatRsp
+	(*ValidateAccountReq)(nil),     // 46: bigworld.ValidateAccountReq
+	(*ValidateAccountRsp)(nil),     // 47: bigworld.ValidateAccountRsp
+	(*LoadPlayerReq)(nil),          // 48: bigworld.LoadPlayerReq
+	(*LoadPlayerRsp)(nil),          // 49: bigworld.LoadPlayerRsp
+	(*PlayerData)(nil),             // 50: bigworld.PlayerData
+	(*SavePlayerReq)(nil),          // 51: bigworld.SavePlayerReq
+	(*SavePlayerRsp)(nil),          // 52: bigworld.SavePlayerRsp
+	(*ShutdownReq)(nil),            // 53: bigworld.ShutdownReq
+	(*ShutdownRsp)(nil),            // 54: bigworld.ShutdownRsp
+	(*ShutdownNotify)(nil),         // 55: bigworld.ShutdownNotify
+	(*ShutdownAck)(nil),            // 56: bigworld.ShutdownAck
+	(*ServerShutdownNotify)(nil),   // 57: bigworld.ServerShutdownNotify
+	(*TransferPrepareReq)(nil),     // 58: bigworld.TransferPrepareReq
+	(*TransferIncomingNotify)(nil), // 59: bigworld.TransferIncomingNotify
+	(*TransferIncomingAck)(nil),    // 60: bigworld.TransferIncomingAck
+	(*TransferPrepareRsp)(nil),     // 61: bigworld.TransferPrepareRsp
+	(*TransferAbortReq)(nil),       // 62: bigworld.TransferAbortReq
+	(*TransferReadyReq)(nil),       // 63: bigworld.TransferReadyReq
+	(*TransferFinishNotify)(nil),   // 64: bigworld.TransferFinishNotify
+	(*MoveInputPb)(nil),            // 65: bigworld.MoveInputPb
+	(*TransferEntityReq)(nil),      // 66: bigworld.TransferEntityReq
+	(*TransferEntityRsp)(nil),      // 67: bigworld.TransferEntityRsp
+	(*TransferCommitNotify)(nil),   // 68: bigworld.TransferCommitNotify
+	(*SceneAssignNotify)(nil),      // 69: bigworld.SceneAssignNotify
+	(*SceneAssignAck)(nil),         // 70: bigworld.SceneAssignAck
 }
 var file_bigworld_proto_depIdxs = []int32{
 	0,  // 0: bigworld.HelloReq.server_type:type_name -> bigworld.ServerType
@@ -6366,20 +5735,15 @@ var file_bigworld_proto_depIdxs = []int32{
 	1,  // 10: bigworld.StopStartReq.stop_kind:type_name -> bigworld.MoveState
 	33, // 11: bigworld.MoveDirChangeReq.dir:type_name -> bigworld.MoveDir
 	1,  // 12: bigworld.MoveRsp.state:type_name -> bigworld.MoveState
-	52, // 13: bigworld.SavePlayerReq.players:type_name -> bigworld.PlayerData
+	50, // 13: bigworld.SavePlayerReq.players:type_name -> bigworld.PlayerData
 	1,  // 14: bigworld.MoveInputPb.state:type_name -> bigworld.MoveState
 	1,  // 15: bigworld.TransferEntityReq.state:type_name -> bigworld.MoveState
-	67, // 16: bigworld.TransferEntityReq.inputs:type_name -> bigworld.MoveInputPb
-	1,  // 17: bigworld.EntityStatePb.state:type_name -> bigworld.MoveState
-	71, // 18: bigworld.EntityEnterNotify.entity:type_name -> bigworld.EntityStatePb
-	1,  // 19: bigworld.EntityMoveEventNotify.state:type_name -> bigworld.MoveState
-	71, // 20: bigworld.EntitySnapshotNotify.entity:type_name -> bigworld.EntityStatePb
-	71, // 21: bigworld.BorderInterestNotify.entities:type_name -> bigworld.EntityStatePb
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	65, // 16: bigworld.TransferEntityReq.inputs:type_name -> bigworld.MoveInputPb
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_bigworld_proto_init() }
@@ -6393,7 +5757,7 @@ func file_bigworld_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_bigworld_proto_rawDesc), len(file_bigworld_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   77,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -1,66 +1,73 @@
 using System.Collections.Generic;
 using BigWorldClient.Network;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace BigWorldClient
 {
-
-    public class PlayerInput : MonoBehaviour
+    public sealed class PlayerInput : MonoBehaviour
     {
-        public PlayerInputActions InputActions { get; private set; }
-        public PlayerInputActions.PlayerActions PlayerActions { get; private set; }
-        public Vector2 CurrentMovement { get; private set; }
+        internal struct Frame
+        {
+            public Vector2 Movement;
+            public bool StartedMoving;
+            public bool Dash;
+            public bool Jump;
+            public bool Run;
+        }
 
-        private readonly Queue<PlayerInputCommand> _commands = new();
+        private PlayerInputActions _actions;
+        private readonly Queue<(long Tick, MoveEvent? Button, Vector2 Movement)> _commands = new();
+        private Vector2 _movement;
 
         private void Awake()
         {
-            InputActions = new PlayerInputActions();
-            PlayerActions = InputActions.Player;
-
-            PlayerActions.WalkToggle.started += _ => Enqueue(PlayerInputCommandKind.WalkToggle);
-            PlayerActions.Movement.started += _ =>
-            {
-                Enqueue(PlayerInputCommandKind.MovementStarted);
-            };
-            PlayerActions.Movement.canceled += _ =>
-            {
-                if (!isActiveAndEnabled) return;
-                if (CameraController.Instance != null)
-                    CameraController.Instance.DisableRecentering();
-                Enqueue(PlayerInputCommandKind.MovementCanceled);
-            };
-            PlayerActions.Dash.started += _ => Enqueue(PlayerInputCommandKind.Dash);
-            PlayerActions.Jump.started += _ => Enqueue(PlayerInputCommandKind.Jump);
-            PlayerActions.Sprint.performed += _ => Enqueue(PlayerInputCommandKind.Sprint);
+            _actions = new PlayerInputActions();
+            var actions = _actions.Player;
+            actions.Movement.performed += ctx => Enqueue(null, ctx.ReadValue<Vector2>());
+            actions.Movement.canceled += _ => Enqueue(null);
+            actions.WalkToggle.started += _ => Enqueue(MoveEvent.Run);
+            actions.Dash.started += _ => Enqueue(MoveEvent.Dash);
+            actions.Jump.started += _ => Enqueue(MoveEvent.Jump);
         }
 
-        private void OnEnable() => InputActions.Enable();
-        private void OnDisable() => InputActions.Disable();
+        private void OnEnable() => _actions.Enable();
 
-        private void Update()
+        private void OnDisable()
         {
-            CurrentMovement = PlayerActions.Movement.ReadValue<Vector2>();
+            _actions.Disable();
+            _commands.Clear();
+            _movement = Vector2.zero;
         }
 
-        public List<PlayerInputCommand> DrainCommands()
+        private void OnDestroy() => _actions?.Dispose();
+
+        private void Enqueue(MoveEvent? button, Vector2 movement = default)
         {
-            var list = new List<PlayerInputCommand>(_commands.Count);
-            while (_commands.Count > 0)
-                list.Add(_commands.Dequeue());
-            return list;
+            var clock = GameNetworkManager.Instance?.Clock;
+            if (clock != null && clock.IsSynced)
+                _commands.Enqueue((clock.TickNow(), button, movement));
+            else if (button == null)
+                _movement = movement;
         }
 
-        private void Enqueue(PlayerInputCommandKind kind)
+        internal Frame Read(long tick)
         {
-            long tick = GameNetworkManager.Instance?.Clock?.TickNow() ?? 0;
-            _commands.Enqueue(new PlayerInputCommand
+            var frame = new Frame { Movement = _movement };
+            while (_commands.TryPeek(out var command) && command.Tick <= tick)
             {
-                Kind = kind,
-                Movement = PlayerActions.Movement.ReadValue<Vector2>(),
-                Tick = tick,
-            });
+                _commands.Dequeue();
+                switch (command.Button)
+                {
+                    case MoveEvent.Dash: frame.Dash = true; break;
+                    case MoveEvent.Jump: frame.Jump = true; break;
+                    case MoveEvent.Run: frame.Run = true; break;
+                    case null: frame.Movement = command.Movement; break;
+                }
+            }
+
+            frame.StartedMoving = _movement == Vector2.zero && frame.Movement != Vector2.zero;
+            _movement = frame.Movement;
+            return frame;
         }
     }
 }

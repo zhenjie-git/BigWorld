@@ -3,9 +3,8 @@
 客户端与服务器的移动手感参数、状态迁移表、位移曲线、体素数据统一从本目录读取。
 本目录里既有“录入源”，也有“生成产物”：
 
-- **状态迁移表**：录入源是 `StateTransitionTable/state_transition_table.xlsx`，同目录的 `state_transition_table.bytes` 是导表生成物（FlatBuffers 二进制）。
-- **状态配置表**：录入源是 `StateConfig/state_config.xlsx`（动画名/曲线/时长/每帧上限），按端生成 `state_config.bytes`（FlatBuffers 二进制，服务器字段）与客户端 Resources 副本。
-- **曲线数据**：`Curves/` 下每条曲线一个 JSON（关键点数组），由导表管线从客户端动画剪辑烘焙，双端按 state_config 里的路径读取。
+- **状态配置**统一录入 `StateConfig/state_config.xlsx`。导出中心的“状态配置”同时生成动画参数、三层事件策略和服务端阶段表。
+- **曲线数据**：`Curves/` 下每条曲线一个 `.bytes` 文件（关键点数组），由导表管线从客户端动画剪辑烘焙，双端按 state_config 里的路径读取。
 - **玩家移动参数**：录入源是 `Player/player_config.xlsx`（服务器 6 个数值字段 + 客户端数值 + 相机回正，共 32 个），生成 `Player/player_config.bytes`（服务器读）与客户端 `Resources/Config/PlayerConfig.bytes`。
 - **体素数据**：由 Unity 工具生成。
 
@@ -15,9 +14,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| `StateTransitionTable/state_transition_table.xlsx` | 状态迁移表 Excel 录入源（矩阵：行=源状态，列=目标状态，交叉格填 `1` 表示允许） |
-| `StateTransitionTable/state_transition_table.bytes` | 状态迁移表（由 Excel 导表生成，服务器读） |
-| `StateConfig/state_config.xlsx` | 状态配置表 Excel 录入源（每行=状态：动画名 + 三轴位移曲线路径） |
+| `StateConfig/state_config.xlsx` | 三层状态的 Excel 录入源 |
+| `StateTransitionTable/state_transition_table.bytes` | 三层事件策略与每层的事件目标，客户端和服务端各一份 |
+| `StateTransitionTable/phase_table.bytes` | 服务端的全局阶段权限与合法跳转 |
 | `StateConfig/state_config.bytes` | 状态配置表 server 字段（FlatBuffers，含曲线路径 + 时长 + max_per_frame，Go 读取） |
 | `Curves/` | 位移曲线 FlatBuffers 二进制（每条曲线一个 .bytes，双端按 state_config 路径读取；客户端副本在 `Assets/Resources/Curves/`） |
 | `Player/player_config.xlsx` | 玩家配置 Excel 录入源（仅服务器实际读取的 6 个数值字段） |
@@ -31,26 +30,7 @@
 
 入口：Unity 菜单 `BigWorld/Config/配置导出中心`（打开Excel / 导出指定表 / 一键导出全部；状态配置卡片可勾选“生成位移曲线”）。
 
-**协议代码生成**：配置二进制为 FlatBuffers 格式（`Common/proto/config.fbs`，由三张表表头自动生成）。改了表头（加列/改类型/调列序）后执行 Unity 菜单 `BigWorld/Config/生成配置协议代码`：重新生成 config.fbs 并调用 `.tools/flatc/flatc.exe` 产出两端访问代码（C# `Assets/Scripts/Network/Generated/` + Go `Common/pb/`），随后重新导出全部表。列序即字段布局，调列序必须重新生成协议并重导。
-
-## 状态迁移表读写流程（Excel 源）
-
-```
-编辑 GameConfig/StateTransitionTable/state_transition_table.xlsx   (唯一录入源)
-        │
-        └─ Unity 菜单 BigWorld/Config/配置导出中心 → 导出"状态迁移表"
-           ├─ 生成 GameConfig/StateTransitionTable/state_transition_table.bytes（服务器读）
-           └─ 生成 Assets/Resources/Config/StateTransitionTable.bytes（客户端读）
-```
-
-矩阵格式：行=源状态（A 列），列=目标状态（B1 起的列名即目标状态名），交叉格标记允许迁移——
-在通用管线里它就是“每行一个源状态、13 个以目标状态命名的 bool 列”的行式表。
-允许标记：`1 / x / X / y / Y / √ / 是 / true / yes`；禁止：留空、`0 / - / × / 否 / false / no`。
-导表工具会强校验：行列的 13 个状态名与客户端 `MoveTransitionTable.StateNames`（并与服务器
-`StateNameToMoveState` 同步维护）完全一致，缺一个或多一个都会失败；矩阵内部自动转换为
-`entries`（source + allowed_targets）结构输出 JSON。
-
-Excel 源文件与两份生成 JSON 都纳入版本管理；改完 Excel 后请先执行上面的导出菜单再提交。
+**协议代码生成**：配置二进制为 FlatBuffers 格式（`Common/proto/config.fbs`，由配置表头自动生成）。改了表头（加列/改类型/调列序）后执行 Unity 菜单 `BigWorld/Config/生成配置协议代码`：重新生成 config.fbs 并调用 `.tools/flatc/flatc.exe` 产出两端访问代码（C# `Assets/Scripts/Network/Generated/` + Go `Common/pb/`），随后重新导出全部表。列序即字段布局，调列序必须重新生成协议并重导。
 
 ## 状态配置表读写流程（Excel 源）
 
@@ -59,6 +39,8 @@ Excel 源文件与两份生成 JSON 都纳入版本管理；改完 Excel 后请�
         │
         └─ Unity 菜单 BigWorld/Config/配置导出中心 → 导出"状态配置"
            ├─ [勾选"生成位移曲线"] Source/*.anim → InPlace/*.anim（根位移压平）→ Curves/*.bytes → 路径回写 xlsx
+           ├─ 生成 GameConfig/StateTransitionTable/state_transition_table.bytes 和 Assets/Resources/Config/StateTransitionTable.bytes
+           ├─ 生成 GameConfig/StateTransitionTable/phase_table.bytes
            ├─ 生成 GameConfig/StateConfig/state_config.bytes（server 字段，Go 读）
            └─ 生成 Assets/Resources/Config/StateConfig.bytes（client 字段，运行时读）
 ```
@@ -68,8 +50,8 @@ Excel 源文件与两份生成 JSON 都纳入版本管理；改完 Excel 后请�
 位移曲线仍从源文件采样。首次导出用 `AssetDatabase.CopyAsset` 建副本并保留其 GUID，之后每次只重写副本内容，
 因此重复导出结果一致（幂等），状态机引用不会失效。
 
-每行配置一个移动状态（13 个不能增删）：`state`（两端）、`animation_name`（客户端，`Assets/Animations/Player/Source`
-下的 AnimationClip 名）、`curve_x/y/z`（两端，曲线 JSON 相对路径如 `Curves/Walk/Walk_x`，无曲线的状态留空）、
+`LowerBody` 每行配置一个移动状态，字段包括 `state`（两端）、`animation_name`（客户端，`Assets/Animations/Player/Source`
+下的 AnimationClip 名）、`curve_x/y/z`（两端，曲线相对路径如 `Curves/Walk/Walk_x`，无曲线的状态留空）、
 `duration_seconds`（两端，动画时长）、`total_ticks`/`loop`（客户端）、`max_per_frame`（服务器，无曲线状态的每帧位移上限）。
 运行时客户端由 `StateConfigTable` 按路径零拷贝读取曲线 `.bytes`（`SimCurve` 直接包裹 FlatBuffers 访问器，无关键点拷贝）；
 Go 服务器读 server `.bytes` 并按路径加载 `GameConfig/Curves` 下的曲线文件组装位移表。
@@ -94,14 +76,14 @@ Go 服务器读 server `.bytes` 并按路径加载 `GameConfig/Curves` 下的曲
 
 ## player_config 字段 ↔ 客户端类映射
 
-JSON 扁平一层，键与 `PlayerConfigTable` 属性一一对应：
+客户端从导出的玩家配置中读取以下字段。
 
 - `sprint_to_run_time` → `SprintToRunTime`（冲刺自动转跑步时间）
 - `fall_speed_limit` / `gravity` → `FallSpeedLimit` / `Gravity`（gravity 是服务器重力参数）
 - `collider_height` / `collider_center_y` / `collider_radius` → `ColliderHeight` / `ColliderCenterY` / `ColliderRadius`（服务器用它算落点/碰撞）
 - `step_height_percentage` → `StepHeightPercentage`
 - `voxel_max_step_height` → `VoxelMaxStepHeight`
-- `camera_backwards` / `camera_sideways` → `BackwardsRecenteringData` / `SidewaysRecenteringData`（按相机俯仰角划分的回正区间，客户端专用）
+- `camera_backwards` 和 `camera_sideways` 仍随表导出，客户端已移除自动回正逻辑，不再读取这两个字段。
 - 动画名与位移曲线路径不在本文件，见 `StateConfig/state_config.xlsx`。
 
 ## Player/player_config.xlsx 说明
@@ -123,23 +105,26 @@ JSON 扁平一层，键与 `PlayerConfigTable` 属性一一对应：
 | `player_height` / `player_center_y` | `collider_height` / `collider_center_y` |
 
 > 服务器不再有移动参数副本：`fall_gravity_mps2` 等值全部从 `Player/player_config.bytes` 派生，
-> `common/config.json` 里只保留 `player_config_file` / `state_config_file` / `state_transition_table_file` 路径（指向 .bytes）。
+> 服务端从 `Common/Config.json` 读取 `player_config_file`、`state_config_file`、`state_transition_table_file` 和 `phase_table_file` 路径。
 > 上表中这些数值字段的录入源是 `Player/player_config.xlsx`；改完后执行
 > `BigWorld/Config/配置导出中心` 导出玩家配置，服务器重启即生效。
 
-## state_transition_table 说明
+## 三层事件策略
 
-录入源是 `StateTransitionTable/state_transition_table.xlsx` 的 `state_transition_table` 工作表（矩阵），
-`StateTransitionTable/state_transition_table.bytes` 与客户端 `Assets/Resources/Config/StateTransitionTable.bytes` 均为导表生成物，禁止手改。
+`Global` 保存阶段权限和合法跳转，`LowerBody` 保存移动状态和曲线，`UpperBody` 保存上半身状态。三页的事件列相同，每个事件格填一个数字。
 
-状态名使用客户端 `MoveTransitionTable.StateNames` 定义的名字：`Idling, Walking, Running, Sprinting, LightStopping, MediumStopping, HardStopping, LightLanding, Rolling, Dashing, JumpUp, Falling, JumpDown`。
+| 策略 | 当前层的处理 |
+|---|---|
+| 0 KEEP | 接受事件并保持本层状态 |
+| 1 BLOCK | 拒绝整个事件，所有层和方向都保持原状 |
+| 2 INTERRUPT | 所有层允许时，切换到本层配置的目标状态 |
 
-- 客户端：`MoveTransitionTable.CanTransition(from, to)` 直接查生成到 `Resources` 的表。
-- 服务器：`world/gameconfig.go` 把名字映射成 `pb.MoveState`（`Idling→MOVE_IDLE`、`Walking→MOVE_WALK`…），非法迁移返回「非法状态转换」；加载时遇到未知状态名会直接报错，不再静默跳过。
-- 导表工具：Unity 菜单 `BigWorld/Config/配置导出中心`。
+在目标行的 `target_events` 填写事件名，多个事件用英文逗号分隔。一个事件在每层最多指向一行。全局阶段由服务端通过 `applyPhase` 切换，普通动作只能查询全局策略。
+例如跑步时收到 `Equip`，下半身继续跑步，上半身进入装备状态。装备过程中收到 `Dash` 会拒绝整个事件。下落时若允许翻滚，`Roll` 会让下半身开始翻滚，同时将装备中的上半身切回 `Empty`。
+
+在 `LowerBody` 的 `state_enum` 填写协议枚举名。导出时 `MoveStateMappingGenerator` 刷新双端映射。事件列发生变化时，同步双端事件注册和取值代码，执行“生成配置协议代码”，再重新导出全部表。服务器启动时校验全局、上下半身行和事件目标。
+上半身动作完成由 `EquipDone` 和 `UnequipDone` 表示。现有移动协议仍传动作请求与方向，服务端继续使用 `AckTick` 确认输入，装备事件尚未接入网络。
 
 ## 注意
 
-- 客户端增删状态时，需同步：`MoveStateMachine.cs` 里 `MoveTransitionTable.StateMappings`、服务器 `world/gameconfig.go` 的 `StateNameToMoveState` 映射，并更新 Excel 矩阵的表头与行头；导表器会自动按 `StateNames` 校验完整性。
-- 曲线资产（DisplacementCurveAsset）仍留在客户端工程内（动画相关），共享 JSON 只存路径引用。
 - 重力：共享值取客户端 `airborne.fall.gravity = 10`，与旧服务器 config.json 的 `1.0` 不同，统一后服务器自由落体会更快，需实测手感。

@@ -40,7 +40,10 @@ root_type StateConfigMsg;
 enum EventPolicy:ubyte { Keep = 0, Block = 1, Interrupt = 2 }
 
 table TransitionEntry {
+  layer: string;
   source: string;
+  target_events: [string];
+  blocks_travel: bool;
   Walk: EventPolicy;
   Run: EventPolicy;
   Sprint: EventPolicy;
@@ -52,7 +55,10 @@ table TransitionEntry {
   StopHard: EventPolicy;
   Halt: EventPolicy;
   DirChange: EventPolicy;
-  blocks_travel: bool;
+  Equip: EventPolicy;
+  EquipDone: EventPolicy;
+  Unequip: EventPolicy;
+  UnequipDone: EventPolicy;
 }
 table TransitionTableMsg {
   entries: [TransitionEntry];
@@ -63,7 +69,6 @@ table PhaseEntry {
   phase: string;
   accepts_move_input: bool;
   simulates: bool;
-  joins_aoi: bool;
   sends_move_rsp: bool;
   can_start_travel: bool;
   saves_to_db: bool;

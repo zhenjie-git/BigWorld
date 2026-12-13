@@ -45,9 +45,10 @@ namespace BigWorldClient
         public static readonly TableDef StateConfig = new TableDef
         {
             Name = "状态配置",
-            Description = "动画名 + 位移曲线路径 + 时长/tick/循环（客户端）",
+            Description = "全局、下半身、上半身事件矩阵及动画曲线",
             ExcelRelativePath = "StateConfig/state_config.xlsx",
-            SheetName = "state_config",
+            SheetName = "LowerBody",
+            SelectRows = StateWorkbook.Descriptors,
             ServerBytesRelativePath = "StateConfig/state_config.bytes",
             ClientBytesAssetPath = "Assets/Resources/Config/StateConfig.bytes",
             GameConfigFolder = "StateConfig",
@@ -63,9 +64,10 @@ namespace BigWorldClient
         public static readonly TableDef StateTransitionTable = new TableDef
         {
             Name = "状态迁移表",
-            Description = "移动区状态×事件策略矩阵，0=KEEP/1=BLOCK/2=INTERRUPT（服务器/客户端共用）",
-            ExcelRelativePath = "StateTransitionTable/state_transition_table.xlsx",
-            SheetName = "state_transition_table",
+            Description = "三层状态×事件策略矩阵，0=KEEP/1=BLOCK/2=INTERRUPT（服务器/客户端共用）",
+            ExcelRelativePath = StateConfig.ExcelRelativePath,
+            SheetName = StateConfig.SheetName,
+            SelectRows = StateWorkbook.Transitions,
             ServerBytesRelativePath = "StateTransitionTable/state_transition_table.bytes",
             ClientBytesAssetPath = "Assets/Resources/Config/StateTransitionTable.bytes",
             GameConfigFolder = "StateTransitionTable",
@@ -80,8 +82,9 @@ namespace BigWorldClient
         {
             Name = "实体阶段表",
             Description = "phase 对各系统策略 + forces_move_idle 进入动作 + 合法跳变（服务器）",
-            ExcelRelativePath = "StateTransitionTable/state_transition_table.xlsx",
-            SheetName = "phase_table",
+            ExcelRelativePath = StateConfig.ExcelRelativePath,
+            SheetName = "Global",
+            SelectRows = StateWorkbook.Descriptors,
             ServerBytesRelativePath = "StateTransitionTable/phase_table.bytes",
             ClientBytesAssetPath = null,
             GameConfigFolder = "StateTransitionTable",
@@ -125,9 +128,6 @@ namespace BigWorldClient
         };
 
         public static void ExportPlayerConfig() => ConfigTableExporter.BatchExport(PlayerConfig);
-        public static void ExportStateConfig(bool withCurves) => ConfigTableExporter.BatchExport(StateConfig, withCurves);
-        public static void ExportStateTransitionTable() => ConfigTableExporter.BatchExport(StateTransitionTable);
-        public static void ExportPhaseTable() => ConfigTableExporter.BatchExport(PhaseTable);
         public static void ExportPanelConfig() => ConfigTableExporter.BatchExport(PanelConfig);
         public static void ExportSceneConfig() => ConfigTableExporter.BatchExport(SceneConfig);
 
@@ -188,8 +188,8 @@ namespace BigWorldClient
                             $"state_config 第 {row.RowNo} 行 {axis} 的路径 \"{path}\" 必须以 \"{CurvesPathPrefix}\" 开头");
                 }
 
-                if (table.GetFloat(row, "duration_seconds") < 0)
-                    throw new InvalidOperationException($"state_config 第 {row.RowNo} 行 duration_seconds 不能为负");
+                if (!(table.GetFloat(row, "duration_seconds") > 0))
+                    throw new InvalidOperationException($"state_config 第 {row.RowNo} 行 duration_seconds 必须大于零");
                 if (table.GetFloat(row, "total_ticks") < 1)
                     throw new InvalidOperationException($"state_config 第 {row.RowNo} 行 total_ticks 必须 ≥ 1");
                 if (table.GetFloat(row, "loop") != 0 && table.GetFloat(row, "loop") != 1)
@@ -198,9 +198,9 @@ namespace BigWorldClient
                     throw new InvalidOperationException($"state_config 第 {row.RowNo} 行 max_per_frame 不能为负");
             }
 
-            foreach (string name in MoveStateMappings.Names)
-                if (!names.Contains(name))
-                    throw new InvalidOperationException($"state_config 缺少状态行：{name}");
+            foreach (string name in validEnums)
+                if (!protoNames.Contains(name))
+                    throw new InvalidOperationException($"LowerBody 缺少状态行 {name}");
         }
 
         static void ValidatePanelConfig(GenericTable table)
@@ -320,37 +320,47 @@ namespace BigWorldClient
 
         static void ValidateTransitionTable(GenericTable table)
         {
-            var names = new HashSet<string>(MoveStateMappings.Names, StringComparer.Ordinal);
             foreach (ConfigColumn column in table.Columns)
-            {
-                if (column.Name == "source") continue;
                 if (!IsSchemaColumn<TransitionEntryT>(column.Name))
-                    throw new InvalidOperationException($"策略矩阵的列名 \"{column.Name}\" 不在 TransitionEntry schema 字段内（事件列名即 schema 字段名）");
-            }
+                    throw new InvalidOperationException($"策略列 {column.Name} 不在 TransitionEntry 中，请重新生成配置协议代码");
             foreach (string missing in MissingSchemaColumns<TransitionEntryT>(table))
-                throw new InvalidOperationException($"策略矩阵缺少 schema 字段对应的列：{missing}");
+                throw new InvalidOperationException($"策略矩阵缺少字段 {missing}");
 
-            var seen = new HashSet<string>(StringComparer.Ordinal);
-            foreach (ConfigRowData row in table.Rows)
+            var events = table.Columns.Where(c => c.Type == "policy").Select(c => c.Name).ToHashSet();
+            var schemaEvents = typeof(TransitionEntryT).GetProperties()
+                .Where(p => p.PropertyType == typeof(EventPolicy)).Select(p => p.Name);
+            if (!events.SetEquals(schemaEvents) || !events.SetEquals(Enum.GetNames(typeof(MoveEvent))))
+                throw new InvalidOperationException("事件列必须与 MoveEvent 和 TransitionEntry 的策略字段一致");
+
+            foreach (var layer in table.Rows.GroupBy(r => table.GetString(r, "layer")))
             {
-                string source = table.GetString(row, "source");
-                if (!names.Contains(source))
-                    throw new InvalidOperationException($"迁移表第 {row.RowNo} 行源状态 \"{source}\" 不在状态名列表内");
-                if (!seen.Add(source))
-                    throw new InvalidOperationException($"迁移表源状态重复：{source}");
-
-                foreach (ConfigColumn column in table.Columns)
+                var targets = new HashSet<string>();
+                var states = new HashSet<string>();
+                foreach (var row in layer)
                 {
-                    if (column.Type != "policy") continue;
-                    long policy = (long)table.GetFloat(row, column.Name);
-                    if (policy < 0 || policy > 2)
-                        throw new InvalidOperationException($"迁移表第 {row.RowNo} 行事件 {column.Name} 的格值 {policy} 非法（0/1/2）");
+                    string name = table.GetString(row, "source");
+                    if (name.Length == 0 || !states.Add(name))
+                        throw new InvalidOperationException($"{layer.Key} 状态为空或重复 {name}");
+                    int requests = 0;
+                    foreach (string ev in (List<object>)row.Values["target_events"])
+                    {
+                        if (layer.Key == "Global" || !events.Contains(ev) || !targets.Add(ev))
+                            throw new InvalidOperationException($"{layer.Key} 事件目标非法或重复 {ev}");
+                        if (layer.Key == "LowerBody" && Enum.Parse<MoveEvent>(ev) <= MoveEvent.Halt && ++requests > 1)
+                            throw new InvalidOperationException($"下半身状态 {name} 对应多个移动请求");
+                    }
                 }
+                if (layer.Key == "LowerBody")
+                    foreach (MoveEvent ev in Enum.GetValues(typeof(MoveEvent)))
+                        if (ev <= MoveEvent.Halt && !targets.Contains(ev.ToString()))
+                            throw new InvalidOperationException($"缺少下半身移动目标 {ev}");
+                if (layer.Key == "UpperBody" && !states.SetEquals(Enum.GetNames(typeof(UpperBodyState))))
+                    throw new InvalidOperationException("UpperBody 状态行与 UpperBodyState 不一致");
+                foreach (var row in layer)
+                    foreach (string ev in events)
+                        if (table.GetFloat(row, ev) == (int)EventPolicy.Interrupt && !targets.Contains(ev))
+                            throw new InvalidOperationException($"{layer.Key} 的 {ev} 缺少打断目标");
             }
-
-            foreach (string name in MoveStateMappings.Names)
-                if (!seen.Contains(name))
-                    throw new InvalidOperationException($"迁移表缺少源状态行：{name}");
         }
 
         static void ValidatePhaseTable(GenericTable table)
@@ -391,6 +401,7 @@ namespace BigWorldClient
                 throw new InvalidOperationException("state_config 表头缺少 state/animation_name/curve_x/y/z 列");
 
             var generated = new List<string>();
+            var changes = new List<(int Row, int Column, string Value)>();
             EnsureInPlaceFolder();
             for (int r = 3; r < rawRows.Count; r++)
             {
@@ -414,12 +425,13 @@ namespace BigWorldClient
                         WriteCurveBytes(Application.dataPath + "/Resources", relativePath, curve);
                         generated.Add(relativePath + ".bytes");
                     }
-                    rawRows[r] = SetCell(row, colCurve[i], relativePath);
+                    if (Cell(row, colCurve[i]) == relativePath) continue;
+                    row[colCurve[i]] = relativePath;
+                    changes.Add((r + 1, colCurve[i] + 1, relativePath));
                 }
             }
 
-            var notes = ConfigTableExporter.ReadSheetRows(xlsxPath, "说明");
-            LightExcelWriter.Write(xlsxPath, new[] { (def.SheetName, rawRows), ("说明", notes) });
+            LightExcelWriter.WriteCells(xlsxPath, def.SheetName, changes);
             AssetDatabase.Refresh();
             return generated;
         }
@@ -427,14 +439,6 @@ namespace BigWorldClient
         static string Cell(string[] row, int index)
         {
             return row != null && index >= 0 && index < row.Length ? (row[index] ?? "").Trim() : "";
-        }
-
-        static string[] SetCell(string[] row, int index, string value)
-        {
-            if (index >= row.Length)
-                Array.Resize(ref row, index + 1);
-            row[index] = value;
-            return row;
         }
 
         static void EnsureInPlaceFolder()

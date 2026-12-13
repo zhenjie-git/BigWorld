@@ -12,15 +12,14 @@ namespace BigWorldClient.UI.Panels
         [SerializeField] private Text _zone;
         [SerializeField] private Text _world;
         [SerializeField] private Text _coordinates;
-        [SerializeField] private Text _nearby;
 
-        private PlayerController _player;
+        private Character _player;
         private Vector2 _center;
         private float _nextRefresh;
 
         protected override void OnShow(object args)
         {
-            _player = args as PlayerController;
+            _player = args as Character;
             _nextRefresh = 0f;
             Refresh();
         }
@@ -38,7 +37,7 @@ namespace BigWorldClient.UI.Panels
 
         private void Refresh()
         {
-            bool visible = _player != null && _player.isActiveAndEnabled && _player.Player != null;
+            bool visible = _player != null && _player.isActiveAndEnabled;
             if (_content.activeSelf != visible)
             {
                 _content.SetActive(visible);
@@ -68,7 +67,7 @@ namespace BigWorldClient.UI.Panels
 
         private void RefreshLabels(Vector3 position)
         {
-            int template = _player.Player.SceneTemplate;
+            int template = _player.SceneTemplate;
             string zone = "-";
             if (ZoneTable.TryZoneAt(template, position.x, position.z, out ZoneInfo info))
                 zone = info.Name;
@@ -76,10 +75,8 @@ namespace BigWorldClient.UI.Panels
                 zone = map.MapName;
 
             _zone.text = zone;
-            _world.text = _player.Player.WorldId;
+            _world.text = _player.WorldId;
             _coordinates.text = $"X {position.x:F1}   Z {position.z:F1}";
-            int count = RemotePlayerManager.Instance != null ? RemotePlayerManager.Instance.VisibleCount : 0;
-            _nearby.text = count.ToString();
         }
     }
 }

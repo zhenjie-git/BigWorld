@@ -54,28 +54,7 @@ namespace BigWorldClient
                 ExcelRelativePath = ConfigTableDefinitions.StateConfig.ExcelRelativePath,
                 GameConfigFolder = ConfigTableDefinitions.StateConfig.GameConfigFolder,
                 ToggleLabel = ConfigTableDefinitions.StateConfig.ToggleLabel,
-                Export = withCurves =>
-                {
-                    ExportResult result = ConfigTableExporter.Export(ConfigTableDefinitions.StateConfig, withCurves);
-                    if (result.Success) MoveStateMappingGenerator.Generate();
-                    return result;
-                },
-            },
-            new ConfigTableEntry
-            {
-                Name = ConfigTableDefinitions.StateTransitionTable.Name,
-                Description = ConfigTableDefinitions.StateTransitionTable.Description,
-                ExcelRelativePath = ConfigTableDefinitions.StateTransitionTable.ExcelRelativePath,
-                GameConfigFolder = ConfigTableDefinitions.StateTransitionTable.GameConfigFolder,
-                Export = withCurves => ConfigTableExporter.Export(ConfigTableDefinitions.StateTransitionTable, withCurves),
-            },
-            new ConfigTableEntry
-            {
-                Name = ConfigTableDefinitions.PhaseTable.Name,
-                Description = ConfigTableDefinitions.PhaseTable.Description,
-                ExcelRelativePath = ConfigTableDefinitions.PhaseTable.ExcelRelativePath,
-                GameConfigFolder = ConfigTableDefinitions.PhaseTable.GameConfigFolder,
-                Export = withCurves => ConfigTableExporter.Export(ConfigTableDefinitions.PhaseTable, withCurves),
+                Export = StateWorkbook.Export,
             },
             new ConfigTableEntry
             {

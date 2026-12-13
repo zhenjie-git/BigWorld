@@ -356,17 +356,6 @@ message MoveRsp {
   double fall_vel_y   = 17;
 }
 
-message SkillReq {
-  uint64 player_id = 1;
-  string skill_id  = 2;
-}
-
-message SkillRsp {
-  bool   success   = 1;
-  uint64 player_id = 2;
-  string message   = 3;
-}
-
 // --- Client heartbeat (client <-> gateway) ---
 // The client stamps client_time_ms when sending; the gateway echoes it back
 // together with server_time_ms so the reply is self-contained: the client
@@ -586,57 +575,6 @@ message TransferCommitNotify {
   double width       = 9;
   double height      = 10;
   bool   seamless    = 11;
-}
-
-// --- Entity visibility (world -> gateway -> client, world -> world border) ---
-
-message EntityStatePb {
-  uint64    player_id      = 1;
-  double    x              = 2;
-  double    y              = 3;
-  double    z              = 4;
-  int32     voxel_k        = 5;
-  bool      airborne       = 6;
-  MoveState state          = 7;
-  double    dir_x          = 8;
-  double    dir_z          = 9;
-  double    curve_norm     = 10;
-  int64     state_start_ms = 11;
-  double    fall_vel_y     = 12;
-  int64     sim_tick       = 13;
-  string    account        = 14;
-}
-
-message EntityEnterNotify {
-  uint64        target_player_id = 1;
-  EntityStatePb entity          = 2;
-}
-
-message EntityLeaveNotify {
-  uint64 target_player_id = 1;
-  uint64 player_id        = 2;
-}
-
-message EntityMoveEventNotify {
-  uint64    target_player_id = 1;
-  uint64    player_id        = 2;
-  uint32    kind             = 3;
-  MoveState state            = 4;
-  double    dir_x            = 5;
-  double    dir_z            = 6;
-  int64     server_time_ms   = 7;
-}
-
-message EntitySnapshotNotify {
-  uint64        target_player_id = 1;
-  EntityStatePb entity          = 2;
-}
-
-message BorderInterestNotify {
-  string                 from_world_id      = 1;
-  int64                 scene_id           = 2;
-  repeated EntityStatePb entities           = 3;
-  repeated uint64        removed_player_ids = 4;
 }
 
 // --- Scene assignment (central -> world) ---
